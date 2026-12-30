@@ -22,7 +22,7 @@
       try {
         var p = JSON.parse(localStorage.getItem('evo.sfgfdsd/x.pref') || localStorage.getItem('evo.pref') || '{}');
         if (p.theme) document.documentElement.dataset.theme = p.theme;
-        document.documentElement.dataset.skin = p.skin || 'classic'
+        document.documentElement.dataset.skin = 'classic'
       } catch (e) {}
 
     </script>
@@ -803,7 +803,7 @@
       }
 
       .opt.on {
-        background: color-mix(in srgb, var(--c, var(--ac)) 12%, transparent);
+        background: var(--collab-grad, color-mix(in srgb, var(--c, var(--ac)) 12%, transparent));
         color: var(--tx);
         border-color: color-mix(in srgb, var(--c, var(--ac)) 35%, transparent)
       }
@@ -850,7 +850,7 @@
       .ch.on {
         color: var(--c, var(--ac));
         border-color: var(--c, var(--ac));
-        background: color-mix(in srgb, var(--c, var(--ac)) 12%, transparent)
+        background: var(--collab-grad, color-mix(in srgb, var(--c, var(--ac)) 12%, transparent))
       }
 
       .ch small {
@@ -924,7 +924,7 @@
         padding: 0 5px 0 10px;
         border-radius: 99px;
         font-size: 12px;
-        background: color-mix(in srgb, var(--c, var(--ac)) 12%, transparent);
+        background: var(--collab-grad, color-mix(in srgb, var(--c, var(--ac)) 12%, transparent));
         color: var(--c, var(--ac));
         border: 1px solid color-mix(in srgb, var(--c, var(--ac)) 30%, transparent)
       }
@@ -2371,16 +2371,6 @@
         padding-right: 0
       }
 
-      /* 工具浮层完全脱离卡片排版，不占用文字、时间或底部信息的位置。 */
-      .card .tools {
-        position:absolute;left:var(--tools-left,auto);top:var(--tools-top,2px);right:var(--tools-right,24px);
-        margin:0;display:flex;gap:4px;z-index:4;opacity:0;visibility:hidden;pointer-events:none
-      }
-      .card .tools .tbtn{width:var(--tools-size,24px);height:var(--tools-size,24px)}
-      .card .tools .tbtn svg{width:min(14px,100%);height:min(14px,100%)}
-      :root[data-card-tools="on"] .card:hover .tools,
-      :root[data-card-tools="on"] .card:focus-within .tools{opacity:1;visibility:visible;pointer-events:auto}
-
       .ctab table {
         table-layout: fixed
       }
@@ -2425,7 +2415,7 @@
         box-shadow: none !important;
       }
 
-      /* ===== 可切换外观：经典主题复刻 5780c8b 旧版美学；新版主题保留现有设计 ===== */
+      /* ===== 经典旧版外观（副仓库仅保留这一版：青蓝霓虹与大卡片） ===== */
       .card .legacy-date{display:none}
       :root[data-skin="classic"] {
         --bg:#0a0a0f;--bg1:#0a0a0f;--bg2:#12121a;--bg3:#1a1a28;--bg4:#222236;
@@ -2504,7 +2494,7 @@
       :root[data-skin="classic"] .shl button[data-sv="collab"].on{
         border-color:color-mix(in srgb,var(--c) 40%,transparent);
         color:var(--c);
-        background:color-mix(in srgb,var(--c) 8%,transparent);
+        background:var(--collab-grad,color-mix(in srgb,var(--c) 8%,transparent));
         box-shadow:0 0 12px color-mix(in srgb,var(--c) 15%,transparent)
       }
       :root[data-skin="classic"] .shl button[data-sv="claude"]:hover,:root[data-skin="classic"] .shl button[data-sv="claude"].on{border-color:rgba(232,160,80,.4);color:#e8a050;background:rgba(232,160,80,.08);box-shadow:0 0 12px rgba(232,160,80,.15)}
@@ -2516,6 +2506,9 @@
       :root[data-skin="classic"] .shl button[data-sv="kimi"]:hover,:root[data-skin="classic"] .shl button[data-sv="kimi"].on{border-color:rgba(23,131,255,.4);color:#1783ff;background:rgba(23,131,255,.08);box-shadow:0 0 12px rgba(23,131,255,.15)}
       :root[data-skin="classic"] .shl button[data-sv="mimo"]:hover,:root[data-skin="classic"] .shl button[data-sv="mimo"].on{border-color:rgba(255,105,0,.5);color:#ff8a33;background:rgba(255,105,0,.10);box-shadow:0 0 12px rgba(255,105,0,.18)}
       :root[data-skin="classic"] .shl button[data-sv="hy"]:hover,:root[data-skin="classic"] .shl button[data-sv="hy"].on{border-color:rgba(168,223,244,.4);color:#a8dff4;background:rgba(168,223,244,.08);box-shadow:0 0 12px rgba(168,223,244,.15)}
+      :root[data-skin="classic"] .shl button[data-sv="minimax"]:hover,:root[data-skin="classic"] .shl button[data-sv="minimax"].on{border-color:rgba(255,55,99,.4);color:#ff3763;background:rgba(255,55,99,.08);box-shadow:0 0 12px rgba(255,55,99,.15)}
+      :root[data-skin="classic"] .shl button[data-sv="seed"]:hover,:root[data-skin="classic"] .shl button[data-sv="seed"].on{border-color:color-mix(in srgb,#A569FF 40%,transparent);color:#A569FF;background:color-mix(in srgb,#A569FF 8%,transparent);box-shadow:0 0 12px color-mix(in srgb,#A569FF 15%,transparent)}
+      :root[data-skin="classic"] .shl button[data-sv="mai"]:hover,:root[data-skin="classic"] .shl button[data-sv="mai"].on{border-color:color-mix(in srgb,#5f4e41 40%,transparent);color:#5f4e41;background:color-mix(in srgb,#5f4e41 8%,transparent);box-shadow:0 0 12px color-mix(in srgb,#5f4e41 15%,transparent)}
       :root[data-skin="classic"] .shl button[data-sv="unknown"]:hover,:root[data-skin="classic"] .shl button[data-sv="unknown"].on{border-color:rgba(184,164,212,.4);color:#b8a4d4;background:rgba(184,164,212,.08);box-shadow:0 0 12px rgba(184,164,212,.15)}
       :root[data-skin="classic"] .share{height:5px;border-radius:3px;background:var(--bg3);gap:1px}
       :root[data-skin="classic"] .strip{height:74px;background:var(--bg2);border-color:var(--ln);border-radius:12px}
@@ -2542,9 +2535,9 @@
       }
       :root[data-skin="classic"] .card .top{min-height:28px;padding-right:0}
       :root[data-skin="classic"] .card .legacy-date{display:block;position:static;margin-left:auto;align-self:center;font-size:11px;line-height:1.4;color:var(--tx4);white-space:nowrap}
-      :root[data-skin="classic"] .card .modern-date,:root[data-skin="classic"] .card .date-sep{display:none}
+      :root[data-skin="classic"] .card .dense-date,:root[data-skin="classic"] .card .date-sep{display:none}
       :root[data-skin="classic"] .grid.dense .card .legacy-date{display:none}
-      :root[data-skin="classic"] .grid.dense .card .modern-date,:root[data-skin="classic"] .grid.dense .card .date-sep{display:inline}
+      :root[data-skin="classic"] .grid.dense .card .dense-date,:root[data-skin="classic"] .grid.dense .card .date-sep{display:inline}
       :root[data-skin="classic"] .badge{padding:4px 10px;border-radius:4px;font-size:11px;font-weight:500;letter-spacing:.5px}
       /* 经典卡片模型标签：沿用旧入口的尺寸、字体与各模型原始配色。 */
       :root[data-skin="classic"] .card .badge{display:block;max-width:none;overflow:visible;text-overflow:clip;font-family:var(--mono);font-size:11px;font-weight:500;line-height:1.6;padding:4px 10px;border-radius:4px;letter-spacing:.5px;white-space:nowrap}
@@ -2555,10 +2548,14 @@
       :root[data-skin="classic"] .card[data-vendor="gemini"] .badge{background:rgba(66,133,244,.15);color:#60a5fa;border:1px solid rgba(66,133,244,.25)}
       :root[data-skin="classic"] .card[data-vendor="deepseek"] .badge{background:rgba(77,107,253,.12);color:#5b76fc;border:1px solid rgba(77,107,253,.25)}
       :root[data-skin="classic"] .card[data-vendor="glm"] .badge{background:rgba(107,114,128,.12);color:#9ca3af;border:1px solid rgba(107,114,128,.25)}
-      :root[data-skin="classic"] .card[data-vendor="collab"] .badge{background:rgba(45,212,191,.15);color:#2dd4bf;border:1px solid rgba(45,212,191,.25)}
+      :root[data-skin="classic"] .card[data-vendor="collab"] .badge{background:var(--collab-grad,rgba(45,212,191,.15));color:var(--collab-mix,#2dd4bf);border:1px solid color-mix(in srgb,var(--collab-mix,#2dd4bf) 38%,transparent);border-image:var(--collab-border,linear-gradient(rgba(45,212,191,.25),rgba(45,212,191,.25))) 1}
+      .badge .collab-gt{-webkit-background-clip:text;background-clip:text;color:transparent}
       :root[data-skin="classic"] .card[data-vendor="kimi"] .badge{background:rgba(23,131,255,.15);color:#1783ff;border:1px solid rgba(23,131,255,.25)}
       :root[data-skin="classic"] .card[data-vendor="mimo"] .badge{background:rgba(255,105,0,.15);color:#ff8a33;border:1px solid rgba(255,105,0,.32)}
       :root[data-skin="classic"] .card[data-vendor="hy"] .badge{background:rgba(168,223,244,.15);color:#a8dff4;border:1px solid rgba(168,223,244,.25)}
+      :root[data-skin="classic"] .card[data-vendor="minimax"] .badge{background:rgba(255,55,99,.15);color:#ff3763;border:1px solid rgba(255,55,99,.25)}
+      :root[data-skin="classic"] .card[data-vendor="seed"] .badge{background:rgba(165,105,255,.15);color:#A569FF;border:1px solid rgba(165,105,255,.25)}
+      :root[data-skin="classic"] .card[data-vendor="mai"] .badge{background:rgba(95,78,65,.15);color:#5f4e41;border:1px solid rgba(95,78,65,.25)}
       :root[data-skin="classic"] .card[data-vendor="unknown"] .badge{background:rgba(184,164,212,.15);color:#b8a4d4;border:1px solid rgba(184,164,212,.25)}
       :root[data-skin="classic"] .card h3{margin:16px 0 6px;font-size:18px;font-weight:700;line-height:1.3;letter-spacing:0;background:linear-gradient(135deg,var(--tx),var(--tx2));-webkit-background-clip:text;background-clip:text;color:transparent}
       :root[data-skin="classic"] .card .sub{font-size:12px;color:var(--tx3)}
@@ -2587,16 +2584,6 @@
       .settings-section{padding:18px 0;border-bottom:1px solid var(--ln)}
       .settings-section-head h3{margin:0;font-size:14px}
       .settings-section-head p,.settings-note{margin:5px 0 12px;color:var(--tx3);font-size:12px;line-height:1.55}
-      .skin-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-      .skin-choice{position:relative;display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;padding:11px;border:1px solid var(--ln2);border-radius:12px;background:var(--bg2);cursor:pointer;transition:border-color .18s,background .18s}
-      .skin-choice:hover{border-color:var(--ac)}
-      .skin-choice:has(input:checked){border-color:var(--ac);background:var(--acbg);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 28%,transparent)}
-      .skin-choice input{position:absolute;opacity:0;pointer-events:none}
-      .skin-swatch{height:42px;border-radius:8px;border:1px solid var(--ln2);padding:5px;display:flex;align-items:center;gap:4px;overflow:hidden}
-      .skin-swatch i{height:22px;flex:1;border-radius:4px}
-      .classic-swatch{background:#0a0a0f}.classic-swatch i:nth-child(1){background:#00e5ff}.classic-swatch i:nth-child(2){background:#7c3aed}.classic-swatch i:nth-child(3){background:#2a2a40}
-      .modern-swatch{background:#07080c}.modern-swatch i:nth-child(1){background:#22d3ee}.modern-swatch i:nth-child(2){background:#818cf8}.modern-swatch i:nth-child(3){background:#1e2330}
-      .skin-choice-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.skin-choice-copy b{font-size:13px}.skin-choice-copy small{font-size:11px;color:var(--tx3);line-height:1.4}
       .settings-toggle-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--ln);border-radius:11px;background:var(--bg2);cursor:pointer}
       .settings-toggle-row>span{display:flex;flex-direction:column;gap:3px;flex:1}.settings-toggle-row b{font-size:13px}.settings-toggle-row small{font-size:11.5px;color:var(--tx3)}
       .settings-toggle-row input{position:absolute;opacity:0;pointer-events:none}
@@ -2629,7 +2616,6 @@
         .settings-overlay{padding:10px;align-items:end}
         .settings-dialog{max-height:92vh;border-radius:16px 16px 10px 10px}
         .settings-head{padding:16px 18px 13px}.settings-body{padding:0 18px 18px}
-        .skin-picker{grid-template-columns:1fr}
         :root[data-skin="classic"] .hd{padding:24px 20px 20px;align-items:flex-start}
         :root[data-skin="classic"] .wrap{grid-template-columns:1fr;padding:18px 20px 52px}
         :root[data-skin="classic"] .tbi{padding:12px 20px}
@@ -2639,6 +2625,69 @@
         :root[data-skin="classic"] .wrap{padding:15px 16px 42px}
         :root[data-skin="classic"] .grid{grid-template-columns:1fr;gap:14px}
         :root[data-skin="classic"] .card{min-height:174px;padding:19px}
+      }
+
+      /* ===== 卡片快捷按钮布局修复（继承自主仓库） ===== */
+      /* 按钮参与顶栏的正常弹性排版：模型标签 → 快捷按钮 → 日期，不再绝对定位或覆盖时间。 */
+      .card .top {
+        align-items: center;
+        gap: 8px;
+      }
+
+      .card .tools {
+        display: none;
+        margin-left: auto;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 4px;
+        position: static;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .15s;
+        z-index: 2;
+      }
+
+      :root[data-card-tools="on"] .card .tools {
+        display: flex;
+      }
+
+      :root[data-card-tools="on"] .card:hover .tools,
+      :root[data-card-tools="on"] .card:focus-within .tools,
+      :root[data-card-tools="on"] .card .tools.keep {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .card .tools .tbtn {
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+      }
+
+      .card .tools .tbtn svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .card .top .badge {
+        min-width: 0;
+        flex: 0 1 auto;
+      }
+
+      :root[data-skin="classic"] .card .top .badge {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card .top .legacy-date {
+        margin-left: auto;
+        flex: 0 0 auto;
+      }
+
+      :root[data-card-tools="on"] .card .top .tools + .legacy-date {
+        margin-left: 0;
       }
     </style>
   </head>
@@ -2708,25 +2757,10 @@
     <div class="settings-overlay" id="settingsOverlay" hidden>
       <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" tabindex="-1">
         <header class="settings-head">
-          <div><div class="settings-kicker">PREFERENCES</div><h2 id="settingsTitle">设置</h2><p>外观与新作品检查</p></div>
+          <div><div class="settings-kicker">PREFERENCES</div><h2 id="settingsTitle">设置</h2><p>作品清单与卡片显示</p></div>
           <button class="ib" id="closeSettings" type="button" aria-label="关闭设置" title="关闭">×</button>
         </header>
         <div class="settings-body">
-          <section class="settings-section">
-            <div class="settings-section-head"><h3>界面风格</h3><p>默认恢复旧版的青蓝霓虹与大卡片；新版主题随时可切换。</p></div>
-            <div class="skin-picker" id="skinPicker">
-              <label class="skin-choice" data-skin-choice="classic">
-                <input type="radio" name="skin" value="classic">
-                <span class="skin-swatch classic-swatch"><i></i><i></i><i></i></span>
-                <span class="skin-choice-copy"><b>经典旧版</b><small>青蓝与紫色、宽松卡片、干净留白</small></span>
-              </label>
-              <label class="skin-choice" data-skin-choice="modern">
-                <input type="radio" name="skin" value="modern">
-                <span class="skin-swatch modern-swatch"><i></i><i></i><i></i></span>
-                <span class="skin-choice-copy"><b>新版主题</b><small>当前深色玻璃风格与卡片色彩条</small></span>
-              </label>
-            </div>
-          </section>
           <section class="settings-section">
             <div class="settings-section-head"><h3>卡片操作</h3><p>默认关闭收藏和对比快捷按钮，不影响已有收藏与对比。</p></div>
             <label class="settings-toggle-row" for="cardTools">
@@ -2877,13 +2911,13 @@
       const FULL = true;
       // [文件名, 字节数, GitHub 提交时间(秒), 已确认顺序号, 是否跨厂商排序]；用于离线/限流时兜底。
       const SNAP = [
-        ["Claude Sonnet 5.5 High x Claude Sonnet 5.5 High 作品 2026.12.3 潜影 Latent v2.1.19.2 特殊提示词.html", 295418, null, null],
-        ["DeepSeek V4.1 Flash Max x Claude Sonnet 5.5 High 作品 2026.12.3 褶壤 Foldsoil v2.1.19.2 特殊提示词.html", 213204, null, null],
-        ["Gemini 3.8 Flash High x Claude Sonnet 5.5 High 作品 2026.12.3 ORBITA 时空引力场系统 v2.1.19.2 特殊提示词.html", 257199, null, null],
-        ["MiMo v2.6 Pro 作品 2026.10.31 玄曜 OS v2.1.19.1.html", 192659, null, null],
-        ["MiMo v2.6 Pro 作品 2026.11.07 引魂 OS v2.1.19.2.html", 225223, null, null],
-        ["MiMo v2.6 Pro 作品 2026.11.08 铆钉 OS v2.1.19.2.html", 272934, null, null],
-        ["Qwen 3.8 27B x Claude Sonnet 5.5 High x 未知模型 作品 2026.12.3 织潮 WeaveTide v2.1.19.2 特殊提示词.html", 300132, null, null]
+        ["Claude Sonnet 5.5 High x Claude Sonnet 5.5 High 作品 2026.12.3 潜影 Latent v2.1.19.2 特殊提示词.html", 295418, 1796300532, null],
+        ["Claude Sonnet 5.6 x Gemini 4 Hydrogen High 作品 2026.12.30 Internet Explorer 特殊提示词.html", 66193, 1798597801, null],
+        ["DeepSeek V4.1 Flash Max x Claude Sonnet 5.5 High 作品 2026.12.3 褶壤 Foldsoil v2.1.19.2 特殊提示词.html", 213204, 1796300610, null],
+        ["GPT-6.3 Astra Medium 作品 2026.12.19 栖境 OS v2.1.19.2 特殊提示词.html", 86851, 1797665756, null],
+        ["Gemini 3.8 Flash High x Claude Sonnet 5.5 High 作品 2026.12.3 ORBITA 时空引力场系统 v2.1.19.2 特殊提示词.html", 257199, 1796300550, null],
+        ["MiMo v2.6 Pro 作品 2026.11.08 铆钉 OS v2.1.19.2.html", 272934, 1794152352, null],
+        ["Qwen 3.8 27B x Claude Sonnet 5.5 High x 未知模型 作品 2026.12.3 织潮 WeaveTide v2.1.19.2 特殊提示词.html", 300132, 1796300610, null]
       ];
       const SNAPMAP = new Map(SNAP.map(x => [x[0], x]));
       const CFG = (() => {
@@ -2973,6 +3007,21 @@
           c: '#a8dff4',
           re: /^hy(?=\d|\b)/i
         },
+        minimax: {
+          n: 'MiniMax',
+          c: '#ff3763',
+          re: /^minimax/i
+        },
+        seed: {
+          n: 'Seed',
+          c: '#A569FF',
+          re: /^(seed|coze 2\.2 turbo)\b/i
+        },
+        mai: {
+          n: 'MAI',
+          c: '#5f4e41',
+          re: /^mai/i
+        },
         unknown: {
           n: '未知模型',
           c: '#b8a4d4',
@@ -3000,6 +3049,91 @@
         return k;
       }
       const vc = k => k === 'collab' ? COLLAB_C : (VEND[k] || VEND.unknown).c;
+
+      /* 合作作品混色（窄带融合）：两侧保持各成员的纯家族色，只有段与段交界正中间一小段才混色，
+         3 个成员时中间成员居中、两个交界处各融一段。底/字/边框用同一停靠点，仅淡度不同（底 .15、边框 .25、字完整色），
+         其余与单厂商徽章完全相同的固定方式。聚合显示用当前列表全部合作成员的同算法渐变。 */
+      function colorRGB(c) {
+        if (!c) return null;
+        c = String(c).trim();
+        let m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+        if (m) {
+          let h = m[1];
+          if (h.length === 3) h = h.split('').map(x => x + x).join('');
+          return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16));
+        }
+        m = c.match(/^rgba?\(\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*[, ]\s*(\d{1,3})/i);
+        if (m) return [m[1], m[2], m[3]].map(v => Math.min(255, +v));
+        m = c.match(/^hsla?\(\s*([\d.]+)(?:deg)?\s*[, ]\s*([\d.]+)%\s*[, ]\s*([\d.]+)%/i);
+        if (m) {
+          const h = ((+m[1] % 360) + 360) % 360 / 60, s = Math.min(100, +m[2]) / 100, l = Math.min(100, +m[3]) / 100;
+          const f = n => { const k = (n + h) % 12, a = s * Math.min(l, 1 - l); return Math.round((l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255); };
+          return [f(0), f(8), f(4)];
+        }
+        return null;
+      }
+      const rgbaStr = (rgb, a) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`;
+      const mixRGB = (a, b) => a && b ? a.map((v, i) => Math.round((v + b[i]) / 2)) : (a || b);
+      function avgRGB(list) {
+        const xs = list.map(colorRGB).filter(Boolean);
+        if (!xs.length) return null;
+        return [0, 1, 2].map(i => Math.round(xs.reduce((s, x) => s + x[i], 0) / xs.length));
+      }
+      function uniqueColorList(colors) {
+        const seen = new Set(), out = [];
+        for (const c of colors || []) {
+          if (!c || !colorRGB(c)) continue;
+          const k = String(c).toLowerCase();
+          if (!seen.has(k)) { seen.add(k); out.push(c); }
+        }
+        return out;
+      }
+      function collabGradient(colors, alpha) {
+        // 窄带融合：交界两侧各留纯色段，正中间一小段才由两边颜色算出混色并融合。
+        const cols = uniqueColorList(colors);
+        if (!cols.length) return COLLAB_C;
+        const a = alpha == null ? 1 : alpha;
+        const pct = v => Math.round(v * 10) / 10;
+        if (cols.length === 1) {
+          const c = rgbaStr(colorRGB(cols[0]), a);
+          return `linear-gradient(90deg, ${c}, ${c})`;
+        }
+        const n = cols.length, w = 50 / n * .55; // 交界两侧的纯色半宽，中间 2w 为融合带
+        const stops = [];
+        cols.forEach((c, i) => {
+          const rgb = colorRGB(c), start = i / n * 100, end = (i + 1) / n * 100;
+          stops.push(`${rgbaStr(rgb, a)} ${i === 0 ? 0 : pct(start + w)}%`);
+          stops.push(`${rgbaStr(rgb, a)} ${i === n - 1 ? 100 : pct(end - w)}%`);
+          if (i < n - 1) stops.push(`${rgbaStr(mixRGB(rgb, colorRGB(cols[i + 1])), a)} ${pct(end)}%`);
+        });
+        return `linear-gradient(90deg, ${stops.join(', ')})`;
+      }
+      function collabMixColor(colors) {
+        const avg = avgRGB(uniqueColorList(colors));
+        return avg ? `rgb(${avg[0]},${avg[1]},${avg[2]})` : COLLAB_C;
+      }
+      function workMemberColors(w) {
+        return uniqueColorList(((w && w.members) || []).map(m => vc(m.vk)));
+      }
+      function workColor(w) {
+        return w && w.collab ? collabMixColor(workMemberColors(w)) : vc(w && w.cls);
+      }
+      function allCollabColors(list) {
+        const vs = new Set();
+        for (const w of list || W) if (w && w.collab) for (const m of w.members || []) vs.add(m.vk);
+        return [...vs]
+          .sort((a, b) => {
+            const ia = VORDER.indexOf(a), ib = VORDER.indexOf(b);
+            return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+          })
+          .map(k => vc(k));
+      }
+      function collabBg(k, alpha) {
+        return k === 'collab' ? collabGradient(allCollabColors(), alpha) : vc(k);
+      }
+      function collabText(k) {
+        return k === 'collab' ? collabMixColor(allCollabColors()) : vc(k);
+      }
 
       /* ================= 文件名解析 ================= */
       // 「模型 作品 YYYY.MM.DD 名称 v版本.html」——新作品只要按这个规则命名即可自动出现
@@ -3133,7 +3267,7 @@
         ft: [],
         ex: '',
         tg: [],
-        sort: 'family',
+        sort: 'date-desc',
         grp: '',
         view: 'grid',
         dense: 0
@@ -3149,7 +3283,7 @@
         clay: 'auto',
         col: {}
       }, LS.get('pref', {}));
-      if (!['classic', 'modern'].includes(PREF.skin)) PREF.skin = 'classic';
+      PREF.skin = 'classic'; // 副仓库只保留经典旧版（兼容以前存过的旧缓存）
       const savePref = () => LS.set('pref', PREF);
       const favRaw = LS.get('fav', []);
       let FAV = new Set((Array.isArray(favRaw) ? favRaw : []).map(f => f));
@@ -3249,11 +3383,16 @@
 
       /* 徽章：沿用原有厂商色；合作作品前面显示成员色点 */
       function badge(w, short) {
-        const c = vc(w.cls);
-        let pre = '';
-        if (w.collab) pre =
-          `<span class="cd">${w.members.map(m => `<i style="background:${vc(m.vk)}"></i>`).join('')}</span>`; // 每个成员一个点（两家相同也显示两个）
-        return `<span class="badge" style="--vc:${c}" title="${esc(w.model)}">${pre}${esc(short ? (w.collab ? '合作' : VEND[w.cls].n) : w.model)}</span>`;
+        const c = workColor(w);
+        let pre = '', vars = `--vc:${c}`,
+          txt = esc(short ? (w.collab ? '合作' : VEND[w.cls].n) : w.model);
+        if (w.collab) {
+          const cols = workMemberColors(w);
+          pre = `<span class="cd">${w.members.map(m => `<i style="background:${vc(m.vk)}"></i>`).join('')}</span>`; // 每个成员一个点（两家相同也显示两个）
+          vars += `;--collab-grad:${collabGradient(cols, .15)};--collab-mix:${collabMixColor(cols)};--collab-border:${collabGradient(cols, .25)};background-image:${collabGradient(cols, .15)};`;
+          txt = `<span class="collab-gt" style="background-image:${collabGradient(cols, 1)}">${txt}</span>`;
+        }
+        return `<span class="badge" style="${vars}" title="${esc(w.model)}">${pre}${txt}</span>`;
       }
 
       /* ================= 数据加载 ================= */
@@ -3773,8 +3912,8 @@
         return `<div class="opt${on ? ' on' : ''}${!n && !on ? ' zero' : ''}" ${attr}="${esc(val)}" style="${color ? `--c:${color}` : ''}">${color ? `<span class="dot" style="background:${color}"></span>` : ''}<span class="tx">${label}</span>${extra}<span class="n">${n || 0}</span></div>`;
       }
 
-      function chip(attr, val, label, on, n, color) {
-        return `<button class="ch${on ? ' on' : ''}" ${attr}="${esc(val)}" ${color ? `style="--c:${color}"` : ''}>${label}${n != null ? ` <small>${n}</small>` : ''}</button>`;
+      function chip(attr, val, label, on, n, color, bg) {
+        return `<button class="ch${on ? ' on' : ''}" ${attr}="${esc(val)}" ${color ? `style="--c:${color}${bg ? `;--collab-grad:${bg}` : ''}"` : ''}>${label}${n != null ? ` <small>${n}</small>` : ''}</button>`;
       }
 
       function renderSide() {
@@ -3797,7 +3936,7 @@
           const mc = countBy('co', w => w.collab ? 'c' : 's');
           $('#fb-v').innerHTML = keys.map(k => opt('data-v', k, VEND[k].n, m.get(k), S.v.includes(k), VEND[k].c)).join(
               '') +
-            `<div class="chips" style="margin-top:8px">${chip('data-co', 'all', '全部', S.co === 'all')}${chip('data-co', 'none', '单模型', S.co === 'none', mc.get('s') || 0)}${chip('data-co', 'only', '合作作品', S.co === 'only', mc.get('c') || 0, COLLAB_C)}</div>` +
+            `<div class="chips" style="margin-top:8px">${chip('data-co', 'all', '全部', S.co === 'all')}${chip('data-co', 'none', '单模型', S.co === 'none', mc.get('s') || 0)}${chip('data-co', 'only', '合作作品', S.co === 'only', mc.get('c') || 0, collabMixColor(allCollabColors()), collabGradient(allCollabColors(), .15))}</div>` +
             `<div class="mini">合作作品会同时计入两个成员厂商</div>`;
           act.v = S.v.length > 0 || S.co !== 'all';
         }
@@ -3819,7 +3958,7 @@
           const lim = 10,
             more = list.length > lim && !serAll;
           const show = more ? list.slice(0, lim).concat(list.slice(lim).filter(s => S.ser.includes(s))) : list;
-          $('#fb-ser').innerHTML = show.map(s => opt('data-ser', s, esc(s), m.get(s), S.ser.includes(s), vc(cls(s))))
+          $('#fb-ser').innerHTML = show.map(s => opt('data-ser', s, esc(s), m.get(s), S.ser.includes(s), cls(s) === 'collab' ? collabMixColor(allCollabColors(W.filter(w => w.series === s))) : vc(cls(s))))
             .join('') +
             (list.length > lim ?
               `<button class="more" data-sermore>${serAll ? '收起' : `展开全部 ${list.length} 个模型`}</button>` : '');
@@ -3963,7 +4102,7 @@
         const ks = VORDER.concat('collab').filter(k => m.get(k));
         const tot = VIEW.length || 1;
         $('#share').innerHTML = ks.map(k =>
-          `<i data-sv="${k}" style="flex:${m.get(k)};background:${vc(k)}" data-tip="${esc(k === 'collab' ? '合作' : VEND[k].n)} · ${m.get(k)} 件 · ${(m.get(k) / tot * 100).toFixed(1)}%"></i>`
+          `<i data-sv="${k}" style="flex:${m.get(k)};background:${collabBg(k)}" data-tip="${esc(k === 'collab' ? '合作' : VEND[k].n)} · ${m.get(k)} 件 · ${(m.get(k) / tot * 100).toFixed(1)}%"></i>`
           ).join('');
         // 顶部胶囊：全部 + 每个厂商 + 合作作品；数量是全部作品里的件数，点一下只看这一家（合作作品计入每个成员厂商）
         const all = new Map();
@@ -3974,7 +4113,7 @@
         const nOf = k => k === 'collab' ? all.get('collab') : W.filter(w => w.vendors.includes(k)).length;
         $('#shl').innerHTML = `<button data-sv="all" class="${on('all') ? 'on' : ''}">全部 <b>${W.length}</b></button>` +
           capK.map(k =>
-            `<button data-sv="${k}" class="${on(k) ? 'on' : ''}" style="--c:${vc(k)}">${k === 'collab' ? '合作作品' : VEND[k].n} <b>${nOf(k)}</b></button>`
+            `<button data-sv="${k}" class="${on(k) ? 'on' : ''}" style="--c:${collabText(k)}${k === 'collab' ? `;--collab-grad:${collabGradient(allCollabColors(), .15)}` : ''}">${k === 'collab' ? '合作作品' : VEND[k].n} <b>${nOf(k)}</b></button>`
             ).join('');
         renderStrip();
       }
@@ -4006,7 +4145,22 @@
         const mx = Math.max(1, ...bins.map(b => [...b.values()].reduce((s, x) => s + x, 0)));
         const x = dn => (dn - min) / span * Wd,
           bw = Wd / nb;
-        let h = '';
+        const collabCols = allCollabColors(base);
+        let collabDefs = '';
+        if (collabCols.length) {
+          const stops = [];
+          collabCols.forEach((c, i) => {
+            // 与徽章相同的窄带停靠点：纯色段 + 交界中点混色
+            const rgb = colorRGB(c);
+            const n = collabCols.length, w = 50 / n * .55, start = i / n * 100, end = (i + 1) / n * 100;
+            const off = v => Math.round(v * 10) / 10;
+            stops.push(`<stop offset="${i === 0 ? 0 : off(start + w)}%" stop-color="${rgbaStr(rgb, 1)}"/>`);
+            stops.push(`<stop offset="${i === n - 1 ? 100 : off(end - w)}%" stop-color="${rgbaStr(rgb, 1)}"/>`);
+            if (i < n - 1) stops.push(`<stop offset="${off(end)}%" stop-color="${rgbaStr(mixRGB(rgb, colorRGB(collabCols[i + 1])), 1)}"/>`);
+          });
+          collabDefs = `<defs><linearGradient id="collabStripGrad" x1="0" y1="0" x2="1" y2="0">${stops.join('')}</linearGradient></defs>`;
+        }
+        let h = collabDefs;
         // 月份刻度
         const d0 = new Date(min * 864e5);
         let mm = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1) / 864e5;
@@ -4027,7 +4181,7 @@
             const hh = n / mx * (Ht - 4);
             y -= hh;
             h +=
-              `<rect x="${i * bw + .5}" y="${y}" width="${Math.max(1, bw - 1)}" height="${hh}" fill="${vc(k)}" rx="1"/>`;
+              `<rect x="${i * bw + .5}" y="${y}" width="${Math.max(1, bw - 1)}" height="${hh}" fill="${k === 'collab' ? 'url(#collabStripGrad)' : vc(k)}" rx="1"/>`;
           }
           const a = min + i * bin,
             z = Math.min(max, a + bin - 1);
@@ -4112,7 +4266,7 @@
           $('#q').value = '';
         });
         S.v.forEach(v => add(VEND[v].n, () => S.v = S.v.filter(x => x !== v), VEND[v].c));
-        if (S.co !== 'all') add(S.co === 'only' ? '仅合作' : '仅单模型', () => S.co = 'all', COLLAB_C);
+        if (S.co !== 'all') add(S.co === 'only' ? '仅合作' : '仅单模型', () => S.co = 'all', collabMixColor(allCollabColors()));
         S.ser.forEach(s => add(esc(s), () => S.ser = S.ser.filter(x => x !== s), vc(W.find(w => w.series === s)?.cls)));
         S.tier.forEach(t => add('档位 ' + t, () => S.tier = S.tier.filter(x => x !== t)));
         if (S.vf || S.vt) add(`版本 ${S.vf || '最早'} → ${S.vt || '最新'}`, () => {
@@ -4188,22 +4342,21 @@
         for (const x of arr) {
           x.label = S.grp === 'v' ? (x.key === 'collab' ? '合作作品' : VEND[x.key].n) : S.grp === 'month' ? x.key.replace(
             '.', ' 年 ') + ' 月' : x.key;
-          x.color = S.grp === 'v' ? vc(x.key) : S.grp === 'model' ? vc(x.items[0].cls) : 'var(--ac)';
+          x.color = S.grp === 'v' ? (x.key === 'collab' ? collabGradient(allCollabColors(x.items), 1) : vc(x.key)) : S.grp === 'model' ? workColor(x.items[0]) : 'var(--ac)';
         }
         return arr;
       }
 
       function card(w, i) {
-        const c = vc(w.cls);
+        const c = workColor(w);
         const st = w.st;
         return `<a class="card" href="${URLF(w.file)}" target="_blank" rel="noopener" data-f="${esc(w.file)}" data-vendor="${esc(w.cls)}" style="--vc:${c};animation-delay:${Math.min(i, 24) * 18}ms">
-    <div class="top">${badge(w)}<span class="legacy-date num">${w.date}</span></div>
-    <span class="tools">
+    <div class="top">${badge(w)}<span class="tools">
       <button class="tbtn cmp${CMP.includes(w.file) ? ' on' : ''}" data-a="cmp" title="加入对比 (最多 4 件)" aria-label="加入对比">${ic('cmp')}</button>
       <button class="tbtn${FAV.has(w.file) ? ' on' : ''}" data-a="fav" title="收藏" aria-label="收藏">${ic('star')}</button>
-    </span>
+    </span><span class="legacy-date num">${w.date}</span></div>
     <h3>${esc(w.name)}</h3>
-    <div class="sub"><span class="v num">${esc(verLabel(w))}</span><span class="date-sep">·</span><span class="modern-date num">${w.date}</span></div>
+    <div class="sub"><span class="v num">${esc(verLabel(w))}</span><span class="date-sep">·</span><span class="dense-date num">${w.date}</span></div>
     ${FULL ? '/*PAL*/' : ''}
     <div class="meta"><span class="num" title="文件大小">${fmtKB(w.size)}</span>${FULL ? '/*LN*/' : ''}<span>${rel(w.dn)}</span>${SEEN.has(w.file) ? '<span title="看过">· 看过</span>' : ''}<span class="go">打开 ${ic('r', 2.4).replace('<svg', '<svg width="13" height="13"')}</span></div>
   </a>`
@@ -4272,7 +4425,7 @@
             `<tr class="gr"><td colspan="${COLS.length}" style="background:var(--bg3);font-weight:600;font-size:12.5px"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${g.color};margin-right:8px"></span>${esc(g.label)} <span style="color:var(--tx3);font-weight:400">${g.items.length}</span></td></tr>`;
           for (const w of g.items) {
             rows +=
-              `<tr data-f="${esc(w.file)}" style="--vc:${vc(w.cls)}">
+              `<tr data-f="${esc(w.file)}" style="--vc:${workColor(w)}">
         <td style="width:28px;padding-right:0"><button class="tbtn${FAV.has(w.file) ? ' on' : ''}" data-a="fav" style="width:24px;height:24px;border:0;background:none">${ic('star')}</button></td>
         <td class="nm">${esc(w.name)}${SEEN.has(w.file) ? '' : ' <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);vertical-align:middle;margin-left:4px" title="还没看过"></span>'}</td>
         <td>${badge(w)}</td><td style="color:var(--tx3)">${esc(w.tier && w.tier !== '标准' ? w.tier : '—')}</td>
@@ -4301,8 +4454,8 @@
         el.innerHTML = '<div class="tl">' + [...g.entries()].map(([ym, items]) => {
           const m = new Map();
           items.forEach(w => m.set(w.cls, (m.get(w.cls) || 0) + 1));
-          return `<div class="tlm"><div class="mh"><b class="num">${ym}</b><span>${items.length} 件作品</span><div class="mbar">${VORDER.concat('collab').filter(k => m.get(k)).map(k => `<i style="flex:${m.get(k)};background:${vc(k)}"></i>`).join('')}</div></div>
-      <div class="items">${items.map(w => `<a class="tli" href="${URLF(w.file)}" target="_blank" data-f="${esc(w.file)}" style="--vc:${vc(w.cls)};text-decoration:none"><span class="d">${String(w.d).padStart(2, '0')} 日</span><span class="nm">${esc(w.name)}</span>${badge(w)}<span class="v">${esc(verLabel(w))} · ${fmtKB(w.size)}</span></a>`).join('')}</div></div>`;
+          return `<div class="tlm"><div class="mh"><b class="num">${ym}</b><span>${items.length} 件作品</span><div class="mbar">${VORDER.concat('collab').filter(k => m.get(k)).map(k => `<i style="flex:${m.get(k)};background:${collabBg(k)}"></i>`).join('')}</div></div>
+      <div class="items">${items.map(w => `<a class="tli" href="${URLF(w.file)}" target="_blank" data-f="${esc(w.file)}" style="--vc:${workColor(w)};text-decoration:none"><span class="d">${String(w.d).padStart(2, '0')} 日</span><span class="nm">${esc(w.name)}</span>${badge(w)}<span class="v">${esc(verLabel(w))} · ${fmtKB(w.size)}</span></a>`).join('')}</div></div>`;
         }).join('') + '</div>';
       }
 
@@ -4413,7 +4566,7 @@
         const t = $('#tray');
         t.classList.toggle('on', CMP.length > 0 && !CV.open);
         t.innerHTML =
-          `<span class="tt">并排对比</span><div class="its">${CMP.map(f => { const w = BY.get(f); return w ? `<span class="it" style="--vc:${vc(w.cls)}"><i></i>${esc(w.name)}<button data-trx="${esc(f)}" title="移除">${ic('x', 2.4).replace('<svg', '<svg width="12" height="12"')}</button></span>` : ''; }).join('')}${Array.from({ length: Math.max(0, 2 - CMP.length) }, () => '<span class="slot">再选一件</span>').join('')}</div>
+          `<span class="tt">并排对比</span><div class="its">${CMP.map(f => { const w = BY.get(f); return w ? `<span class="it" style="--vc:${workColor(w)}"><i></i>${esc(w.name)}<button data-trx="${esc(f)}" title="移除">${ic('x', 2.4).replace('<svg', '<svg width="12" height="12"')}</button></span>` : ''; }).join('')}${Array.from({ length: Math.max(0, 2 - CMP.length) }, () => '<span class="slot">再选一件</span>').join('')}</div>
     <button class="btn sm ghost" data-trclear>清空</button><button class="btn sm pri" data-trgo ${CMP.length < 2 ? 'disabled style="opacity:.5;cursor:not-allowed"' : ''}>${ic('cmp')}开始对比 ${CMP.length}</button>`;
       }
 
@@ -4438,33 +4591,6 @@
             cardGlowTimers.delete(card);
           }, 950));
         };
-        function positionCardTools(card) {
-          if (PREF.cardTools !== true || !card) return;
-          const tools = card.querySelector('.tools'), date = card.querySelector('.legacy-date'), badge = card.querySelector('.top .badge');
-          if (!tools || !badge) return;
-          const box = card.getBoundingClientRect(), badgeBox = badge.getBoundingClientRect();
-          const dateBox = date && date.getClientRects().length ? date.getBoundingClientRect() : null;
-          const size = 24, width = size * 2 + 4;
-          const left = dateBox ? dateBox.left - box.left - width - 8 : -1;
-          if (dateBox && left >= badgeBox.right - box.left + 6) {
-            tools.style.setProperty('--tools-left', left + 'px');
-            tools.style.setProperty('--tools-right', 'auto');
-            tools.style.setProperty('--tools-top', Math.max(0, dateBox.top - box.top + (dateBox.height - size) / 2) + 'px');
-            tools.style.setProperty('--tools-size', size + 'px');
-          } else {
-            const padding = parseFloat(getComputedStyle(card).paddingTop) || 15;
-            tools.style.setProperty('--tools-left', 'auto');
-            tools.style.setProperty('--tools-right', getComputedStyle(card).paddingRight);
-            tools.style.setProperty('--tools-top', '1px');
-            tools.style.setProperty('--tools-size', Math.max(10, Math.min(20, padding - 3)) + 'px');
-          }
-        }
-        $('#res').addEventListener('pointerover', e => {
-          const card = e.target.closest('.card');
-          if (card && !card.contains(e.relatedTarget)) positionCardTools(card);
-        });
-        $('#res').addEventListener('focusin', e => positionCardTools(e.target.closest('.card')));
-        addEventListener('resize', () => positionCardTools(document.querySelector('#res .card:hover')));
         // 工具栏
         $('#sort').innerHTML = SORTS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
         $('#grp').innerHTML = [
@@ -4555,10 +4681,6 @@
         $('#settingsOverlay').addEventListener('click', e => {
           if (e.target === $('#settingsOverlay')) closeSettings();
         });
-        document.querySelectorAll('input[name="skin"]').forEach(input => input.addEventListener('change', e => {
-          PREF.skin = e.target.value === 'modern' ? 'modern' : 'classic';
-          savePref(); applySkin(); drawFavicon();
-        }));
         $('#syncNewNow').onclick = () => syncTree(true);
         $('#syncNoticeRetry').onclick = () => syncTree(true);
         $('#syncNoticeClose').onclick = () => {
@@ -4848,9 +4970,8 @@
         drawFavicon();
       }
       function applySkin() {
-        document.documentElement.dataset.skin = PREF.skin === 'modern' ? 'modern' : 'classic';
+        document.documentElement.dataset.skin = 'classic';
         document.documentElement.dataset.cardTools = PREF.cardTools === true ? 'on' : 'off';
-        document.querySelectorAll('input[name="skin"]').forEach(x => x.checked = x.value === document.documentElement.dataset.skin);
         $('#cardTools').checked = PREF.cardTools === true;
       }
       function openSettings() {
@@ -5163,7 +5284,7 @@
         const w = BY.get(VW.list[VW.i]);
         if (!w) return;
         markSeen(w.file);
-        $('#vw').style.setProperty('--vc', vc(w.cls));
+        $('#vw').style.setProperty('--vc', workColor(w));
         $('#vPos').textContent = `${VW.i + 1} / ${VW.list.length}`;
         $('#vBadge').innerHTML = badge(w);
         $('#vName').textContent = w.name;
@@ -5264,7 +5385,7 @@
       }
 
       function paneHTML(w) {
-        return `<div class="pane" data-pf="${esc(w.file)}" style="--vc:${vc(w.cls)}"><div class="ph">${badge(w)}<b title="${esc(w.name)}">${esc(w.name)}</b><span class="num" style="font-size:11px;color:var(--tx3);white-space:nowrap">${esc(verLabel(w))}</span>
+        return `<div class="pane" data-pf="${esc(w.file)}" style="--vc:${workColor(w)}"><div class="ph">${badge(w)}<b title="${esc(w.name)}">${esc(w.name)}</b><span class="num" style="font-size:11px;color:var(--tx3);white-space:nowrap">${esc(verLabel(w))}</span>
     <div class="grp"><button class="ib sm" data-p="win" title="在单窗口中打开">${ic('win')}</button><button class="ib sm" data-p="reload" title="重新载入">${ic('reload')}</button><button class="ib sm" data-p="tab" title="新标签打开">${ic('tab')}</button><button class="ib sm" data-p="rm" title="移出对比">${ic('x', 2.2)}</button></div></div>
     <div class="pb"><div class="stage"><div class="frame"></div></div><span class="vsize"></span></div></div>`;
       }
@@ -5356,2213 +5477,22 @@
 
       /* ================= 增强版：代码统计 ================= */
       const STATS_SNAP = {
-        "Qwen 4 Max xHigh 作品 2026.11.20 潮间 TIDE v2.1.19.2.html": {"l":429,"c":15.7,"j":79.9,"t":"潮间 TIDE · 你的个人数字海岸","p":["17292f","e6bd84","000000","456168","bed5d1","c96460"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net","unpkg.com","cdnjs.cloudflare.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":901,"kf":4,"s":294858,"u":null},
-        "Claude Fable 5 作品 2026.06.09 琥珀 OS · AMBER v2.1.12.html": {
-          "s": 171087,
-          "u": 1781766718,
-          "l": 2952,
-          "c": 18.1,
-          "j": 79.7,
-          "t": "琥珀 OS · AMBER",
-          "p": ["ffb454", "ffffff", "000000", "f0717d", "46d4c4", "82aaff"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 428,
-          "kf": 8
-        },
-        "Claude Fable 5 作品 2026.06.10 EMBER OS v2.1.16.html": {
-          "s": 154346,
-          "u": 1781766718,
-          "l": 2683,
-          "c": 16.1,
-          "j": 81.9,
-          "t": "EMBER OS",
-          "p": ["000000", "ff9e64", "ffffff", "7aa89f", "23232f", "e8743c"],
-          "x": ["fonts.googleapis.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 398,
-          "kf": 9
-        },
-        "Claude Fable 5 作品 2026.06.10 LUMEN OS v2.1.14.html": {
-          "s": 128727,
-          "u": 1781766718,
-          "l": 1823,
-          "c": 20.8,
-          "j": 76.7,
-          "t": "LUMEN OS",
-          "p": ["ffb454", "59c2ff", "ffffff", "000000", "f07178", "d2a6ff"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdnjs.cloudflare.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 388,
-          "kf": 10
-        },
-        "Claude Fable 5 作品 2026.06.13 BLOODTHORN OS v2.1.17.1.html": {
-          "s": 154728,
-          "u": 1781299122,
-          "l": 2166,
-          "c": 20.6,
-          "j": 77.6,
-          "t": "BLOODTHORN OS — 血棘秘典",
-          "p": ["9c1626", "c9a45c", "e8394b", "000000", "3c2e44", "ffffff"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 422,
-          "kf": 10
-        },
-        "Claude Fable 5 作品 2026.06.13 墨枢 SUMI-OS v2.1.17.html": {
-          "s": 158393,
-          "u": 1781299122,
-          "l": 2881,
-          "c": 17.2,
-          "j": 81,
-          "t": "墨枢 SUMI-OS",
-          "p": ["dcd7ba", "e6c384", "7e9cd8", "16161d", "e46876", "957fb8"],
-          "x": ["fonts.googleapis.com", "unpkg.com", "cdn.jsdelivr.net", "cdnjs.cloudflare.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 412,
-          "kf": 14
-        },
-        "Claude Fable 5 作品 2026.07.02 AeroOS — 网页操作系统 v2.1.18.1.html": {
-          "s": 143722,
-          "u": 1783040438,
-          "l": 1796,
-          "c": 17.9,
-          "j": 79.3,
-          "t": "AeroOS — 网页操作系统",
-          "p": ["ffffff", "0a4470", "4d5a64", "26608d", "cfe8f7", "31a8e8"],
-          "x": ["fonts.googleapis.com", "unpkg.com", "cdnjs.cloudflare.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 442,
-          "kf": 4
-        },
-        "Claude Fable 5 作品 2026.07.03 墨渊 OS · InkAbyss v2.1.18.1.html": {
-          "s": 163828,
-          "u": 1783040438,
-          "l": 3122,
-          "c": 16.8,
-          "j": 80.5,
-          "t": "墨渊 OS · InkAbyss",
-          "p": ["e8b04b", "ffffff", "57d6c2", "000000", "e0566b", "1a2432"],
-          "x": ["fonts.googleapis.com", "cdnjs.cloudflare.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 440,
-          "kf": 7
-        },
-        "Claude Fable 5 作品 2026.09.22 松墨 OS v2.1.18.6.html": {
-          "s": 171444,
-          "u": 1790141587,
-          "l": 2462,
-          "c": 17.2,
-          "j": 79.8,
-          "t": "松墨 OS · PineInk WebOS",
-          "p": ["e6ac48", "ffffff", "000000", "a8730f", "e2604c", "54d6a4"],
-          "x": ["fonts.googleapis.com", "cdnjs.cloudflare.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 506,
-          "kf": 9
-        },
-        "Claude Fable 5.1 High 作品 2026.11.09 蚀汐 OS v2.1.19.2.html": {
-          "l": 2029,
-          "c": 16.1,
-          "j": 83.2,
-          "t": "蚀汐 OS · Etched Tide",
-          "p": ["ffffff", "000000", "e0a458", "d96a5a", "ebe4d6", "b8402f"],
-          "x": ["fonts.googleapis.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1031,
-          "kf": 11,
-          "s": 348273,
-          "u": 1794161222
-        },
-        "Claude Fable 5.1 作品 2026.09.04 AquaDesk v2.1.18.3.html": {
-          "s": 248644,
-          "u": 1788602398,
-          "l": 1366,
-          "c": 16.8,
-          "j": 72.9,
-          "t": "AquaDesk · Web OS",
-          "p": ["ffffff", "1b8cf2", "000000", "001e46", "0b4f9e", "7ee0ff"],
-          "x": ["fonts.googleapis.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 729,
-          "kf": 11
-        },
-        "Claude Fable 5.1 作品 2026.09.04 Folio OS v2.1.18.4.html": {
-          "s": 257267,
-          "u": 1788602398,
-          "l": 2108,
-          "c": 13.5,
-          "j": 85.6,
-          "t": "Folio OS — 浏览器中的印刷工坊",
-          "p": ["e2470a", "000000", "ffffff", "2a2622", "ff6a1a", "efe6d6"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 849,
-          "kf": 8
-        },
-        "Claude Fable 5.1 作品 2026.09.04 IndigoXP v2.1.18.3.html": {
-          "s": 221392,
-          "u": 1788602398,
-          "l": 1379,
-          "c": 17.5,
-          "j": 80.5,
-          "t": "IndigoXP · Web OS",
-          "p": ["ffffff", "000000", "ffc93c", "0d7c8a", "333333", "37c0cf"],
-          "x": ["fonts.googleapis.com", "cdnjs.cloudflare.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 750,
-          "kf": 13
-        },
-        "Claude Fable 5.1 作品 2026.09.04 Limoni OS v2.1.18.3.html": {
-          "s": 302834,
-          "u": 1788602398,
-          "l": 2687,
-          "c": 14,
-          "j": 84.3,
-          "t": "Limoni OS · 柠檬桌面",
-          "p": ["ffffff", "f5d33f", "1b2532", "1f5fae", "dddddd", "f28b82"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 925,
-          "kf": 7
-        },
-        "Claude Fable 5.1 作品 2026.09.04 墨屿 OS v2.1.18.3.html": {
-          "s": 248553,
-          "u": 1788602398,
-          "l": 2392,
-          "c": 17.7,
-          "j": 81.6,
-          "t": "墨屿 OS · Moyu Web Desktop",
-          "p": ["ffffff", "000000", "e2542f", "ebe6da", "2a2d3a", "ff7b72"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 727,
-          "kf": 9
-        },
-        "Claude Fable 5.1 作品 2026.09.04 肥 OS v2.1.18.3.html": {
-          "s": 260933,
-          "u": 1788602398,
-          "l": 1750,
-          "c": 16.3,
-          "j": 76,
-          "t": "肥 · FAT OS",
-          "p": ["ffffff", "e4573d", "0b0e13", "ef6b6b", "f2a65a", "6fb59a"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 781,
-          "kf": 8
-        },
-        "Claude Fable 5.1 作品 2026.09.26 砚 OS v2.1.18.7.html": {
-          "s": 245172,
-          "u": 1790413481,
-          "l": 1503,
-          "c": 15.1,
-          "j": 82.5,
-          "t": "砚 · YanOS",
-          "p": ["ffffff", "d9543b", "7f7f7f", "000000", "dddddd", "4fa38a"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "fs"],
-          "fn": 893,
-          "kf": 6
-        },
-        "Claude Fable 5.1 作品 2026.10.01 潮骸 OS v2.1.18.9.html": {
-          "s": 272164,
-          "u": 1790794840,
-          "l": 2298,
-          "c": 12.4,
-          "j": 85.9,
-          "t": "潮骸 · TIDEBONE OS",
-          "p": ["c9713a", "ffffff", "000000", "e9e2d0", "7ee8c2", "142322"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "unpkg.com", "cdnjs.cloudflare.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 880,
-          "kf": 4
-        },
-        "Claude Fable 5.2 High 作品 2026.11.10 Ripple OS v2.1.19.2.html": {
-          "l": 1440,
-          "c": 17.6,
-          "j": 80.6,
-          "t": "Ripple OS · 涟漪",
-          "p": ["ffffff", "000000", "2aa9f5", "cf3527", "ff8080", "9cc4dc"],
-          "x": ["fonts.googleapis.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 923,
-          "kf": 8,
-          "s": 275611,
-          "u": 1794285280
-        },
-        "Claude Fable 5.2 xHigh 作品 2026.11.10 墨 OS v2.1.19.2.html": {
-          "l": 1153,
-          "c": 16.5,
-          "j": 83,
-          "t": "墨 OS",
-          "p": ["ff5b37", "ffffff", "000000", "ff3b5c", "3ecf8e", "333333"],
-          "x": ["fonts.googleapis.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 872,
-          "kf": 11,
-          "s": 222822,
-          "u": 1794266128
-        },
-        "Claude Fable 5.2 xHigh 作品 2026.11.10 墨屿 OS v2.1.19.2.html": {
-          "l": 1317,
-          "c": 7,
-          "j": 92.5,
-          "t": "墨屿 OS",
-          "p": ["e8553a", "ffffff", "ece4d8", "322414", "000000", "cc0000"],
-          "x": ["fonts.googleapis.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 870,
-          "kf": 8,
-          "s": 228603,
-          "u": 1794266980
-        },
-        "Claude Fable 5.2 xHigh 作品 2026.11.10 朱墨 OS v2.1.19.2.html": {
-          "l": 1161,
-          "c": 14,
-          "j": 85.5,
-          "t": "朱墨 OS",
-          "p": ["e5482d", "ffffff", "000000", "ece4d6", "3b352e", "a99f8f"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 878,
-          "kf": 7,
-          "s": 226210,
-          "u": 1794267178
-        },
-        "Claude Fable 5.2 xHigh 作品 2026.11.10 殃簿 OS v2.1.19.2.html": {
-          "l": 963,
-          "c": 15.7,
-          "j": 83.6,
-          "t": "殃簿 · 长眠旅社夜班终端",
-          "p": ["ffffff", "c8281d", "000000", "d6c089", "8f846c", "f1e8d0"],
-          "x": ["fonts.googleapis.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 867,
-          "kf": 7,
-          "s": 210796,
-          "u": 1794281348
-        },
-        "Claude Fable 5.2 xHigh 作品 2026.11.10 殓波 OS v2.1.19.2.html": {
-          "l": 1262,
-          "c": 15.4,
-          "j": 84.1,
-          "t": "殓波 · 榆渡第四转播站夜班终端",
-          "p": ["000000", "ffffff", "c5381f", "d9d2be", "7fbf9a", "333333"],
-          "x": ["fonts.googleapis.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 812,
-          "kf": 10,
-          "s": 218966,
-          "u": 1794281394
-        },
-        "Claude Fable 5.2 xHigh 作品 2026.11.10 砚 OS v2.1.19.2.html": {
-          "l": 1124,
-          "c": 12.7,
-          "j": 86.7,
-          "t": "砚 OS",
-          "p": ["e2543a", "ffffff", "000000", "ede5d8", "322414", "ff6b6b"],
-          "x": ["fonts.googleapis.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 892,
-          "kf": 6,
-          "s": 218514,
-          "u": 1794267124
-        },
-        "Claude Haiku 5.5 Max 作品 2026.11.06 拓印 OS v2.1.19.2.html": {
-          "s": 402820,
-          "u": 1794064933,
-          "l": 7340,
-          "c": 15.5,
-          "j": 84,
-          "t": "拓印 · TàYìn 桌面系统",
-          "p": ["ece3cf", "000000", "ffffff", "211c15", "d9432e", "8fb89a"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 894,
-          "kf": 11
-        },
-        "Claude Opus 4.5 作品 2026.01.16 AeroOS v1.html": {
-          "s": 95020,
-          "u": 1780220028,
-          "l": 2612,
-          "c": 29.7,
-          "j": 68.5,
-          "t": "AeroOS - Windows 7 Style Web Desktop",
-          "p": ["ffffff", "1a1a2e", "508cdc", "000000", "0066cc", "80b0e0"],
-          "x": ["fonts.googleapis.com", "cdnjs.cloudflare.com", "www.wikipedia.org"],
-          "f": ["ls", "canvas", "touch", "fs"],
-          "fn": 166,
-          "kf": 3
-        },
-        "Claude Opus 4.5 作品 2026.01.16 AuroraOS v1.html": {
-          "s": 126787,
-          "u": 1780220028,
-          "l": 3439,
-          "c": 37,
-          "j": 59.6,
-          "t": "AuroraOS - Web Desktop Environment",
-          "p": ["ffffff", "0a0e27", "ffd93d", "ff6b6b", "6bcb77", "ff6b9d"],
-          "x": ["cdn.jsdelivr.net", "cdnjs.cloudflare.com", "bundle.run"],
-          "f": ["ls", "canvas", "drag", "touch", "fs"],
-          "fn": 144,
-          "kf": 10
-        },
-        "Claude Opus 4.7 Thinking 作品 2026.05.08 Atelier — A Paper Operating System v2.1.2.html": {
-          "s": 108425,
-          "u": 1780220028,
-          "l": 2265,
-          "c": 22.7,
-          "j": 75.6,
-          "t": "Atelier — A Paper Operating System",
-          "p": ["1a1814", "c89211", "8b2a1f", "f1e7d0", "d96b3a", "ffffff"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 224,
-          "kf": 3
-        },
-        "Claude Opus 4.7 作品 2026.05.03 Meadow OS v2.1.html": {
-          "s": 110289,
-          "u": 1780220028,
-          "l": 3040,
-          "c": 20.8,
-          "j": 75.5,
-          "t": "Meadow OS — A Quiet Computer",
-          "p": ["1f2622", "f4f1e8", "3d5b3a", "a4b0ae", "b85c38", "000000"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "ls", "zip", "drag", "touch", "fs"],
-          "fn": 239,
-          "kf": 3
-        },
-        "Claude Opus 4.8 Thinking 作品 2026.05.31 NIMBUS OS v2.1.12.html": {
-          "s": 98014,
-          "u": 1780220028,
-          "l": 1432,
-          "c": 12.7,
-          "j": 83.9,
-          "t": "NIMBUS OS",
-          "p": ["f0a868", "140e1e", "f4ece2", "00ff00", "5fb3a9", "9d6ba8"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "drag", "touch", "fs"],
-          "fn": 351,
-          "kf": 5
-        },
-        "Claude Opus 4.8 Thinking 作品 2026.06.19 NOVA OS v2.1.18.html": {
-          "s": 113989,
-          "u": 1781845946,
-          "l": 1818,
-          "c": 15.6,
-          "j": 80.2,
-          "t": "NOVA OS — 浏览器桌面系统",
-          "p": ["ffffff", "3dd7c2", "ff5d6c", "000000", "f4c66a", "062420"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net", "cdnjs.cloudflare.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 348,
-          "kf": 3
-        },
-        "Claude Opus 4.8 作品 2026.05.29 EMBER OS v2.1.11.html": {
-          "s": 111420,
-          "u": 1780220028,
-          "l": 1583,
-          "c": 17.9,
-          "j": 80.2,
-          "t": "EMBER OS",
-          "p": ["e8a13c", "16110d", "ffffff", "b3a18c", "f0e6d8", "d2632a"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 330,
-          "kf": 5
-        },
-        "Claude Opus 4.8 作品 2026.05.29 NOCTA · Web OS v2.1.11.html": {
-          "s": 92832,
-          "u": 1780220028,
-          "l": 1279,
-          "c": 18.2,
-          "j": 80.1,
-          "t": "NOCTA · Web OS",
-          "p": ["e8a13a", "c4502b", "f4e9d8", "1a120a", "7d6e58", "7a2a16"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 285,
-          "kf": 5
-        },
-        "Claude Opus 4.8 作品 2026.05.29 VERDANT OS Garden v2.1.11.html": {
-          "s": 113992,
-          "u": 1790330870,
-          "l": 1502,
-          "c": 18.3,
-          "j": 79.8,
-          "t": "VERDANT OS",
-          "p": ["d9a05b", "ffffff", "000000", "f2c178", "8fae8b", "102b27"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 320,
-          "kf": 7
-        },
-        "Claude Opus 4.8 作品 2026.05.29 VERDANT OS Virgin v2.1.11.html": {
-          "s": 102054,
-          "u": 1790330870,
-          "l": 1784,
-          "c": 20.6,
-          "j": 77.3,
-          "t": "VERDANT OS",
-          "p": ["e0a64a", "f3e9d8", "1a1410", "c7b69b", "7c9a6a", "c5683f"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 315,
-          "kf": 4
-        },
-        "Claude Opus 4.8 作品 2026.05.29 VERDANT OS v2.1.11.html": {
-          "s": 103945,
-          "u": 1780220028,
-          "l": 1620,
-          "c": 23,
-          "j": 74.4,
-          "t": "VERDANT OS",
-          "p": ["ffffff", "e8b04b", "8fbf6e", "000000", "d97049", "3f6630"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 265,
-          "kf": 7
-        },
-        "Claude Opus 5 Max 作品 2026.09.02 硯 OS v2.1.18.3.html": {
-          "s": 235171,
-          "u": 1788404811,
-          "l": 3753,
-          "c": 12.4,
-          "j": 81.6,
-          "t": "硯 OS · Inkstone Web Desktop",
-          "p": ["d9503c", "d8a441", "ffffff", "000000", "a3341f", "ece3d4"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 712,
-          "kf": 10
-        },
-        "Claude Opus 5 Max 作品 2026.09.14 URUSHI OS v2.1.18.5.html": {
-          "s": 213400,
-          "u": 1789399637,
-          "l": 2749,
-          "c": 15.4,
-          "j": 82,
-          "t": "漆 · URUSHI OS",
-          "p": ["e2482f", "c9a227", "ffffff", "000000", "ece4d4", "6a6155"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 734,
-          "kf": 14
-        },
-        "Claude Opus 5.5 High 作品 2026.09.29 CDE OS v2.1.18.7.html": {
-          "s": 387962,
-          "u": 1790685177,
-          "l": 3841,
-          "c": 14.1,
-          "j": 85.3,
-          "t": "CDE/OS · 浏览器桌面环境",
-          "p": ["d9a441", "000000", "ffffff", "c8553d", "ebe2ce", "2b3442"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "fs"],
-          "fn": 897,
-          "kf": 13
-        },
-        "Claude Opus 5.5 High 作品 2026.11.06 朱砂 OS v2.1.19.2.html": {
-          "s": 446151,
-          "u": 1794064933,
-          "l": 4144,
-          "c": 12.7,
-          "j": 86.9,
-          "t": "朱砂 OS",
-          "p": ["ffffff", "000000", "e8542f", "ff7a66", "222222", "8b8577"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1082,
-          "kf": 14
-        },
-        "Claude Opus 5.5 High 作品 2026.11.10 朱砂 OS v2.1.19.2.html": {
-          "l": 1885,
-          "c": 9.7,
-          "j": 89.7,
-          "t": "朱砂 OS",
-          "p": ["e2552f", "ffffff", "000000", "ebe5d8", "ff7b6b", "a9a395"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 857,
-          "kf": 5,
-          "s": 277545,
-          "u": 1794267048
-        },
-        "Claude Opus 5.5 Low 作品 2026.09.23 砚 OS v2.1.18.6.html": {
-          "s": 189183,
-          "u": 1790141587,
-          "l": 1233,
-          "c": 15.8,
-          "j": 81.9,
-          "t": "砚 OS",
-          "p": ["ffffff", "000000", "c23a22", "dddddd", "333333", "b1843a"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 730,
-          "kf": 7
-        },
-        "Claude Opus 5.5 Low 作品 2026.09.29 RISO OS v2.1.18.7.html": {
-          "s": 246551,
-          "u": 1790685177,
-          "l": 1898,
-          "c": 7.8,
-          "j": 91.3,
-          "t": "RISO/OS — 孔版印刷桌面",
-          "p": ["ffffff", "17150f", "ff4a1c", "2a3cff", "14a578", "ffcf2e"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 856,
-          "kf": 8
-        },
-        "Claude Opus 5.5 Low 作品 2026.10.01 LICHENFORGE v2.1.18.9.html": {
-          "s": 229350,
-          "u": 1790873871,
-          "l": 1465,
-          "c": 15.2,
-          "j": 83.9,
-          "t": "LICHENFORGE · 地衣熔铸",
-          "p": ["0b0d0c", "3c5400", "ff7a45", "ffffff", "c8f560", "ffd23f"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 756,
-          "kf": 6
-        },
-        "Claude Opus 5.5 Low 作品 2026.10.02 VERDIGRAM v2.1.18.9.html": {
-          "s": 254190,
-          "u": 1790873871,
-          "l": 1782,
-          "c": 11.7,
-          "j": 86.6,
-          "t": "VERDIGRAM · 铜绿测绘系统",
-          "p": ["000000", "ffffff", "c9304a", "5ee6b8", "7f948d", "ff8b3d"],
-          "x": ["fonts.googleapis.com", "cdn.jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 943,
-          "kf": 7
-        },
-        "Claude Opus 5.5 Low 作品 2026.10.15 FERROMOSS v2.1.19.html": {
-          "s": 244079,
-          "u": 1792360181,
-          "l": 1311,
-          "c": 12.2,
-          "j": 85.9,
-          "t": "磁藓纪 · FERROMOSS",
-          "p": ["6ff2c1", "ffffff", "000000", "0b8660", "ff6b35", "cc3333"],
-          "x": ["fonts.googleapis.com", "cdn.jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 943,
-          "kf": 7
-        },
-        "Claude Opus 5.5 Low 作品 2026.10.29 汐砚 OS v2.1.19.1.html": {
-          "s": 239229,
-          "u": 1793448124,
-          "l": 1425,
-          "c": 13.9,
-          "j": 85.5,
-          "t": "汐砚 · 砚潮系统",
-          "p": ["ffffff", "e4573d", "000000", "dfe7dd", "ff7b6b", "cfa864"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1045,
-          "kf": 8
-        },
-        "Claude Opus 5.5 Low 作品 2026.10.31 AERUGO v2.1.19.1.html": {
-          "s": 272571,
-          "u": 1793448124,
-          "l": 2070,
-          "c": 14.3,
-          "j": 84.8,
-          "t": "苔铜纪 · AERUGO",
-          "p": ["0b100f", "ffffff", "5ccfa8", "e4572e", "e9e3d2", "9fb2a9"],
-          "x": ["fonts.googleapis.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 817,
-          "kf": 6
-        },
-        "Claude Opus 5.5 Low 作品 2026.11.02 汞砚 OS v2.1.19.2.html": {
-          "s": 294461,
-          "u": 1794064933,
-          "l": 2149,
-          "c": 14.9,
-          "j": 83.4,
-          "t": "汞砚 OS · Mercury Inkstone",
-          "p": ["ffffff", "000000", "dddddd", "e5482c", "222222", "888888"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 893,
-          "kf": 12
-        },
-        "Claude Opus 5.5 Low 作品 2026.11.08 穹碑 OS v2.1.19.2.html": {
-          "l": 1434,
-          "c": 14.8,
-          "j": 84.4,
-          "t": "穹碑 OS · КОЛОСС",
-          "p": ["ffffff", "d23a22", "000000", "ebe6db", "4caf7a", "333333"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 918,
-          "kf": 8,
-          "s": 261382,
-          "u": 1794110140
-        },
-        "Claude Opus 5.5 作品 2026.10.07 Mothgrid v2.1.18.9.html": {
-          "s": 364022,
-          "u": 1792360181,
-          "l": 4046,
-          "c": 12.5,
-          "j": 87,
-          "t": "Mothgrid · 蛾光测绘",
-          "p": ["ffb347", "000000", "ffffff", "b4530c", "6e6254", "efe4d0"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1008,
-          "kf": 8
-        },
-        "Claude Opus 5.5 作品 2026.10.31 沙丘 OS v2.1.19.2.html": {
-          "s": 334803,
-          "u": 1793448124,
-          "l": 2459,
-          "c": 13.9,
-          "j": 85.4,
-          "t": "沙丘 OS · Dune",
-          "p": ["ffffff", "e8832f", "000000", "7fb6e0", "503214", "7fbf86"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1090,
-          "kf": 13
-        },
-        "Claude Opus 5.5 作品 2026.11.10 AERIS OS v2.1.19.2.html": {
-          "l": 2339,
-          "c": 16.3,
-          "j": 82.3,
-          "t": "AERIS OS · 晴空",
-          "p": ["ffffff", "000000", "0b2a44", "2fb4ff", "ff7a6a", "7fd4ff"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1049,
-          "kf": 13,
-          "s": 396304,
-          "u": 1794285230
-        },
-        "Claude Sonnet 4.6 作品 2026.04.18 青丝 OS v特殊提示词.html": {
-          "s": 90540,
-          "u": 1780220028,
-          "l": 2175,
-          "c": 25.3,
-          "j": 70.5,
-          "t": "青丝 OS · QuadCore",
-          "p": ["d96868", "000000", "e8e2d3", "ffffff", "142940", "7ab09d"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "drag"],
-          "fn": 158,
-          "kf": 3
-        },
-        "Claude Sonnet 4.6 作品 2026.04.21 VOLT OS v特殊提示词.html": {
-          "s": 142144,
-          "u": 1780220028,
-          "l": 3559,
-          "c": 21.4,
-          "j": 74.4,
-          "t": "VOLT OS",
-          "p": ["ffd700", "0a0a0a", "333333", "ff4444", "660000", "66aaff"],
-          "x": [],
-          "f": ["ls", "canvas"],
-          "fn": 206,
-          "kf": 6
-        },
-        "Claude Sonnet 4.6 作品 2026.05.01 NEXUS OS v2.html": {
-          "s": 144438,
-          "u": 1780220028,
-          "l": 3781,
-          "c": 24.8,
-          "j": 73.1,
-          "t": "NEXUS OS",
-          "p": ["e8ff47", "ff5050", "000000", "00d4ff", "ffffff", "1a1a2e"],
-          "x": ["fonts.googleapis.com"],
-          "f": ["opfs", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 247,
-          "kf": 7
-        },
-        "Claude Sonnet 4.6 作品 2026.05.02 StormOS v2.1.html": {
-          "s": 136662,
-          "u": 1780220028,
-          "l": 3390,
-          "c": 24.6,
-          "j": 72.6,
-          "t": "StormOS",
-          "p": ["2dd4f0", "071418", "e74c3c", "14849e", "1abc9c", "f39c12"],
-          "x": ["fonts.googleapis.com"],
-          "f": ["opfs", "ls", "canvas", "zip", "drag", "touch"],
-          "fn": 260,
-          "kf": 9
-        },
-        "Claude Sonnet 5.5 High 作品 2026.10.01 DRAWER-7 v2.1.18.9.html": {
-          "s": 317337,
-          "u": 1790794840,
-          "l": 2061,
-          "c": 8.1,
-          "j": 91.2,
-          "t": "DRAWER-7 · 七号抽屉 值班终端",
-          "p": ["d8b84a", "b3261e", "ffffff", "000000", "e04a2c", "ddd6bb"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 995,
-          "kf": 19
-        },
-        "Claude Sonnet 5.5 High 作品 2026.10.01 Luna OS v2.1.18.9.html": {
-          "s": 311056,
-          "u": 1790873871,
-          "l": 1612,
-          "c": 4.4,
-          "j": 88.6,
-          "t": "Luna OS · 浏览器桌面系统",
-          "p": ["ffffff", "d8402a", "8795b8", "0b3d91", "7d1b10", "0b1e4f"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 962,
-          "kf": 4
-        },
-        "Claude Sonnet 5.5 High 作品 2026.10.01 岩台 OS v2.1.18.9.html": {
-          "s": 291883,
-          "u": 1790873871,
-          "l": 1746,
-          "c": 9.4,
-          "j": 89.4,
-          "t": "岩台 · 石质桌面系统",
-          "p": ["000000", "e9a23b", "ffffff", "7b3a30", "26241d", "cfc9b6"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 900,
-          "kf": 5
-        },
-        "Claude Sonnet 5.5 High 作品 2026.10.01 沉灯 OS v2.1.18.9.html": {
-          "s": 284355,
-          "u": 1790873871,
-          "l": 1955,
-          "c": 14.6,
-          "j": 84.6,
-          "t": "沉灯 · 槐渡三院病案终端",
-          "p": ["c8312b", "000000", "ffffff", "d9ba4b", "cfd8c2", "2a3b31"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 997,
-          "kf": 10
-        },
-        "Claude Sonnet 5.5 High 作品 2026.10.01 烬室 OS v2.1.18.9.html": {
-          "s": 270303,
-          "u": 1790794840,
-          "l": 1400,
-          "c": 8.5,
-          "j": 90.8,
-          "t": "烬室 · 十三号房终端",
-          "p": ["c2342a", "000000", "d9b23a", "7df0c0", "9b1f17", "ffffff"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 977,
-          "kf": 15
-        },
-        "Claude Sonnet 5.5 High 作品 2026.10.01 烬更 OS v2.1.18.9.html": {
-          "s": 280392,
-          "u": 1790794840,
-          "l": 2039,
-          "c": 8.5,
-          "j": 90.9,
-          "t": "烬更 · 第七进偏房守夜终端",
-          "p": ["b5301f", "cdb57c", "62e8b4", "ffffff", "000000", "e6dcc3"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1040,
-          "kf": 19
-        },
-        "Claude Sonnet 5.5 High 作品 2026.10.19 游标 OS v2.1.19.1.html": {
-          "s": 299970,
-          "u": 1792360181,
-          "l": 1562,
-          "c": 17.9,
-          "j": 81.5,
-          "t": "游标 · VERNIER OS",
-          "p": ["000000", "ffffff", "e8b04b", "8ea4af", "dbe6ea", "7fd1b9"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 964,
-          "kf": 7
-        },
-        "Claude Sonnet 5.5 High 作品 2026.10.31 岩层 OS v2.1.19.2.html": {
-          "s": 262622,
-          "u": 1793448124,
-          "l": 1258,
-          "c": 16.7,
-          "j": 82.7,
-          "t": "岩层 OS · STRATA",
-          "p": ["000000", "ffffff", "e0a23b", "1a1f26", "dddddd", "cc3333"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 979,
-          "kf": 7
-        },
-        "Claude Sonnet 5.5 High 作品 2026.11.04 砾光 OS v2.1.19.2.html": {
-          "s": 273875,
-          "u": 1794064933,
-          "l": 1066,
-          "c": 10.3,
-          "j": 89.2,
-          "t": "砾光 OS · Gravelight",
-          "p": ["ff6b3d", "ffffff", "1b0b04", "3dd68c", "c8ebd7", "b5e35a"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1029,
-          "kf": 8
-        },
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 ISOLUME v2.1.18.7.html": {
-          "s": 444226,
-          "u": 1790685177,
-          "l": 2997,
-          "c": 14.1,
-          "j": 84.1,
-          "t": "ISOLUME · 等光线桌面",
-          "p": ["ff6a3d", "000000", "ffffff", "0c2a2f", "9fb6ae", "c8203c"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "fs"],
-          "fn": 1158,
-          "kf": 11
-        },
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 Mycelume v2.1.18.7.html": {
-          "s": 423105,
-          "u": 1790685177,
-          "l": 3753,
-          "c": 18.1,
-          "j": 80.8,
-          "t": "Mycelume · 菌光桌面",
-          "p": ["ffffff", "000000", "ffb454", "ff6b7d", "e2f0be", "a9b09a"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 1212,
-          "kf": 11
-        },
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 PALYN OS v2.1.18.7.html": {
-          "s": 391218,
-          "u": 1790685177,
-          "l": 2198,
-          "c": 17.4,
-          "j": 82.1,
-          "t": "PALYN OS · 花粉静电",
-          "p": ["f2c53d", "000000", "ffffff", "ebe7d4", "a9b1a3", "b07800"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "fs"],
-          "fn": 1140,
-          "kf": 10
-        },
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 Stratolith v2.1.18.7.html": {
-          "s": 336862,
-          "u": 1790685177,
-          "l": 2395,
-          "c": 7.8,
-          "j": 91.1,
-          "t": "Stratolith · 岩层桌面",
-          "p": ["c6f24e", "ffffff", "ece7d6", "0b1408", "55635f", "21353b"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "fs"],
-          "fn": 1227,
-          "kf": 7
-        },
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 TEPHRA OS v2.1.18.7.html": {
-          "s": 395335,
-          "u": 1790685177,
-          "l": 3760,
-          "c": 16.3,
-          "j": 82,
-          "t": "TEPHRA OS · 温层",
-          "p": ["ffffff", "000000", "ffa12e", "ff5a36", "ffe28a", "8a8273"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 876,
-          "kf": 12
-        },
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 Tarn 潭 v2.1.18.7.html": {
-          "s": 380057,
-          "u": 1790685177,
-          "l": 2948,
-          "c": 7.5,
-          "j": 91.3,
-          "t": "Tarn 潭 · 等深绽放操作系统",
-          "p": ["ff6a4a", "1b0a05", "ece6d3", "ff8a76", "6c827e", "ffffff"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1074,
-          "kf": 11
-        },
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 叠影 OS v2.1.18.7.html": {
-          "s": 380625,
-          "u": 1790685177,
-          "l": 4166,
-          "c": 16.8,
-          "j": 82.4,
-          "t": "叠影 OS · Ghostgauge",
-          "p": ["ffffff", "ff7a3d", "000000", "ece6d6", "ff5a6a", "ffc857"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "fs"],
-          "fn": 1160,
-          "kf": 9
-        },
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 烬璃 OS v2.1.18.7.html": {
-          "s": 416153,
-          "u": 1790685177,
-          "l": 4389,
-          "c": 5.7,
-          "j": 92.7,
-          "t": "烬璃 · Cinderglass OS",
-          "p": ["ff6a3d", "ffb35c", "e9e5d8", "14282c", "d6f25f", "000000"],
-          "x": ["cdn.jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1186,
-          "kf": 13
-        },
-        "Claude Sonnet 5.5 xHigh 作品 2026.09.29 隙光 OS v2.1.18.7.html": {
-          "s": 299782,
-          "u": 1790685177,
-          "l": 1746,
-          "c": 18.2,
-          "j": 80.7,
-          "t": "隙光 OS · Fissure Lumen",
-          "p": ["ffffff", "000000", "ff6b3d", "c8321f", "212121", "dddddd"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "fs"],
-          "fn": 1209,
-          "kf": 9
-        },
-        "Claude Sonnet 5.5 xHigh 作品 2026.09.30 双折 OS v2.1.18.8.html": {
-          "s": 310976,
-          "u": 1790749160,
-          "l": 2179,
-          "c": 15.6,
-          "j": 83.8,
-          "t": "双折 OS · BIREFRA",
-          "p": ["ffb224", "ffffff", "000000", "ff4f8b", "36e2c5", "5b7cff"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 1058,
-          "kf": 7
-        },
-        "Claude Sonnet 5.5 xHigh 作品 2026.10.01 硫汐 OS v2.1.18.9.html": {
-          "s": 355846,
-          "u": 1790794840,
-          "l": 3568,
-          "c": 8.4,
-          "j": 89.7,
-          "t": "硫汐 · SULFTIDE 测绘桌面",
-          "p": ["d7ff3f", "0d1512", "ffffff", "3c564a", "ffb23f", "ff6b6b"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1447,
-          "kf": 11
-        },
-        "Claude Sonnet 5.5 xHigh 作品 2026.10.25 斑马线 OS v2.1.19.1.html": {
-          "s": 359652,
-          "u": 1793084491,
-          "l": 2000,
-          "c": 6.6,
-          "j": 92.6,
-          "t": "斑马线 OS · SCRAMBLE",
-          "p": ["ffffff", "e5342b", "000000", "ece6da", "19b8a8", "3b3b46"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1326,
-          "kf": 9
-        },
-        "Claude Sonnet 5.5 xHigh 作品 2026.10.26 汐图 OS v2.1.19.1.html": {
-          "s": 382552,
-          "u": 1793084491,
-          "l": 2764,
-          "c": 16.5,
-          "j": 82.9,
-          "t": "汐图 OS · 潮线制图桌面",
-          "p": ["ffffff", "5df2c0", "06131a", "92b6ae", "5f857e", "e9c46a"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1192,
-          "kf": 12
-        },
-        "Claude Sonnet 5.5 xHigh 作品 2026.10.31 原稿 OS v2.1.19.2.html": {
-          "s": 348531,
-          "u": 1793448124,
-          "l": 1610,
-          "c": 13.8,
-          "j": 85.3,
-          "t": "原稿 OS · 浏览器桌面系统",
-          "p": ["e5391f", "ece8dc", "ff6a55", "000000", "f3d54a", "a8a497"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1008,
-          "kf": 10
-        },
-        "Claude Sonnet 5.5 作品 2026.10.01 潮痕 OS v2.1.18.9.html": {
-          "s": 247747,
-          "u": 1790873871,
-          "l": 1524,
-          "c": 14.4,
-          "j": 84.8,
-          "t": "潮痕 OS · TIDEMARK",
-          "p": ["000000", "4fe3c1", "ffffff", "f2b544", "7fd6cd", "7f93a3"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 816,
-          "kf": 8
-        },
-        "DeepSeek V4 Pro 作品 2026.04.24 Billiard Web OS v特殊提示词.html": {
-          "s": 82502,
-          "u": 1780220028,
-          "l": 1899,
-          "c": 33.8,
-          "j": 59.5,
-          "t": "高山台球 · 网页操作系统",
-          "p": ["3e1a0c", "b8935a", "000000", "ffffff", "8b5a3c", "f0e4d0"],
-          "x": [],
-          "f": ["opfs"],
-          "fn": 83,
-          "kf": 1
-        },
-        "DeepSeek V4.1 Flash Max 作品 2026.09.15 CUPRUM OS v2.1.18.6.html": {
-          "s": 225259,
-          "u": 1789510467,
-          "l": 3247,
-          "c": 13.8,
-          "j": 84.5,
-          "t": "CUPRUM · 铜构 OS",
-          "p": ["e2a03f", "ffffff", "000000", "5aa79a", "cf4a2b", "a18f79"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 707,
-          "kf": 3
-        },
-        "DeepSeek V4.1 Flash Max 作品 2026.10.15 REFRACTA v2.1.19.html": {
-          "s": 396818,
-          "u": 1792360181,
-          "l": 5949,
-          "c": 12.1,
-          "j": 82.3,
-          "t": "REFRACTA · 折光系统",
-          "p": ["ffffff", "46f0c0", "ff4f7e", "000000", "8f6bff", "ffd24a"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1318,
-          "kf": 8
-        },
-        "DeepSeek V4.1 Flash Max 作品 2026.10.17 LACUNA v2.1.19.html": {
-          "s": 448395,
-          "u": 1792360181,
-          "l": 6764,
-          "c": 19.1,
-          "j": 79.6,
-          "t": "LACUNA / 隙间系统",
-          "p": ["d7f36b", "ece9d8", "ffffff", "ff6b4a", "000000", "76aaa0"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1002,
-          "kf": 12
-        },
-        "DeepSeek V4.1 Flash Max 作品 2026.10.20 МОНОЛИТ 09 v2.1.19.1.html": {
-          "s": 414920,
-          "u": 1792532944,
-          "l": 5162,
-          "c": 21.3,
-          "j": 77.1,
-          "t": "МОНОЛИТ 09 · 巨构档案操作系统",
-          "p": ["c9462d", "ffffff", "000000", "e9e2d4", "c9aa61", "7894a0"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1015,
-          "kf": 9
-        },
-        "DeepSeek V4.1 Flash Max 作品 2026.11.07 KODAMA OS v2.1.19.2.html": {
-          "s": 477129,
-          "u": 1794064933,
-          "l": 5285,
-          "c": 21.5,
-          "j": 73.5,
-          "t": "KODAMA OS · 林间工作台",
-          "p": ["d8f26a", "000000", "ffffff", "8fd8cf", "5f7f06", "ff8c75"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1098,
-          "kf": 15
-        },
-        "GLM-4.7 作品 2026.01.16 Yozakura OS v1.html": {
-          "s": 119022,
-          "u": 1780220028,
-          "l": 3366,
-          "c": 27.7,
-          "j": 70.3,
-          "t": "夜櫻 OS | Yozakura OS",
-          "p": ["d4a853", "000000", "c73232", "e06c75", "ffffff", "61afef"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "cdnjs.cloudflare.com"],
-          "f": ["canvas", "touch", "fs"],
-          "fn": 186,
-          "kf": 5
-        },
-        "GLM-5.2 Max 作品 2026.06.17 Cinder OS v2.1.17.1.html": {
-          "s": 1061769,
-          "u": 1781758799,
-          "l": 98,
-          "c": 4.6,
-          "j": 95.3,
-          "t": "Cinder — Web OS",
-          "p": ["db6f41", "ffffff", "15120d", "a99a82", "e6dac4", "a24421"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 3606,
-          "kf": 8
-        },
-        "GLM-5.2 作品 2026.06.19 墨砚 · InkOS v2.1.18.html": {
-          "s": 169474,
-          "u": 1781922438,
-          "l": 2911,
-          "c": 18,
-          "j": 80.5,
-          "t": "墨砚 · InkOS",
-          "p": ["e0a648", "000000", "ffffff", "221d15", "5b9ea8", "7baa6e"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 519,
-          "kf": 8
-        },
-        "GLM-5.3 Max 作品 2026.09.14 ORBIT OS v2.1.18.6.html": {
-          "s": 256135,
-          "u": 1789399637,
-          "l": 4104,
-          "c": 12.6,
-          "j": 85.2,
-          "t": "ORBIT OS · 浏览器桌面系统",
-          "p": ["0a0c0f", "ffffff", "ff5f1f", "2fd6c3", "c2410c", "ffc857"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdnjs.cloudflare.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 657,
-          "kf": 7
-        },
-        "GLM-5.3 Max 作品 2026.11.06 AURUM OS v2.1.19.2.html": {
-          "s": 304721,
-          "u": 1794064933,
-          "l": 4630,
-          "c": 12.8,
-          "j": 86.3,
-          "t": "AURUM OS — 单文件 Web 操作系统",
-          "p": ["000000", "d9a04a", "ffffff", "4fbfa6", "d9634f", "3c3220"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 982,
-          "kf": 9
-        },
-        "GPT 6.1 Sol 作品 2026.10.13 弥序 MIOVA v2.1.18.10.html": {
-          "s": 260666,
-          "u": 1792360181,
-          "l": 634,
-          "c": 16.3,
-          "j": 82.7,
-          "t": "弥序 MIOVA · 你的数字栖所",
-          "p": ["000000", "17241f", "94e5ce", "327f64", "dddddd", "c35e64"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 776,
-          "kf": 7
-        },
-        "GPT-5.2 x Gemini 3 Pro 作品 2026.01.16 NOCTUA WebOS v1.html": {
-          "s": 111863,
-          "u": 1780220028,
-          "l": 3136,
-          "c": 46.2,
-          "j": 40,
-          "t": "NOCTUA WebOS",
-          "p": ["ffffff", "000000", "c7ff3a", "ff3bd4", "b84a2a", "4dffb6"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["idb", "canvas", "touch", "fs"],
-          "fn": 105,
-          "kf": 4
-        },
-        "GPT-5.2 作品 2026.01.16 Kintsugi OS v1.html": {
-          "s": 103783,
-          "u": 1780220028,
-          "l": 2732,
-          "c": 19.6,
-          "j": 77.3,
-          "t": "Kintsugi OS — Single‑File Web OS",
-          "p": ["ffffff", "d7b36a", "4fd1ff", "e9e4da", "ff496a", "a8a19a"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["canvas", "touch", "fs"],
-          "fn": 232,
-          "kf": 2
-        },
-        "GPT-5.4 High 作品 2026.05.28 Noir Grid OS v2.1.7.html": {
-          "s": 149595,
-          "u": 1780220028,
-          "l": 3246,
-          "c": 17.8,
-          "j": 80.8,
-          "t": "Noir Grid OS",
-          "p": ["ff9f5a", "ffffff", "7dd3c7", "09070d", "ff6b73", "f2d06b"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 334,
-          "kf": 4
-        },
-        "GPT-5.5 High 作品 2026.05.05 Aster FS - Web OS v2.1.2.html": {
-          "s": 87334,
-          "u": 1780220028,
-          "l": 1153,
-          "c": 17.1,
-          "j": 81.2,
-          "t": "Aster FS - Web OS",
-          "p": ["b7f4ff", "05080b", "d8ff7a", "ff6f78", "ffffff", "ffb86b"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 279,
-          "kf": 6
-        },
-        "GPT-5.5 xHigh x DeepSeek V4 Pro 作品 2026.05.07 Monsoon OS - OPFS Web Desktop v2.1.2.html": {
-          "s": 145363,
-          "u": 1790245648,
-          "l": 3058,
-          "c": 18.6,
-          "j": 79.7,
-          "t": "Monsoon OS - OPFS Web Desktop",
-          "p": ["afffe8", "000000", "ffffff", "ff765f", "0a5b5b", "082e31"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 335,
-          "kf": 8
-        },
-        "GPT-5.5 xHigh 作品 2026.05.02 Monsoon OS v2.1.html": {
-          "s": 105205,
-          "u": 1780220028,
-          "l": 2256,
-          "c": 22.2,
-          "j": 75.4,
-          "t": "Monsoon OS - OPFS Web Desktop",
-          "p": ["afffe8", "000000", "ffffff", "ff765f", "0a5b5b", "082e31"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "zip", "drag", "touch", "fs"],
-          "fn": 223,
-          "kf": 8
-        },
-        "GPT-5.5 xHigh 作品 2026.05.29 Noctilux Web OS v2.1.11.html": {
-          "s": 125060,
-          "u": 1780220028,
-          "l": 1993,
-          "c": 20.5,
-          "j": 76.9,
-          "t": "Noctilux Web OS",
-          "p": ["d8ff4f", "e7dfca", "000000", "63cdda", "ff5c2b", "ff4d6d"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 339,
-          "kf": 5
-        },
-        "GPT-5.5 xHigh 作品 2026.06.04 Obsidian VFS Web OS v2.1.13.html": {
-          "s": 146820,
-          "u": 1781766718,
-          "l": 4086,
-          "c": 18,
-          "j": 79.9,
-          "t": "Obsidian VFS Web OS",
-          "p": ["c8ff44", "e7dec1", "08100f", "48f2cd", "ff704d", "f5bd4f"],
-          "x": ["cdn.jsdelivr.net", "unpkg.com", "fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 364,
-          "kf": 6
-        },
-        "GPT-5.6 Sol xHigh 作品 2026.07.10 砚台 OS v2.1.18.2.html": {
-          "s": 113024,
-          "u": 1783653402,
-          "l": 637,
-          "c": 20.7,
-          "j": 75,
-          "t": "砚台 OS",
-          "p": ["f05a3f", "90d5bb", "ffffff", "000000", "20231f", "aaaaaa"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 423,
-          "kf": 3
-        },
-        "GPT-6 Astra Max 作品 2026.09.05 Tideline OS v2.1.18.4.html": {
-          "s": 297961,
-          "u": 1788602398,
-          "l": 981,
-          "c": 15.1,
-          "j": 83.7,
-          "t": "tideline / your personal workspace",
-          "p": ["ffffff", "173e45", "000000", "e5c760", "b75c51", "38735d"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "wasm", "drag", "touch", "fs"],
-          "fn": 869,
-          "kf": 4
-        },
-        "GPT-6 Astra Max 作品 2026.09.05 moss OS v2.1.18.4.html": {
-          "s": 259933,
-          "u": 1788602398,
-          "l": 557,
-          "c": 15.9,
-          "j": 82.8,
-          "t": "moss - A little room to think",
-          "p": ["526b40", "ac604c", "dfe5d2", "212121", "edc668", "7e9a65"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "drag", "touch", "fs"],
-          "fn": 847,
-          "kf": 6
-        },
-        "GPT-6 Astra Max 作品 2026.09.05 栖境 OS v2.1.18.4.html": {
-          "s": 327662,
-          "u": 1788602398,
-          "l": 952,
-          "c": 15.5,
-          "j": 77.7,
-          "t": "栖境 OS · 自在生长的工作空间",
-          "p": ["000000", "1c281f", "e7ece1", "c1ac4d", "b76051", "5b7b42"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "wasm", "drag", "touch", "clip", "fs"],
-          "fn": 908,
-          "kf": 5
-        },
-        "GPT-6 Astra Max 作品 2026.09.05 青屿 OS v2.1.18.4.html": {
-          "s": 311526,
-          "u": 1788602398,
-          "l": 1023,
-          "c": 15.9,
-          "j": 74.7,
-          "t": "青屿 QINGYU · 你的数字小岛",
-          "p": ["ffffff", "d7dfd4", "426d50", "a4c7b6", "886526", "c99d3e"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "wasm", "drag", "touch", "clip", "fs"],
-          "fn": 990,
-          "kf": 5
-        },
-        "GPT-6 Astra Max 作品 2026.10.24 MIZU OS v2.1.19.1.html": {
-          "s": 282686,
-          "u": 1793084491,
-          "l": 962,
-          "c": 15.1,
-          "j": 82.7,
-          "t": "弥序 MIZU · 你的另一片桌面",
-          "p": ["14221c", "000000", "b8d8a6", "ffffff", "b84c40", "dddddd"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 792,
-          "kf": 6
-        },
-        "GPT-6 Astra Max 作品 2026.10.24 无相 OS v2.1.19.1.html": {
-          "s": 268191,
-          "u": 1793084491,
-          "l": 614,
-          "c": 18.5,
-          "j": 76.3,
-          "t": "无相 · 一方自己的江湖",
-          "p": ["ffffff", "000000", "b4ad92", "20251f", "a84636", "c7826d"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "wasm", "drag", "touch", "clip", "fs"],
-          "fn": 893,
-          "kf": 6
-        },
-        "GPT-6 Astra Max 作品 2026.11.06 弥隙 MIIXI v2.1.19.2.html": {
-          "s": 304912,
-          "u": 1794064933,
-          "l": 952,
-          "c": 15.8,
-          "j": 83.4,
-          "t": "弥隙 MIIXI · 你的自在空间",
-          "p": ["000000", "bf7951", "212a22", "b3413d", "e8a17e", "56815d"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "wasm", "drag", "touch", "clip", "fs"],
-          "fn": 911,
-          "kf": 4
-        },
-        "GPT-6 Astra 作品 2026.09.05 澄境 OS v2.1.18.5.html": {
-          "s": 302762,
-          "u": 1790318924,
-          "l": 904,
-          "c": 14.9,
-          "j": 77.3,
-          "t": "澄境 OS | 让灵感，自然发生",
-          "p": ["ffffff", "ced9d4", "1b2a29", "087f80", "43c8b7", "c14848"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "wasm", "drag", "touch", "fs"],
-          "fn": 895,
-          "kf": 4
-        },
-        "GPT-6 Sol Max 作品 2026.09.23 曜 OS v2.1.18.6.html": {
-          "s": 213309,
-          "u": 1790242211,
-          "l": 2162,
-          "c": 17.9,
-          "j": 78.9,
-          "t": "曜 OS · 让灵感有处安放",
-          "p": ["ffffff", "000000", "c45148", "155963", "122833", "ef7167"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 498,
-          "kf": 5
-        },
-        "GPT-6.1 Sol Max 作品 2026.09.30 弧未 OS v2.1.18.8.html": {
-          "s": 262458,
-          "u": 1790749160,
-          "l": 808,
-          "c": 17.5,
-          "j": 76.5,
-          "t": "弧未 huve · 私域桌面",
-          "p": ["000000", "142137", "b5ebc7", "9eba9c", "264768", "4f3025"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "fs"],
-          "fn": 834,
-          "kf": 1
-        },
-        "GPT-6.1 Sol Max 作品 2026.09.30 隙序 XISU v2.1.18.8.html": {
-          "s": 292515,
-          "u": 1790749160,
-          "l": 647,
-          "c": 14.9,
-          "j": 83.3,
-          "t": "隙序 XISU · 你的另一片空间",
-          "p": ["000000", "ffffff", "d6a879", "26201b", "adb1b8", "a65d35"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 889,
-          "kf": 1
-        },
-        "GPT-6.1 Sol Max 作品 2026.10.31 隙珀 XIPER v2.1.19.1.html": {
-          "s": 291789,
-          "u": 1793448124,
-          "l": 997,
-          "c": 16.5,
-          "j": 82.5,
-          "t": "隙珀 XIPER · 你的数字栖所",
-          "p": ["000000", "d6ecab", "34533e", "192725", "a3443a", "ffffff"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "wasm", "drag", "touch", "clip", "fs"],
-          "fn": 953,
-          "kf": 6
-        },
-        "GPT-6.1 Sol Max 作品 2026.11.06 洄隙 HUIXI v2.1.19.2.html": {
-          "s": 334520,
-          "u": 1794064933,
-          "l": 766,
-          "c": 16.6,
-          "j": 82.5,
-          "t": "洄隙 HUIXI · 个人工作空间",
-          "p": ["93d9ce", "142029", "000000", "b44c4c", "274c41", "f29c96"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "wasm", "drag", "touch", "clip", "fs"],
-          "fn": 1093,
-          "kf": 7
-        },
-        "GPT-6.1 Terra Max 作品 2026.10.27 岚序 OS v2.1.19.1.html": {
-          "s": 189279,
-          "u": 1793084491,
-          "l": 907,
-          "c": 15.9,
-          "j": 79.1,
-          "t": "岚序 | 你的私人桌面",
-          "p": ["101a16", "b9d7b0", "718578", "7da99b", "eef2ec", "654d28"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 533,
-          "kf": 3
-        },
-        "GPT-6.1 Terra Max 作品 2026.11.06 岚屿 OS v2.1.19.2.html": {
-          "s": 195022,
-          "u": 1794064933,
-          "l": 468,
-          "c": 16.3,
-          "j": 78.2,
-          "t": "岚屿 | LANYU OS",
-          "p": ["ffffff", "17201d", "000000", "b84f4a", "2e685f", "4f9186"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 595,
-          "kf": 4
-        },
-        "Gemini 3 Pro 作品 2026.05.04 NOSTROMO v2.1.html": {
-          "s": 137851,
-          "u": 1780220028,
-          "l": 2623,
-          "c": 2.8,
-          "j": 84.7,
-          "t": "NOSTROMO Tactical System | Web OS",
-          "p": ["0df5e3", "f59e0b", "11161d", "64748b", "ff0000", "00ff00"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com"],
-          "f": ["opfs", "idb", "canvas", "drag", "fs"],
-          "fn": 151,
-          "kf": 1
-        },
-        "Gemini 4 Argon High 作品 2026.10.20 KINTSUGI OS v2.1.19.1.html": {
-          "s": 347916,
-          "u": 1792532944,
-          "l": 7658,
-          "c": 6.2,
-          "j": 91.7,
-          "t": "曜金织界 KINTSUGI-CHRONO // Web OS",
-          "p": ["d4a853", "090a0d", "a6731b", "e05252", "ffffff", "34d399"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 533,
-          "kf": 1
-        },
-        "Gemini 4 Argon 作品 2026.09.29 KRONOS v2.1.18.7.html": {
-          "s": 304873,
-          "u": 1790685177,
-          "l": 6676,
-          "c": 6.1,
-          "j": 89.9,
-          "t": "KRONOS // 曜晶螺线 WebOS — OPFS Unified Workstation",
-          "p": ["e59a3c", "2dd4bf", "0d8a7a", "ffffff", "090c12", "b86814"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 479,
-          "kf": 0
-        },
-        "Gemini 4 Argon 作品 2026.10.24 玄玑 OS v2.1.19.1.html": {
-          "s": 413913,
-          "u": 1793084491,
-          "l": 8670,
-          "c": 6.5,
-          "j": 91.8,
-          "t": "玄玑 OS · 织渊桌面系统",
-          "p": ["e2b36b", "38bdf8", "0f1319", "ece7dc", "dc2626", "34d399"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 678,
-          "kf": 2
-        },
-        "Gemini 4 Carbon 作品 2026.10.31 GUISHU OS v2.1.19.2.html": {
-          "s": 451564,
-          "u": 1793448124,
-          "l": 9524,
-          "c": 6.8,
-          "j": 92.1,
-          "t": "晷枢系统 GUISHU OS — 曜刻青珉桌面架构",
-          "p": ["2ec4b6", "98a9b9", "e7eef4", "0f8b7d", "e5534b", "000000"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 710,
-          "kf": 5
-        },
-        "Gemini 4 Hydrogen 作品 2026.11.06 云境 OS v2.1.19.2.html": {
-          "s": 428936,
-          "u": 1794064933,
-          "l": 10950,
-          "c": 12.3,
-          "j": 86.3,
-          "t": "丹青云境 · Danqing WebOS",
-          "p": ["d4a349", "2e8b99", "000000", "d94e41", "ffffff", "efe6d2"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdnjs.cloudflare.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 612,
-          "kf": 5
-        },
-        "Kimi K3.1 Pro Max 作品 2026.11.03 歧砚 OS v2.1.19.2.html": {
-          "s": 193641,
-          "u": 1794064933,
-          "l": 428,
-          "c": 14.7,
-          "j": 81.8,
-          "t": "歧砚 QIYAN OS",
-          "p": ["e56b45", "000000", "777777", "ffffff", "ddd8ca", "333333"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 659,
-          "kf": 6
-        },
-        "Kimi K3.1 Pro 作品 2026.10.26 褶界 PLICA v2.1.19.1.html": {
-          "s": 212491,
-          "u": 1793084491,
-          "l": 489,
-          "c": 17.7,
-          "j": 78.1,
-          "t": "褶界 PLICA · 私有文件操作系统",
-          "p": ["000000", "ffffff", "a9e6c5", "10251b", "efb36c", "a65f24"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 637,
-          "kf": 6
-        },
-        "Kimi k3 作品 2026.07.17 墨屿 InkIsle OS v2.1.18.2.html": {
-          "s": 214730,
-          "u": 1784240523,
-          "l": 3523,
-          "c": 18.4,
-          "j": 79.2,
-          "t": "墨屿 InkIsle OS",
-          "p": ["ffffff", "e3a83c", "000000", "e5604f", "59c2ae", "b57a1e"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 556,
-          "kf": 4
-        },
-        "Kimi k3 作品 2026.07.17 琥珀OS · AMBER OS v2.1.18.2.html": {
-          "s": 182938,
-          "u": 1784240523,
-          "l": 2684,
-          "c": 18.2,
-          "j": 79.5,
-          "t": "琥珀OS · AMBER OS",
-          "p": ["f2a83c", "ffffff", "000000", "e5484d", "ffd58a", "c77d15"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 531,
-          "kf": 7
-        },
-        "Kimi k3 作品 2026.07.17 琥珀OS · AmberOS v2.1.18.2.html": {
-          "s": 166400,
-          "u": 1784240523,
-          "l": 1802,
-          "c": 19.5,
-          "j": 78.9,
-          "t": "琥珀OS · AmberOS",
-          "p": ["ffb648", "000000", "fff0d2", "2a1c05", "ff7a4d", "6e6555"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 542,
-          "kf": 5
-        },
-        "Kimi k3 作品 2026.09.18 NebulaOS v2.1.18.6.html": {
-          "s": 234592,
-          "u": 1789777351,
-          "l": 3877,
-          "c": 15.2,
-          "j": 84.3,
-          "t": "星澜 NebulaOS",
-          "p": ["2dd4bf", "ffffff", "000000", "cccccc", "0d9488", "f87171"],
-          "x": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 621,
-          "kf": 7
-        },
-        "Kimi k3 作品 2026.09.29 寂幕 VEILOS v2.1.18.7.html": {
-          "s": 230166,
-          "u": 1790685177,
-          "l": 3523,
-          "c": 15.5,
-          "j": 83.4,
-          "t": "寂幕 VEILOS · 首演版",
-          "p": ["e0a94c", "62d8c4", "130e1b", "f0e7d7", "e06a63", "ffffff"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 760,
-          "kf": 5
-        },
-        "MiMo v2.6 Pro 作品 2026.10.31 玄曜 OS v2.1.19.1.html": {
-          "s": 192659,
-          "u": 1793448124,
-          "l": 4009,
-          "c": 14.8,
-          "j": 83.6,
-          "t": "玄曜 OS · XUANYAO",
-          "p": ["f0a63c", "000000", "ffffff", "b76e12", "252c38", "7fb3e8"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 554,
-          "kf": 8
-        },
-        "MiMo v2.6 Pro 作品 2026.11.07 引魂 OS v2.1.19.2.html": {
-          "s": 225223,
-          "u": 1794064933,
-          "l": 4671,
-          "c": 10.1,
-          "j": 88.8,
-          "t": "引魂 OS · 第三十七号纸楼",
-          "p": ["c0312b", "0b0a0c", "e8523f", "ffffff", "e9ddc9", "b6a797"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 504,
-          "kf": 10
-        },
-        "MiMo v2.6 Pro 作品 2026.11.09 Xuanyan Console v2.1.19.2.html": {
-          "l": 3605,
-          "c": 16.5,
-          "j": 82.3,
-          "t": "玄岩台 · Xuanyan Console",
-          "p": ["e8a33d", "ffffff", "000000", "b7761f", "a2968a", "2a231e"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 546,
-          "kf": 10,
-          "s": 201368,
-          "u": 1794237462
-        },
-        "Qwen 3.6 Max Preview 作品 2026.05.02 AetherOS v2.1.html": {
-          "s": 99558,
-          "u": 1780220028,
-          "l": 1932,
-          "c": 23,
-          "j": 75.3,
-          "t": "AetherOS",
-          "p": ["64b4ff", "ffffff", "00d4aa", "0a1628", "ff6b8a", "ffd166"],
-          "x": ["fonts.googleapis.com", "cdn.jsdelivr.net", "cdnjs.cloudflare.com"],
-          "f": ["opfs", "zip", "drag", "touch", "fs"],
-          "fn": 170,
-          "kf": 7
-        },
-        "Qwen 3.6 Plus 作品 2026.05.04 Aether OS v2.1.html": {
-          "s": 125453,
-          "u": 1780220028,
-          "l": 2735,
-          "c": 22.7,
-          "j": 75.6,
-          "t": "Aether OS",
-          "p": ["ffffff", "34d399", "0f1923", "fbbf24", "ef4444", "d97706"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "zip", "drag"],
-          "fn": 208,
-          "kf": 6
-        },
-        "Qwen 3.7 Max x GLM-5.2 作品 2026.06.23 羽笺 · 白鸽 OS v特殊提示词.html": {
-          "s": 211760,
-          "u": 1782388306,
-          "l": 4412,
-          "c": 13.9,
-          "j": 83.7,
-          "t": "羽笺 · 白鸽 OS",
-          "p": ["a94a34", "f5eed9", "2a2622", "8a2b1e", "000000", "c8725a"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "cdn.jsdelivr.net"],
-          "f": ["canvas", "zip", "drag", "touch", "fs"],
-          "fn": 385,
-          "kf": 5
-        },
-        "Qwen 3.7 Max 作品 2026.05.23 Halcyon OS — a quiet desktop v2.1.7.html": {
-          "s": 148592,
-          "u": 1780220028,
-          "l": 4005,
-          "c": 22.9,
-          "j": 67.1,
-          "t": "Halcyon OS — a quiet desktop",
-          "p": ["ff7a2e", "0f0c09", "c24a0a", "ede0c4", "4fd1a8", "e85a5a"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 344,
-          "kf": 5
-        },
-        "Qwen 3.7 Max 作品 2026.05.28 WebOS · OPFS v2.1.7.html": {
-          "s": 137365,
-          "u": 1780220028,
-          "l": 3135,
-          "c": 19,
-          "j": 79.7,
-          "t": "WebOS · OPFS",
-          "p": ["82aaff", "000000", "151726", "ffffff", "89ddff", "c3e88d"],
-          "x": [],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 256,
-          "kf": 8
-        },
-        "Qwen 3.7 Max 作品 2026.05.29 BAUHAUS-OS — 01 v2.1.11.html": {
-          "s": 160331,
-          "u": 1780220028,
-          "l": 3976,
-          "c": 20.1,
-          "j": 78.2,
-          "t": "BAUHAUS/OS — 01",
-          "p": ["0e0e0c", "e63946", "f4c430", "1d4ed8", "efeae0", "2d7a3e"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 264,
-          "kf": 5
-        },
-        "Qwen 3.7 Max 作品 2026.06.17 硯 OS v2.1.17.html": {
-          "s": 123465,
-          "u": 1781686957,
-          "l": 2759,
-          "c": 23.1,
-          "j": 74.1,
-          "t": "硯 OS — Inkstone Web Desktop",
-          "p": ["c8402d", "141210", "ede4d0", "8c2a1c", "3f5a4a", "b89b5e"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "ls", "canvas", "drag", "touch", "fs"],
-          "fn": 302,
-          "kf": 5
-        },
-        "Qwen 3.7 Max 作品 2026.06.18 CODEX OS v2.1.17.1.html": {
-          "s": 147387,
-          "u": 1781845946,
-          "l": 3326,
-          "c": 20.4,
-          "j": 77.6,
-          "t": "CODEX OS · 典籍桌面",
-          "p": ["1f1a14", "c84a2b", "ffffff", "efe6cf", "5a6f3a", "9a351d"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 325,
-          "kf": 5
-        },
-        "Qwen 3.7 Max 作品 2026.06.19 SageOS v2.1.18.html": {
-          "s": 153026,
-          "u": 1781845946,
-          "l": 3338,
-          "c": 18.3,
-          "j": 78.1,
-          "t": "SageOS — A Quiet Operating System",
-          "p": ["d97706", "000000", "d4c9a8", "6b8e3d", "f59e0b", "c2410c"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "drag", "touch", "fs"],
-          "fn": 388,
-          "kf": 2
-        },
-        "Qwen 3.7 Max 作品 2026.07.01 AeroOS · 玻璃花园 v2.1.18.1.html": {
-          "s": 179310,
-          "u": 1783040438,
-          "l": 3677,
-          "c": 19.2,
-          "j": 78.4,
-          "t": "AeroOS · 玻璃花园",
-          "p": ["ffffff", "0a2540", "648cb4", "1790ff", "aa0000", "7fd0ff"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "unpkg.com"],
-          "f": ["opfs", "idb", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 528,
-          "kf": 8
-        },
-        "Qwen 3.7 Plus 作品 2026.06.02 Atelier OS — a desktop for the browser v2.1.13.html": {
-          "s": 153345,
-          "u": 1781766718,
-          "l": 3260,
-          "c": 18.2,
-          "j": 80.5,
-          "t": "Atelier OS — a desktop for the browser",
-          "p": ["15110d", "f1e8d6", "d14a1f", "ffffff", "6a7a3a", "c49132"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "drag", "touch", "fs"],
-          "fn": 336,
-          "kf": 5
-        },
-        "Qwen 3.8 Max 作品 2026.09.04 柠屿 OS v2.1.18.3.html": {
-          "s": 191980,
-          "u": 1788602398,
-          "l": 2897,
-          "c": 18.8,
-          "j": 78.8,
-          "t": "柠屿 OS · Lemon Isle",
-          "p": ["e9be00", "ffffff", "2b6e9e", "cfd6cd", "7c9a3d", "000000"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 586,
-          "kf": 8
-        },
-        "Qwen 3.8 Max 作品 2026.09.04 莫问 OS v2.1.18.4.html": {
-          "s": 221838,
-          "u": 1788602398,
-          "l": 2947,
-          "c": 20.1,
-          "j": 78.2,
-          "t": "莫问 OS · 浏览器桌面系统",
-          "p": ["ffffff", "d8502f", "000000", "9db3ae", "c9a227", "e9e4d6"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 733,
-          "kf": 12
-        },
-        "Qwen 3.8 Max 作品 2026.09.15 AmberOS v2.1.18.6.html": {
-          "s": 218219,
-          "u": 1789510467,
-          "l": 3683,
-          "c": 17.3,
-          "j": 82.1,
-          "t": "琥珀系统 · AmberOS",
-          "p": ["f0a93c", "ffffff", "000000", "c07e15", "6f8173", "e9e4d4"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 565,
-          "kf": 3
-        },
-        "Qwen 3.8 Max 作品 2026.10.15 BENTHOS OS v2.1.19.html": {
-          "s": 247316,
-          "u": 1792360181,
-          "l": 4569,
-          "c": 15.6,
-          "j": 83.7,
-          "t": "渊图 BENTHOS OS · 深海测绘工作站",
-          "p": ["43e5c3", "f2a93b", "0a8f76", "04121d", "ff6d6d", "ffffff"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 693,
-          "kf": 8
-        },
-        "Qwen 3.8 Max 作品 2026.10.24 殮堂 LIÀNTÁNG v2.1.19.1.html": {
-          "s": 396123,
-          "u": 1793084491,
-          "l": 7172,
-          "c": 17.1,
-          "j": 82.2,
-          "t": "殮堂 LIÀNTÁNG · 守靈作業系統",
-          "p": ["c22b1e", "000000", "d9b25e", "ffffff", "5f8f76", "e8452f"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 898,
-          "kf": 21
-        },
-        "未知模型 x 未知模型 作品 2026.09.23 青屿 OS v2.1.18.6.html": {
-          "s": 258980,
-          "u": 1790141587,
-          "l": 802,
-          "c": 15.2,
-          "j": 77.9,
-          "t": "青屿 Qingyu · 你的数字工作台",
-          "p": ["000000", "526950", "e0e6c6", "212121", "a44f43", "cfba75"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "worker", "zip", "drag", "touch", "fs"],
-          "fn": 787,
-          "kf": 5
-        },
-        "未知模型 作品 2026.09.03 墨岚 OS v2.1.18.3.html": {
-          "s": 272652,
-          "u": 1788404811,
-          "l": 2111,
-          "c": 15.3,
-          "j": 78.6,
-          "t": "墨岚 OS",
-          "p": ["ffffff", "ffb454", "000000", "5ccfe6", "ff6b6b", "8b94a7"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "fs"],
-          "fn": 869,
-          "kf": 10
-        },
-        "未知模型 作品 2026.09.03 砚 OS v2.1.18.3.html": {
-          "s": 350714,
-          "u": 1788404811,
-          "l": 1824,
-          "c": 16.5,
-          "j": 82,
-          "t": "砚 OS · Inkstone",
-          "p": ["ffffff", "000000", "e2a13d", "2a2f3a", "ff7b72", "5b564c"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "unpkg.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1026,
-          "kf": 13
-        },
-        "Claude Fable 5.2 xHigh 作品 2026.11.11 土俵 OS v2.1.19.2.html": {
-          "l": 960,
-          "c": 10.7,
-          "j": 88.9,
-          "t": "土俵 OS",
-          "p": ["ffffff", "16110e", "d9432e", "e9dcc0", "a8997f", "8a6424"],
-          "x": ["fonts.googleapis.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 905,
-          "kf": 5,
-          "s": 206375,
-          "u": 1794384320
-        },
-        "Kimi k3 作品 2026.11.12 曜石 OS v2.1.19.2.html": {
-          "l": 1941,
-          "c": 19.6,
-          "j": 78.6,
-          "t": "曜石 OS · Obsidian Web OS",
-          "p": ["1d1102", "ffffff", "ff9e45", "e07f16", "7a2d00", "7a4a4a"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 609,
-          "kf": 5,
-          "s": 196801,
-          "u": 1794426750
-        },
-        "Qwen 4 Max Preview 作品 2026.11.12 Furina OS v2.1.19.2.html": {
-          "l": 3848,
-          "c": 16.8,
-          "j": 82.7,
-          "t": "Furina OS · 众水之座",
-          "p": ["ffffff", "0b1424", "4cc9f0", "e3c27e", "12365c", "a3b8d4"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 812,
-          "kf": 16,
-          "s": 286798,
-          "u": 1794432298
-        },
-        "Qwen 4 Max Preview 作品 2026.11.12 玄枢 OS v2.1.19.2.html": {
-          "l": 2142,
-          "c": 9.2,
-          "j": 90.1,
-          "t": "玄枢 OS · XUANSHU",
-          "p": ["3fd8c2", "ff5a3c", "dcebe2", "0d1716", "e6b455", "ffffff"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 759,
-          "kf": 5,
-          "s": 227513,
-          "u": 1794432264
-        },
-        "Qwen 4 Max Preview 作品 2026.11.12 釉界 KILNVEIL v2.1.19.2.html": {
-          "l": 4774,
-          "c": 12.9,
-          "j": 86.6,
-          "t": "釉界 KILNVEIL · 网页操作系统",
-          "p": ["79d8bf", "000000", "d98f4e", "ffffff", "e2543a", "0d2321"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 933,
-          "kf": 9,
-          "s": 319240,
-          "u": 1794431730
-        },
-        "Claude Opus 5.5 Max x 未知模型 作品 2026.11.12 朱砂 OS v2.1.19.2.html": {
-          "l": 1983,
-          "c": 6.6,
-          "j": 92.8,
-          "t": "朱砂 OS",
-          "p": ["e5533d", "ff7a66", "ffffff", "3c2814", "ede6da", "000000"],
-          "x": ["fonts.googleapis.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "worker", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1044,
-          "kf": 9,
-          "s": 338384,
-          "u": 1794713653
-        },
-        "Claude Sonnet 5.5 High 作品 2026.11.12 晨光 OS v2.1.19.2.html": {
-          "l": 1818,
-          "c": 6.3,
-          "j": 88.4,
-          "t": "晨光 OS 98",
-          "p": ["000000", "ffffff", "00b4c8", "62eaf8", "b02020", "e03030"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 820,
-          "kf": 2,
-          "s": 285692,
-          "u": 1794714124
-        },
-        "Claude Sonnet 5.5 High 作品 2026.11.13 栖云台 v2.1.19.2.html": {
-          "l": 1750,
-          "c": 15.9,
-          "j": 83.2,
-          "t": "栖云台 · 大晏承光十九年",
-          "p": ["e0715f", "000000", "ffffff", "2b2318", "c3402c", "7fb27a"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 897,
-          "kf": 8,
-          "s": 280969,
-          "u": 1794714124
-        },
-        "Claude Sonnet 5.5 High 作品 2026.11.14 天枢机 v2.1.19.2.html": {
-          "l": 1738,
-          "c": 9.1,
-          "j": 90.4,
-          "t": "天枢机 · 大绍工部枢机监御制",
-          "p": ["ff2d2d", "ff0000", "d6b56d", "000000", "ffffff", "c8452c"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 1206,
-          "kf": 14,
-          "s": 339193,
-          "u": 1794714124
-        },
-        "Gemini 4 Neon 作品 2026.11.14 玄渊 OS v2.1.19.2.html": {
-          "l": 9419,
-          "c": 14.2,
-          "j": 84.6,
-          "t": "玄渊 OS — 网页桌面操作系统",
-          "p": ["e09f42", "ffffff", "000000", "e5534b", "3fb984", "181c26"],
-          "x": ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"],
-          "f": ["opfs", "idb", "ls", "audio", "canvas", "zip", "drag", "touch", "clip", "fs"],
-          "fn": 678,
-          "kf": 6,
-          "s": 415147,
-          "u": 1794660938
-        },
-        "Qwen 4 Max 作品 2026.11.16 提瓦特 OS v2.1.19.2.html": {"l":3087,"c":16.4,"j":82.9,"t":"提瓦特 OS · Teyvat Web OS","p":["d3bc8e","000000","ffffff","e06c5f","8a6d3b","151b30"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","zip","drag","touch","clip","fs"],"fn":814,"kf":11,"s":248063,"u":1794802476},
-        "Qwen 4 Max 作品 2026.11.16 琥珀 OS v2.1.19.2.html": {"l":3334,"c":15.8,"j":83.6,"t":"琥珀 OS · AMBER","p":["f5a623","ffffff","14100a","c47b12","e8e4da","a8a49a"],"x":["fonts.googleapis.com"],"f":["opfs","idb","ls","canvas","zip","drag","touch","clip","fs"],"fn":700,"kf":10,"s":234197,"u":1794800098},
-        "GLM-5.3 Flash 作品 2026.11.16 LACQUERDESK OS v2.1.19.2.html": {"l":3771,"c":12.7,"j":86.1,"t":"曜砚 · LACQUERDESK OS","p":["000000","e2a63c","e2532f","e8dcc9","a13312","e2bb7c"],"x":["cdn.jsdelivr.net","fonts.googleapis.com","unpkg.com"],"f":["opfs","idb","ls","canvas","zip","drag","touch","clip","fs"],"fn":667,"kf":7,"s":247018,"u":1794799129},
-        "Claude Fable 5.2 Max 作品 2026.11.15 墨砚 OS v2.1.19.2.html": {"l":1220,"c":15.1,"j":84.2,"t":"墨砚 OS","p":["000000","ffffff","e2492f","a8884a","5c94b8","ece6d6"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":932,"kf":12,"s":252777,"u":1794738726},
-        "Hy4 作品 2026.11.14 Celadon OS v2.1.19.2.html": {"l":3924,"c":17,"j":82.4,"t":"Celadon OS · 青瓷","p":["000000","d8a657","ffffff","9c6b1f","a7b8ac","1c2a23"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","zip","drag","touch","clip","fs"],"fn":698,"kf":9,"s":280607,"u":null},
-        "Qwen 3.8 Max 作品 2026.11.18 砚 OS v2.1.19.2.html": {"l":6875,"c":16.6,"j":82.9,"t":"砚 OS · INKSTONE — 浏览器桌面环境","p":["000000","ffffff","f2b544","e2705a","3fc7b0","1a2229"],"x":["fonts.googleapis.com","fonts.gstatic.com","unpkg.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","zip","drag","touch","clip","fs"],"fn":1218,"kf":12,"s":411570,"u":null},
-        "GPT-6.2 Sol Max 作品 2026.11.18 岚屿 OS v2.1.19.2.html": {"l":883,"c":14.6,"j":83.8,"t":"岚屿 OS · 本地工作空间","p":["000000","84e3b5","192320","daf3e6","ae3241","e2a862"],"x":["cdn.jsdelivr.net","fonts.googleapis.com","fonts.gstatic.com"],"f":["opfs","idb","ls","canvas","worker","zip","drag","touch","clip","fs"],"fn":1070,"kf":4,"s":284911,"u":null},
-        "GPT-6.2 Astra Max 作品 2026.11.18 叠构 OS v2.1.19.2.html": {"l":752,"c":18.3,"j":79.3,"t":"叠构 STRATA OS · 个人工作空间","p":["e6ed65","252824","4c581b","f0f1e8","000000","9d4940"],"x":["images.pexels.com","fonts.googleapis.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","worker","zip","wasm","drag","touch","clip","fs"],"fn":876,"kf":8,"s":224857,"u":null},
-        "GPT-6.2 Sol Max 作品 2026.11.18 溺层 OS v2.1.19.2.html": {"l":2858,"c":15.1,"j":83.7,"t":"溺层 OS | 第七水文站","p":["111915","d8ad6c","b2bcad","eeeeee","435146","89601c"],"x":["cdn.jsdelivr.net","fonts.googleapis.com","fonts.gstatic.com"],"f":["opfs","idb","ls","canvas","worker","zip","drag","touch","clip","fs"],"fn":917,"kf":4,"s":260477,"u":null},
-        "GPT-6.2 Astra Max 作品 2026.11.18 AeroOS v2.1.19.2.html": {"l":600,"c":18.5,"j":79.2,"t":"AeroOS | 极光工作空间","p":["ffffff","07121b","0d354d","2693b0","4faec7","65d9ef"],"x":["images.pexels.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","worker","zip","drag","touch","clip","fs"],"fn":833,"kf":5,"s":230181,"u":null},
-        "GPT-6.2 Astra Max 作品 2026.11.18 Lunar OS v2.1.19.2.html": {"l":627,"c":16.6,"j":81.7,"t":"Lunar OS · 个人工作空间","p":["16242a","287e67","000000","b34b4d","65bea6","d6a083"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","worker","zip","wasm","drag","touch","clip","fs"],"fn":744,"kf":4,"s":226141,"u":null},
-        "GPT-6.2 Astra Max 作品 2026.11.18 STRATA OS v2.1.19.2.html": {"l":542,"c":18.5,"j":80.4,"t":"叠屿 STRATA OS | 本地工作空间","p":["000000","13291d","2a7050","a34945","642e32","df9584"],"x":["fonts.googleapis.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","worker","zip","drag","touch","clip","fs"],"fn":761,"kf":4,"s":210612,"u":null},
-        "GPT-6.2 Astra Max 作品 2026.11.19 STRATA OS v2.1.19.2.html": {"l":720,"c":16.2,"j":81.8,"t":"STRATA OS | 个人工作空间","p":["eab17b","000000","a74b40","476c49","2e3729","96b995"],"x":["fonts.googleapis.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","worker","zip","drag","touch","clip","fs"],"fn":798,"kf":4,"s":220072,"u":null}
+        "Claude Sonnet 5.5 High x Claude Sonnet 5.5 High 作品 2026.12.3 潜影 Latent v2.1.19.2 特殊提示词.html": {"s":295418,"u":1796300532,"l":1844,"c":3.6,"j":95.9,"t":"潜影 · Latent","p":["d8d4ca","b8321e","0e0e0c","ffffff","e0614a","8a8678"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","speech","fs"],"fn":1057,"kf":7},
+        "Claude Sonnet 5.6 x Gemini 4 Hydrogen High 作品 2026.12.30 Internet Explorer 特殊提示词.html": {"s":66193,"u":1798597801,"l":1415,"c":13.4,"j":85.4,"t":"无法显示网页","p":["ffffff","0a246a","808080","404040","d4d0c8","ff0000"],"x":[],"f":["ls"],"fn":165,"kf":0},
+        "DeepSeek V4.1 Flash Max x Claude Sonnet 5.5 High 作品 2026.12.3 褶壤 Foldsoil v2.1.19.2 特殊提示词.html": {"s":213204,"u":1796300610,"l":1493,"c":12.8,"j":86.5,"t":"褶壤 Foldsoil","p":["000000","ffffff","2a261f","4fa58f","c0603a","d9c89a"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":864,"kf":14},
+        "GPT-6.3 Astra Medium 作品 2026.12.19 栖境 OS v2.1.19.2 特殊提示词.html": {"s":86851,"u":1797665756,"l":162,"c":17.2,"j":82.3,"t":"栖境 · Web OS","p":["d97757","faf9f5","16aa88","c34838","000000","779cf6"],"x":["cdn.jsdelivr.net"],"f":["opfs","idb","canvas","zip","drag","touch","clip","fs"],"fn":471,"kf":2},
+        "Gemini 3.8 Flash High x Claude Sonnet 5.5 High 作品 2026.12.3 ORBITA 时空引力场系统 v2.1.19.2 特殊提示词.html": {"s":257199,"u":1796300550,"l":1160,"c":8.8,"j":90.5,"t":"ORBITA · 时空引力场系统","p":["1a1200","36e0ff","ff5a4d","ffcf66","ffb000","f1e7cc"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":825,"kf":11},
+        "MiMo v2.6 Pro 作品 2026.11.08 铆钉 OS v2.1.19.2.html": {"s":272934,"u":1794152352,"l":5471,"c":18.3,"j":80.4,"t":"铆钉 RIVET OS","p":["ffffff","ff9d2e","000000","e5484d","c96f12","c7d0d6"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","zip","drag","touch","clip","fs"],"fn":558,"kf":8},
+        "Qwen 3.8 27B x Claude Sonnet 5.5 High x 未知模型 作品 2026.12.3 织潮 WeaveTide v2.1.19.2 特殊提示词.html": {"s":300132,"u":1796300610,"l":1915,"c":10,"j":89.5,"t":"织潮 WeaveTide","p":["ff4fa0","4fffe8","0d1f3c","065460","d6faf4","ffb347"],"x":["fonts.googleapis.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":1265,"kf":17}
       };
       const TAGS_SNAP = {
-        "Qwen 4 Max xHigh 作品 2026.11.20 潮间 TIDE v2.1.19.2.html": ["Web OS", "桌面"],
-        "Claude Fable 5 作品 2026.06.13 BLOODTHORN OS v2.1.17.1.html": ["血棘"],
-        "Claude Fable 5 作品 2026.06.13 墨枢 SUMI-OS v2.1.17.html": ["Kanagawa"],
-        "Claude Fable 5 作品 2026.07.03 墨渊 OS · InkAbyss v2.1.18.1.html": ["水墨"],
-        "Claude Fable 5 作品 2026.09.22 松墨 OS v2.1.18.6.html": ["水墨"],
-        "Claude Fable 5.1 作品 2026.09.04 Folio OS v2.1.18.4.html": ["印刷"],
-        "Claude Fable 5.1 作品 2026.09.04 IndigoXP v2.1.18.3.html": ["Indigo"],
-        "Claude Fable 5.1 作品 2026.09.04 Limoni OS v2.1.18.3.html": ["柠檬"],
-        "Claude Fable 5.1 作品 2026.09.04 墨屿 OS v2.1.18.3.html": ["水墨"],
-        "Claude Fable 5.1 作品 2026.09.26 砚 OS v2.1.18.7.html": ["水墨"],
-        "Claude Fable 5.1 作品 2026.10.01 潮骸 OS v2.1.18.9.html": ["潮汐"],
-        "Claude Opus 4.7 Thinking 作品 2026.05.08 Atelier — A Paper Operating System v2.1.2.html": ["纸面", "Thinking"],
-        "Claude Opus 4.8 Thinking 作品 2026.05.31 NIMBUS OS v2.1.12.html": ["Thinking"],
-        "Claude Opus 5 Max 作品 2026.09.02 硯 OS v2.1.18.3.html": ["水墨"],
-        "Claude Opus 5 Max 作品 2026.09.14 URUSHI OS v2.1.18.5.html": ["漆艺"],
-        "Claude Opus 5.5 Low 作品 2026.09.23 砚 OS v2.1.18.6.html": ["水墨"],
-        "Claude Opus 5.5 Low 作品 2026.09.29 RISO OS v2.1.18.7.html": ["印刷"],
-        "Claude Opus 5.5 Low 作品 2026.10.01 LICHENFORGE v2.1.18.9.html": ["地衣"],
-        "Claude Opus 5.5 Low 作品 2026.10.02 VERDIGRAM v2.1.18.9.html": ["铜绿"],
-        "Claude Opus 5.5 Low 作品 2026.10.15 FERROMOSS v2.1.19.html": ["磁藓"],
-        "Claude Opus 5.5 作品 2026.10.07 Mothgrid v2.1.18.9.html": ["蛾光"],
-        "Claude Sonnet 4.6 作品 2026.04.18 青丝 OS v特殊提示词.html": ["中文"],
-        "Claude Sonnet 5.5 High 作品 2026.10.01 DRAWER-7 v2.1.18.9.html": ["抽屉"],
-        "Claude Sonnet 5.5 High 作品 2026.10.01 岩台 OS v2.1.18.9.html": ["岩石"],
-        "Claude Sonnet 5.5 High 作品 2026.10.01 沉灯 OS v2.1.18.9.html": ["病案"],
-        "Claude Sonnet 5.5 High 作品 2026.10.01 烬室 OS v2.1.18.9.html": ["终端"],
-        "Claude Sonnet 5.5 High 作品 2026.10.01 烬更 OS v2.1.18.9.html": ["守夜"],
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 ISOLUME v2.1.18.7.html": ["等光线"],
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 Mycelume v2.1.18.7.html": ["菌光"],
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 PALYN OS v2.1.18.7.html": ["花粉"],
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 Stratolith v2.1.18.7.html": ["岩层"],
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 TEPHRA OS v2.1.18.7.html": ["温层"],
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 Tarn 潭 v2.1.18.7.html": ["等深线"],
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 叠影 OS v2.1.18.7.html": ["光影"],
-        "Claude Sonnet 5.5 Max 作品 2026.09.29 烬璃 OS v2.1.18.7.html": ["玻璃"],
-        "Claude Sonnet 5.5 xHigh 作品 2026.09.29 隙光 OS v2.1.18.7.html": ["光影"],
-        "Claude Sonnet 5.5 xHigh 作品 2026.10.01 硫汐 OS v2.1.18.9.html": ["测绘"],
-        "Claude Sonnet 5.5 作品 2026.10.01 潮痕 OS v2.1.18.9.html": ["潮汐"],
-        "DeepSeek V4.1 Flash Max 作品 2026.09.15 CUPRUM OS v2.1.18.6.html": ["铜构"],
-        "DeepSeek V4.1 Flash Max 作品 2026.10.15 REFRACTA v2.1.19.html": ["折光"],
-        "DeepSeek V4.1 Flash Max 作品 2026.10.17 LACUNA v2.1.19.html": ["隙间"],
-        "DeepSeek V4.1 Flash Max 作品 2026.10.20 МОНОЛИТ 09 v2.1.19.1.html": ["巨构"],
-        "GLM-5.2 Max 作品 2026.06.17 Cinder OS v2.1.17.1.html": ["余烬"],
-        "GLM-5.2 作品 2026.06.19 墨砚 · InkOS v2.1.18.html": ["水墨"],
-        "GPT-5.5 High 作品 2026.05.05 Aster FS - Web OS v2.1.2.html": ["文件系统"],
-        "GPT-5.5 xHigh x DeepSeek V4 Pro 作品 2026.05.07 Monsoon OS - OPFS Web Desktop v2.1.2.html": ["OPFS"],
-        "GPT-5.6 Sol xHigh 作品 2026.07.10 砚台 OS v2.1.18.2.html": ["水墨"],
-        "Gemini 4 Argon High 作品 2026.10.20 KINTSUGI OS v2.1.19.1.html": ["金缮"],
-        "Gemini 4 Argon 作品 2026.09.29 KRONOS v2.1.18.7.html": ["晶体"],
-        "Kimi k3 作品 2026.09.18 NebulaOS v2.1.18.6.html": ["星澜"],
-        "Kimi k3 作品 2026.09.29 寂幕 VEILOS v2.1.18.7.html": ["剧场"],
-        "Qwen 3.7 Max 作品 2026.05.28 WebOS · OPFS v2.1.7.html": ["OPFS"],
-        "Qwen 3.7 Max 作品 2026.05.29 BAUHAUS-OS — 01 v2.1.11.html": ["包豪斯"],
-        "Qwen 3.7 Max 作品 2026.06.17 硯 OS v2.1.17.html": ["水墨"],
-        "Qwen 3.7 Max 作品 2026.06.18 CODEX OS v2.1.17.1.html": ["典籍"],
-        "Qwen 3.8 Max 作品 2026.09.04 柠屿 OS v2.1.18.3.html": ["柠檬"],
-        "Qwen 3.8 Max 作品 2026.09.15 AmberOS v2.1.18.6.html": ["琥珀"],
-        "Qwen 3.8 Max 作品 2026.10.15 BENTHOS OS v2.1.19.html": ["深海"],
-        "未知模型 x 未知模型 作品 2026.09.23 青屿 OS v2.1.18.6.html": ["GPT"],
-        "未知模型 作品 2026.09.03 墨岚 OS v2.1.18.3.html": ["Kimi"],
-        "未知模型 作品 2026.09.03 砚 OS v2.1.18.3.html": ["水墨", "Claude"],
-        "Claude Fable 5.2 xHigh 作品 2026.11.11 土俵 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "Kimi k3 作品 2026.11.12 曜石 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "Qwen 4 Max Preview 作品 2026.11.12 Furina OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "Qwen 4 Max Preview 作品 2026.11.12 玄枢 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "Qwen 4 Max Preview 作品 2026.11.12 釉界 KILNVEIL v2.1.19.2.html": ["Web OS", "桌面"],
-        "Gemini 4 Hydrogen 作品 2026.11.06 云境 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "Claude Opus 5.5 Max x 未知模型 作品 2026.11.12 朱砂 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "Claude Sonnet 5.5 High 作品 2026.11.12 晨光 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "Claude Sonnet 5.5 High 作品 2026.11.13 栖云台 v2.1.19.2.html": ["Web OS", "桌面"],
-        "Claude Sonnet 5.5 High 作品 2026.11.14 天枢机 v2.1.19.2.html": ["Web OS", "桌面"],
-        "Gemini 4 Neon 作品 2026.11.14 玄渊 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "Qwen 4 Max 作品 2026.11.16 提瓦特 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "Qwen 4 Max 作品 2026.11.16 琥珀 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "GLM-5.3 Flash 作品 2026.11.16 LACQUERDESK OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "Claude Fable 5.2 Max 作品 2026.11.15 墨砚 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "Hy4 作品 2026.11.14 Celadon OS v2.1.19.2.html": ["Web OS", "桌面", "青瓷"],
-        "Qwen 3.8 Max 作品 2026.11.18 砚 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "GPT-6.2 Sol Max 作品 2026.11.18 岚屿 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "GPT-6.2 Astra Max 作品 2026.11.18 叠构 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "GPT-6.2 Sol Max 作品 2026.11.18 溺层 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "GPT-6.2 Astra Max 作品 2026.11.18 AeroOS v2.1.19.2.html": ["Web OS", "桌面"],
-        "GPT-6.2 Astra Max 作品 2026.11.18 Lunar OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "GPT-6.2 Astra Max 作品 2026.11.18 STRATA OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "GPT-6.2 Astra Max 作品 2026.11.19 STRATA OS v2.1.19.2.html": ["Web OS", "桌面"]
+        "Claude Sonnet 5.5 High x Claude Sonnet 5.5 High 作品 2026.12.3 潜影 Latent v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"],
+        "Claude Sonnet 5.6 x Gemini 4 Hydrogen High 作品 2026.12.30 Internet Explorer 特殊提示词.html": ["Web OS", "桌面"],
+        "DeepSeek V4.1 Flash Max x Claude Sonnet 5.5 High 作品 2026.12.3 褶壤 Foldsoil v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"],
+        "GPT-6.3 Astra Medium 作品 2026.12.19 栖境 OS v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"],
+        "Gemini 3.8 Flash High x Claude Sonnet 5.5 High 作品 2026.12.3 ORBITA 时空引力场系统 v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"],
+        "MiMo v2.6 Pro 作品 2026.11.08 铆钉 OS v2.1.19.2.html": ["Web OS", "桌面"],
+        "Qwen 3.8 27B x Claude Sonnet 5.5 High x 未知模型 作品 2026.12.3 织潮 WeaveTide v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"]
       };
       const TAGS = Object.assign({}, TAGS_SNAP);
       let LOCAL = LS.get('stats2', {});
@@ -7777,7 +5707,7 @@
           return `<tr><th>${label}</th>${vals.map(v => `<td class="${b != null && v === b ? 'best' : ''}">${fmt ? fmt(v) : v ?? '—'}</td>`).join('')}</tr>`;
         };
         t.innerHTML =
-          `<table><tr><th></th>${ws.map(w => `<td style="font-weight:600;color:${vc(w.cls)}">${esc(w.name)}</td>`).join('')}</tr>
+          `<table><tr><th></th>${ws.map(w => `<td style="font-weight:600;color:${workColor(w)}">${esc(w.name)}</td>`).join('')}</tr>
     ${row('模型', w => esc(w.model))}${row('日期', w => w.date)}${row('提示词', w => esc(verLabel(w)))}
     ${row('文件大小', w => w.size, 'max', fmtKB)}${row('代码行数', w => w.st?.l, 'max', v => v?.toLocaleString() ?? '—')}
     ${row('函数', w => w.st?.fn, 'max')}${row('动画', w => w.st?.kf, 'max')}
@@ -7894,10 +5824,10 @@
             const h = n / mx * (H - 10);
             yy -= h;
             s +=
-              `<rect x="${pad + i * bw + bw * .15}" y="${yy}" width="${bw * .7}" height="${h}" fill="${vc(c)}" rx="2"/>`;
+              `<rect x="${pad + i * bw + bw * .15}" y="${yy}" width="${bw * .7}" height="${h}" fill="${collabText(c)}" rx="2"/>`;
           }
           s +=
-            `<rect x="${pad + i * bw}" y="0" width="${bw}" height="${H}" fill="transparent" style="cursor:pointer" data-dm="${k}" data-tip="${k} · ${tot} 件<br>${VORDER.concat('collab').filter(c => g.get(c)).map(c => `<span style='color:${vc(c)}'>●</span> ${c === 'collab' ? '合作' : VEND[c].n} ${g.get(c)}`).join('<br>')}"/>`;
+            `<rect x="${pad + i * bw}" y="0" width="${bw}" height="${H}" fill="transparent" style="cursor:pointer" data-dm="${k}" data-tip="${k} · ${tot} 件<br>${VORDER.concat('collab').filter(c => g.get(c)).map(c => `<span style='color:${collabText(c)}'>●</span> ${c === 'collab' ? '合作' : VEND[c].n} ${g.get(c)}`).join('<br>')}"/>`;
           if (tot) s +=
             `<text x="${pad + i * bw + bw / 2}" y="${yy - 5}" text-anchor="middle" style="fill:var(--tx2)">${tot}</text>`;
           if (all.length < 16 || i % Math.ceil(all.length / 12) === 0) s +=
@@ -7948,7 +5878,7 @@
         for (const w of L.slice().sort((a, b) => (b.size || 0) - (a.size || 0))) {
           const r = 3 + Math.sqrt((w.size || 0) / smax) * 8;
           s +=
-            `<circle cx="${X(w.dn)}" cy="${Y(w.st.l)}" r="${r}" fill="${vc(w.cls)}" fill-opacity=".55" stroke="${vc(w.cls)}" stroke-width="1.2" style="cursor:pointer" data-f="${esc(w.file)}" data-tip="<b>${esc(w.name)}</b><br>${esc(w.model)}<br>${w.date} · ${w.st.l.toLocaleString()} 行 · ${fmtKB(w.size)}"/>`;
+            `<circle cx="${X(w.dn)}" cy="${Y(w.st.l)}" r="${r}" fill="${workColor(w)}" fill-opacity=".55" stroke="${workColor(w)}" stroke-width="1.2" style="cursor:pointer" data-f="${esc(w.file)}" data-tip="<b>${esc(w.name)}</b><br>${esc(w.model)}<br>${w.date} · ${w.st.l.toLocaleString()} 行 · ${fmtKB(w.size)}"/>`;
         }
         return s + `<text x="${Wd - 4}" y="14" text-anchor="end" style="fill:var(--tx3)">- - 月中位数</text></svg>`;
       }
@@ -7958,7 +5888,7 @@
         const mxl = Math.max(1, ...ks.map(k => avg(L.filter(w => w.cls === k && w.st), w => w.st.l)));
         return `<div style="overflow:auto"><table class="t" style="font-size:12.5px"><thead><tr><th>厂商</th><th class="r">作品</th><th>平均行数</th><th class="r">平均大小</th><th class="r">JS%</th><th class="r">能力</th></tr></thead><tbody>${ks.map(k => {
     const a = L.filter(w => w.cls === k), s = a.filter(w => w.st), al = avg(s, w => w.st.l);
-    return `<tr data-dv="${k}"><td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${vc(k)};margin-right:7px"></span>${k === 'collab' ? '合作' : VEND[k].n}</td><td class="r num">${a.length}</td><td class="num"><span class="bar" style="width:${al / mxl * 70}px;background:${vc(k)};margin-right:6px"></span>${s.length ? Math.round(al).toLocaleString() : '—'}</td><td class="r num">${fmtKB(avg(a, w => w.size))}</td><td class="r num">${s.length ? avg(s, w => w.st.j).toFixed(0) : '—'}</td><td class="r num">${s.length ? avg(s, w => w.st.f.length).toFixed(1) : '—'}</td></tr>`;
+    return `<tr data-dv="${k}"><td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${collabBg(k)};margin-right:7px"></span>${k === 'collab' ? '合作' : VEND[k].n}</td><td class="r num">${a.length}</td><td class="num"><span class="bar" style="width:${al / mxl * 70}px;background:${collabBg(k)};margin-right:6px"></span>${s.length ? Math.round(al).toLocaleString() : '—'}</td><td class="r num">${fmtKB(avg(a, w => w.size))}</td><td class="r num">${s.length ? avg(s, w => w.st.j).toFixed(0) : '—'}</td><td class="r num">${s.length ? avg(s, w => w.st.f.length).toFixed(1) : '—'}</td></tr>`;
   }).join('')}</tbody></table></div>`;
       }
 
@@ -7975,7 +5905,7 @@
           a)));
         const cnt = (v, k) => L.filter(w => w.ver === v && w.cls === k).length;
         const mx = Math.max(1, ...vs.flatMap(v => ks.map(k => cnt(v, k))));
-        return `<div style="overflow:auto"><table class="mx" style="border-collapse:separate;border-spacing:3px"><tr><th></th>${ks.map(k => `<th style="color:${vc(k)}">${k === 'collab' ? '合作' : VEND[k].n}</th>`).join('')}<th>合计</th></tr>${vs.map(v => `<tr><th class="l num">${esc(v)}</th>${ks.map(k => { const c = cnt(v, k); return c ? `<td data-dmx="${esc(v)}|${k}" style="background:color-mix(in srgb,${vc(k)} ${12 + c / mx * 70}%,transparent);color:var(--tx)" data-tip="${esc(v)} · ${k === 'collab' ? '合作' : VEND[k].n} · ${c} 件">${c}</td>` : '<td style="color:var(--tx4);cursor:default">·</td>'; }).join('')}<td class="num" style="color:var(--tx3);cursor:default">${L.filter(w => w.ver === v).length}</td></tr>`).join('')}</table></div>`;
+        return `<div style="overflow:auto"><table class="mx" style="border-collapse:separate;border-spacing:3px"><tr><th></th>${ks.map(k => `<th style="color:${collabText(k)}">${k === 'collab' ? '合作' : VEND[k].n}</th>`).join('')}<th>合计</th></tr>${vs.map(v => `<tr><th class="l num">${esc(v)}</th>${ks.map(k => { const c = cnt(v, k); return c ? `<td data-dmx="${esc(v)}|${k}" style="background:color-mix(in srgb,${vc(k)} ${12 + c / mx * 70}%,transparent);color:var(--tx)" data-tip="${esc(v)} · ${k === 'collab' ? '合作' : VEND[k].n} · ${c} 件">${c}</td>` : '<td style="color:var(--tx4);cursor:default">·</td>'; }).join('')}<td class="num" style="color:var(--tx3);cursor:default">${L.filter(w => w.ver === v).length}</td></tr>`).join('')}</table></div>`;
       }
 
       function hue(h) {
