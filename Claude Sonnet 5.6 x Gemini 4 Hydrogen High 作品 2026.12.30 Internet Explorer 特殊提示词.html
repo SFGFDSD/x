@@ -1,0 +1,1415 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>无法显示网页</title>
+<style type="text/css">
+html,body{margin:0;padding:0;height:100%;font:12px/1.5 SimSun,"宋体",serif;color:#000;background:#fff}
+table{border-collapse:collapse;font-size:12px}
+td{padding:0;vertical-align:top}
+a{color:#00c;cursor:pointer;text-decoration:underline}
+a:hover{color:#f00}
+h2{font:bold 17px SimHei,"黑体";color:#000080;margin:4px 0 8px;border-bottom:2px groove #fff}
+input,textarea,button,select{font:12px SimSun,"宋体"}
+hr{border:0;border-top:1px solid #808080;border-bottom:1px solid #fff;margin:6px 0}
+
+#deny{width:520px;margin:40px}
+#deny h1{font-size:18px;font-weight:normal}
+#deny hr{border:0;border-top:1px solid #ccc}
+
+.raised{background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff}
+.sunk{background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080}
+.btn{background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:1px 8px;cursor:default}
+.btn:active,.btn.down{border-color:#404040 #fff #fff #404040;padding:2px 7px 0 9px}
+
+/* 桌面与任务栏 */
+#desktop{position:fixed;left:0;top:0;right:0;bottom:28px;background:#3a6ea5;overflow:hidden}
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:26px;background:#d4d0c8;border-top:2px solid #fff;z-index:500;padding:1px 3px}
+#startbtn{float:left;font-weight:bold;height:20px;line-height:20px;padding:0 8px;margin-right:4px}
+.wflag{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:4px;position:relative}
+.wflag b{position:absolute;width:5px;height:5px;display:block}
+#tasks{float:left;height:22px;overflow:hidden}
+.tbtn{display:inline-block;width:130px;height:20px;line-height:20px;padding:0 6px;margin-right:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#tray{float:right;height:18px;line-height:18px;padding:1px 8px;border:1px solid;border-color:#808080 #fff #fff #808080;font-size:11px;cursor:pointer}
+
+/* 开始菜单与右键菜单 */
+#startmenu{display:none;position:fixed;left:2px;bottom:28px;width:190px;z-index:600;padding:2px}
+.sm-side{float:left;width:22px;height:205px;background:#0a246a;color:#c0c0c0;font:bold 13px Arial;letter-spacing:1px;writing-mode:tb-rl;text-align:center;padding:6px 2px}
+.sm-list{margin-left:26px}
+.mi{padding:5px 12px;cursor:default;white-space:nowrap}
+.mi.on{background:#0a246a;color:#fff}
+.ctx{display:none;position:fixed;width:155px;z-index:700;padding:2px}
+.ctx div{padding:3px 16px;cursor:default}
+.ctx div.on{background:#0a246a;color:#fff}
+.ctx hr{margin:2px 4px}
+
+/* 桌面/文件夹图标与框选框 */
+.dicon{position:absolute;width:74px;padding:4px 2px;text-align:center;color:#fff;cursor:default}
+.dicon span.lbl{display:block;padding:1px 2px;word-wrap:break-word;line-height:1.25}
+.dicon.sel span.lbl{background:#0a246a;color:#fff;outline:1px dotted #ff0}
+.ficon{display:inline-block;width:82px;height:66px;margin:4px;padding:4px 2px;text-align:center;vertical-align:top;cursor:default;position:relative}
+.ficon span.lbl{display:block;padding:1px 2px;word-wrap:break-word;line-height:1.25;color:#000}
+.ficon.sel span.lbl{background:#0a246a;color:#fff}
+.selbox{display:none;position:absolute;border:1px dotted #fff;background:#0a246a;filter:alpha(opacity=30);opacity:0.3;z-index:80;pointer-events:none}
+#exp_view .selbox{border-color:#000}
+
+/* 纯 CSS 像素风图标 (零 Emoji) */
+.ico{width:32px;height:32px;margin:0 auto 4px;position:relative;display:block}
+.ico-pc-mon{position:absolute;left:3px;top:2px;width:24px;height:18px;background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff}
+.ico-pc-scr{position:absolute;left:2px;top:2px;width:20px;height:14px;background:#008080;border:1px solid #000}
+.ico-pc-std{position:absolute;left:11px;top:24px;width:10px;height:4px;background:#808080;border-bottom:2px solid #404040}
+.ico-ie-ring{position:absolute;left:4px;top:4px;width:22px;height:22px;border:2px solid #e6a800;background:#fff}
+.ico-ie-e{position:absolute;left:6px;top:1px;font:italic bold 26px/28px "Times New Roman";color:#1565c0}
+.ico-fld-tab{position:absolute;left:2px;top:5px;width:12px;height:4px;background:#e6b800;border:1px solid #806000;border-bottom:0}
+.ico-fld-bdy{position:absolute;left:2px;top:9px;width:26px;height:18px;background:#ffdd55;border:1px solid #806000;border-top-color:#fff8cc}
+.ico-doc{position:absolute;left:5px;top:3px;width:20px;height:25px;background:#fff;border:1px solid #404040}
+.ico-doc-ln{position:absolute;left:3px;right:3px;height:2px;background:#808080}
+.ico-note-top{position:absolute;left:5px;top:2px;width:22px;height:5px;background:#008080;border:1px solid #000}
+.ico-note-pad{position:absolute;left:5px;top:7px;width:22px;height:21px;background:#e8f4f8;border:1px solid #404040}
+.ico-bin{position:absolute;left:6px;top:6px;width:18px;height:22px;background:#c0c0c0;border:1px solid #404040}
+.ico-bin-lid{position:absolute;left:4px;top:3px;width:22px;height:3px;background:#d4d0c8;border:1px solid #404040}
+.ico-disk{position:absolute;left:3px;top:7px;width:24px;height:16px;background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff}
+.ico-disk-led{position:absolute;right:3px;bottom:3px;width:5px;height:3px;background:#00cc00}
+
+/* 通用窗口框架 */
+.win{position:absolute;padding:2px;display:none}
+.wtitle{height:18px;line-height:18px;padding:2px 3px;color:#fff;font-weight:bold;cursor:default;user-select:none;
+ background:#808080;
+ background:-ms-linear-gradient(left,#808080,#c0c0c0);
+ background:linear-gradient(to right,#808080,#c0c0c0);
+ filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=1,StartColorStr=#808080,EndColorStr=#c0c0c0)}
+.win.active .wtitle{
+ background:#0a246a;
+ background:-ms-linear-gradient(left,#0a246a,#a6caf0);
+ background:linear-gradient(to right,#0a246a,#a6caf0);
+ filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=1,StartColorStr=#0a246a,EndColorStr=#a6caf0)}
+.wb{float:right;width:16px;height:14px;line-height:12px;margin:1px 0 0 2px;font:11px Marlett;color:#000;text-align:center;cursor:default;overflow:hidden}
+.menu{background:#d4d0c8;border-bottom:1px solid #808080;padding:1px 2px}
+.menu span{display:inline-block;padding:2px 7px;cursor:default}
+.menu span.on{background:#0a246a;color:#fff}
+.bar{border-top:1px solid #fff;border-bottom:1px solid #808080;padding:2px 4px;background:#d4d0c8}
+
+/* IE 窗口内部 */
+.tb{display:inline-block;padding:2px 7px;border:1px solid #d4d0c8;cursor:default;text-align:center}
+.tb.on{border-color:#fff #808080 #808080 #fff}
+.tb b{display:block;font:18px Webdings;color:#245}
+#ie_logo{float:right;width:36px;height:36px;background:#fff;color:#1565c0;font:italic bold 30px/34px "Times New Roman";text-align:center;border-left:1px solid #808080}
+#ie_addr{width:540px}
+#ie_view{height:310px;overflow:auto;background:#fff;position:relative}
+.page{display:none;padding:8px 14px}
+.nav{width:118px;background:#000080;color:#fff;padding:6px}
+.nav a{display:block;color:#ff0;padding:3px 0;font-weight:bold}
+.status td{border:1px solid;border-color:#808080 #fff #fff #808080;padding:1px 5px;height:16px;background:#d4d0c8}
+.box{border:2px ridge #c0c0c0;padding:8px;margin:8px 0;background:#ffffe1}
+.cnt{font:bold 16px "Courier New";background:#000;color:#0f0;padding:1px 6px;letter-spacing:3px}
+.blink{color:#f00;font-weight:bold}
+.list td{border:1px solid #808080;padding:2px 8px}
+.tool{background:#d4d0c8;border-top:1px solid #fff;border-bottom:1px solid #808080;padding:1px 4px;height:22px;overflow:hidden;position:relative}
+.star{position:fixed;color:#f0c;font:bold 16px "Courier New";z-index:900;pointer-events:none}
+
+/* 资源管理器 & 记事本 */
+#exp_tree{width:140px;background:#fff;padding:4px;overflow:auto;height:270px}
+#exp_tree a{display:block;padding:3px 4px;color:#000;text-decoration:none}
+#exp_tree a:hover,#exp_tree a.cur{background:#0a246a;color:#fff}
+#exp_view{height:270px;overflow:auto;background:#fff;position:relative;padding:4px}
+#note_txt{width:98%;height:240px;border:0;outline:none;resize:none;padding:4px;font:13px/1.5 "Courier New",SimSun,monospace}
+
+/* 全局弹窗与蓝屏 */
+#dlg{display:none;position:fixed;left:50%;top:50%;width:360px;margin:-110px 0 0 -180px;z-index:800;padding:2px}
+#dlgbody{padding:12px}
+#dlgbtn{text-align:center;padding:0 0 10px}
+#dlgbtn button{min-width:74px;margin:0 4px}
+#bsod{display:none;position:fixed;left:0;top:0;width:100%;height:100%;background:#0000aa;color:#fff;z-index:999;font:16px/1.7 "Lucida Console",monospace}
+</style>
+</head>
+<body>
+
+<div id="deny">
+  <h1>无法显示该页</h1>
+  <p>您要查看的页当前不可用。本站仅支持 <b>Microsoft Internet Explorer</b>,您正在使用的浏览器无法识别本站。</p>
+  <hr>
+  <p>请尝试下列操作:</p>
+  <ul>
+    <li>使用 Internet Explorer 重新打开本文件。</li>
+    <li>如果您已经在使用 IE,请在页面上方的黄色提示栏中选择“允许阻止的内容”。</li>
+    <li>单击“刷新”按钮无济于事。换浏览器才行。</li>
+  </ul>
+  <p>找不到服务器或 DNS 错误<br>Internet Explorer Required</p>
+</div>
+
+<div id="os"></div>
+
+<script type="text/template" id="tpl">
+<div id="desktop">
+  <div id="desk_icons"></div>
+  <div id="desk_sel" class="selbox"></div>
+
+  <!-- 1. Internet Explorer 窗口 -->
+  <div id="win_ie" class="win raised" style="left:60px;top:14px;width:740px">
+    <div class="wtitle">
+      <span class="wb raised" onclick="closeWin('ie')">r</span><span class="wb raised" onclick="maxWin('ie')">1</span><span class="wb raised" onclick="minWin('ie')">0</span>
+      <span id="ie_cap">小明的主页 - Microsoft Internet Explorer</span>
+    </div>
+    <div id="ie_logo">e</div>
+    <div class="menu">
+      <span onclick="askCloseIE()">文件(F)</span><span onclick="copyUrl()">编辑(E)</span><span onclick="go('lab')">查看(V)</span><span onclick="addFav()">收藏(A)</span><span onclick="go('info')">工具(T)</span><span onclick="aboutIE()">帮助(H)</span>
+    </div>
+    <div class="bar">
+      <span class="tb" onclick="back()"><b>3</b>后退</span>
+      <span class="tb" onclick="fwd()"><b>4</b>前进</span>
+      <span class="tb" onclick="stopIt()"><b>r</b>停止</span>
+      <span class="tb" onclick="refresh()"><b>q</b>刷新</span>
+      <span class="tb" onclick="go('home')"><b>H</b>主页</span>
+    </div>
+    <div class="bar">地址(D) <input id="ie_addr" type="text"> <button onclick="visit()">转到</button></div>
+    <div id="ie_tools"></div>
+    <div class="sunk"><div id="ie_view">
+      <table width="100%"><tr>
+        <td class="nav" height="310">
+          <a onclick="go('home')">&gt; 首页</a>
+          <a onclick="go('info')">&gt; 电脑体检</a>
+          <a onclick="go('museum')">&gt; IE 博物馆</a>
+          <a onclick="go('lab')">&gt; 特效实验室</a>
+          <a onclick="go('game')">&gt; 插件大作战</a>
+          <a onclick="go('book')">&gt; 留言簿</a>
+          <hr>
+          <a onclick="addFav()">加入收藏</a>
+          <a onclick="setHome()">设为首页</a>
+        </td>
+        <td>
+          <div class="page" id="p_home">
+            <marquee scrollamount="4" style="color:#f00;font-weight:bold" onmouseover="this.stop()" onmouseout="this.start()">热烈欢迎您光临小明的个人主页!本站正在建设中,请多多支持!建议使用 800*600 分辨率浏览!</marquee>
+            <h2>欢迎来到我的网上小窝</h2>
+            <p>大家好,我是小明。这是我用记事本一个字一个字敲出来的主页。<br>现在还装上了网页小桌面,您可以在桌面上框选、建文件、用记事本写东西并真实保存!</p>
+            <div class="box">您是本站第 <span class="cnt" id="counter">000000</span> 位贵宾 <span class="blink" id="blink">NEW!</span></div>
+            <div class="box"><b>本站公告</b><br>1. 在此网页区域单击右键,有惊喜。<br>2. 请勿随意安装来历不明的控件。<br>3. <a onclick="activex()">点此安装“高清美图播放控件”</a></div>
+            <p><a onclick="winPrize()">恭喜!您有一份奖品尚未领取</a></p>
+          </div>
+          <div class="page" id="p_info">
+            <h2>电脑体检中心</h2>
+            <p>以下信息由 IE 专有接口现场读取:</p>
+            <div id="info"></div>
+          </div>
+          <div class="page" id="p_museum">
+            <h2>IE 博物馆</h2>
+            <p>单击版本号,查看它的故事。</p>
+            <p id="vers"></p>
+            <div class="box" id="story" style="min-height:80px">请选择一个版本。</div>
+          </div>
+          <div class="page" id="p_lab">
+            <h2>特效实验室</h2>
+            <div id="fx" style="min-height:54px;font:bold 30px SimHei;color:#000080;padding:8px">IE 滤镜,酷毙了!</div>
+            <p><button onclick="fx('glow')">发光</button>
+            <button onclick="fx('wave')">水波</button>
+            <button onclick="fx('blur')">动感模糊</button>
+            <button onclick="fx('shadow')">阴影</button>
+            <button onclick="fx('flipv')">倒影</button>
+            <button onclick="fx('')">还原</button></p>
+            <div class="box">滚动条换肤:
+            <button onclick="skin('#ff99cc')">非主流粉</button>
+            <button onclick="skin('#3399ff')">天空蓝</button>
+            <button onclick="skin('#99cc33')">护眼绿</button>
+            <button onclick="skin('')">经典灰</button></div>
+            <div class="box">
+            <button onclick="toggleStar()">鼠标跟随星星 开/关</button>
+            <button onclick="copyUrl()">一键复制网址</button>
+            <button onclick="shake()">发送窗口抖动</button>
+            <button onclick="bsod()">千万别点</button></div>
+          </div>
+          <div class="page" id="p_game">
+            <h2>插件大作战</h2>
+            <p>装了个免费软件,工具条自己冒出来了!单击每条右边的“卸载”清理它们。<br>撑过 30 秒胜利;同时出现 7 条,浏览器就卡死。</p>
+            <p><button onclick="startGame()">开始游戏</button> <span id="score"></span></p>
+          </div>
+          <div class="page" id="p_book">
+            <h2>留言簿</h2>
+            <p>昵称 <input id="nick" type="text" maxlength="12" value="路过的网友"></p>
+            <p><textarea id="msg" rows="3" cols="54">楼主好人,顶一个!</textarea></p>
+            <p><button onclick="post()">发表留言</button> <button onclick="clearBook()">清空</button></p>
+            <div id="msgs"></div>
+          </div>
+          <div class="page" id="p_local">
+            <h2>本地文件预览</h2>
+            <div id="local_html" class="box" style="background:#fff"></div>
+          </div>
+        </td>
+      </tr></table>
+    </div></div>
+    <table class="status" width="100%"><tr><td id="ie_status">完毕</td><td width="100" id="ie_zone">我的电脑</td></tr></table>
+  </div>
+
+  <!-- 2. Windows 资源管理器 -->
+  <div id="win_exp" class="win raised" style="left:110px;top:60px;width:580px">
+    <div class="wtitle">
+      <span class="wb raised" onclick="closeWin('exp')">r</span><span class="wb raised" onclick="maxWin('exp')">1</span><span class="wb raised" onclick="minWin('exp')">0</span>
+      <span id="exp_cap">资源管理器 - C:\Desktop</span>
+    </div>
+    <div class="bar">
+      <button onclick="expUp()">向上</button>
+      <button onclick="newItem(expDir,'dir')">新建文件夹</button>
+      <button onclick="newItem(expDir,'file')">新建文本文档</button>
+      <button onclick="expAction('open')">打开</button>
+      <button onclick="expAction('ren')">重命名</button>
+      <button onclick="expAction('del')">删除</button>
+      <button id="btn_empty_bin" style="display:none" onclick="emptyBin()">清空回收站</button>
+    </div>
+    <div class="bar">地址(D) <input id="exp_addr" type="text" style="width:450px"> <button onclick="expNav($('exp_addr').value)">转到</button></div>
+    <table width="100%" style="margin-top:2px"><tr>
+      <td width="148"><div id="exp_tree" class="sunk"></div></td>
+      <td><div id="exp_view" class="sunk"><div id="exp_list"></div><div id="exp_sel" class="selbox"></div></div></td>
+    </tr></table>
+    <table class="status" width="100%"><tr><td id="exp_status">0 个对象</td><td width="190" id="exp_eng">存储: 检测中</td></tr></table>
+  </div>
+
+  <!-- 3. 记事本 -->
+  <div id="win_note" class="win raised" style="left:180px;top:90px;width:470px">
+    <div class="wtitle">
+      <span class="wb raised" onclick="closeWin('note')">r</span><span class="wb raised" onclick="maxWin('note')">1</span><span class="wb raised" onclick="minWin('note')">0</span>
+      <span id="note_cap">无标题 - 记事本</span>
+    </div>
+    <div class="menu">
+      <span onclick="noteNew()">新建</span><span onclick="noteOpenDlg()">打开...</span><span onclick="noteSave()">保存</span><span onclick="noteSaveAs()">另存为...</span><span onclick="noteTime()">插入时间</span><span onclick="closeWin('note')">退出</span>
+    </div>
+    <div class="sunk" style="margin:2px"><textarea id="note_txt"></textarea></div>
+    <table class="status" width="100%"><tr><td id="note_status">就绪</td><td width="120" id="note_len">0 字符</td></tr></table>
+  </div>
+
+  <!-- 4. 存储与系统诊断 -->
+  <div id="win_store" class="win raised" style="left:210px;top:110px;width:480px">
+    <div class="wtitle">
+      <span class="wb raised" onclick="closeWin('store')">r</span><span class="wb raised" onclick="minWin('store')">0</span>
+      <span>存储与系统诊断</span>
+    </div>
+    <div style="padding:10px;background:#d4d0c8">
+      <p style="margin-top:0">本系统自动结合多层持久化存储引擎。注: IE 时代尚无 OPFS,本面板实时检测可用引擎:</p>
+      <div id="store_info"></div>
+      <p style="margin-bottom:0">
+        <button onclick="Store.save();refreshStoreUI()">立即强制同步</button>
+        <button onclick="exportVFS()">导出镜像(.json)</button>
+        <button onclick="importVFS()">导入镜像</button>
+        <button onclick="resetVFS()">恢复默认</button>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 任务栏 & 开始菜单 -->
+<div id="taskbar">
+  <span id="startbtn" class="btn" onclick="toggleStart(event)">
+    <span class="wflag"><b style="left:0;top:0;background:#d00"></b><b style="left:6px;top:0;background:#090"></b><b style="left:0;top:6px;background:#04b"></b><b style="left:6px;top:6px;background:#ea0"></b></span>开始
+  </span>
+  <div id="tasks"></div>
+  <div id="tray" onclick="openWin('store')" title="单击查看存储引擎状态"><span id="clock">12:00</span></div>
+</div>
+
+<div id="startmenu" class="raised">
+  <div class="sm-side">Windows IE</div>
+  <div class="sm-list">
+    <div class="mi" onclick="openWin('ie');hideMenus()">Internet Explorer</div>
+    <div class="mi" onclick="openExp('C:\\Desktop');hideMenus()">Windows 资源管理器</div>
+    <div class="mi" onclick="openWin('note');hideMenus()">记事本</div>
+    <div class="mi" onclick="openWin('store');refreshStoreUI();hideMenus()">存储与系统诊断</div>
+    <hr>
+    <div class="mi" onclick="changeBgPrompt();hideMenus()">桌面背景颜色...</div>
+    <div class="mi" onclick="bsod();hideMenus()">关闭计算机(U)...</div>
+  </div>
+</div>
+
+<!-- 右键菜单: IE / 桌面 / 文件 -->
+<div id="ctx_ie" class="ctx raised">
+  <div onclick="back()">后退(B)</div>
+  <div onclick="refresh()">刷新(R)</div>
+  <div onclick="addFav()">添加到收藏夹(F)...</div>
+  <div onclick="copyUrl()">复制网址(C)</div>
+  <div onclick="viewSrc()">查看源文件(V)</div>
+  <div onclick="aboutIE()">属性(P)</div>
+</div>
+<div id="ctx_desk" class="ctx raised">
+  <div onclick="renderDesktop()">刷新桌面(E)</div>
+  <hr>
+  <div onclick="newItem('C:\\Desktop','file')">新建 文本文档</div>
+  <div onclick="newItem('C:\\Desktop','dir')">新建 文件夹</div>
+  <hr>
+  <div onclick="changeBgPrompt()">属性(背景色)...</div>
+</div>
+<div id="ctx_file" class="ctx raised">
+  <div onclick="ctxFileDo('open')">打开(O)</div>
+  <div onclick="ctxFileDo('ren')">重命名(M)</div>
+  <div onclick="ctxFileDo('del')">删除(D)</div>
+</div>
+
+<!-- 全局消息框 -->
+<div id="dlg" class="raised">
+  <div class="wtitle" style="background:#0a246a"><span class="wb raised" onclick="closeDlg()">r</span><span id="dlgtitle"></span></div>
+  <div id="dlgbody"></div><div id="dlgbtn"></div>
+</div>
+
+<!-- 蓝屏 -->
+<div id="bsod"><div style="margin:80px auto;width:640px">
+  <p style="text-align:center"><span style="background:#aaa;color:#00a">&nbsp;Windows&nbsp;</span></p>
+  <p>A fatal exception 0E has occurred at 0028:C0011E36. The current application will be terminated.</p>
+  <p>* 您触发了经典蓝屏彩蛋。<br>* 单击屏幕任意位置返回桌面。</p>
+</div></div>
+<div id="ud" style="display:none"></div>
+</script>
+
+<script type="text/javascript">
+function $(id){ return document.getElementById(id); }
+function isIE(){
+  return ("ActiveXObject" in window) && (typeof ScriptEngineMajorVersion != "undefined") &&
+         !!document.documentElement.currentStyle;
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>"); }
+function trim(s){ return String(s).replace(/^\s+|\s+$/g,""); }
+function hasArr(arr, v){ for(var i=0;i<arr.length;i++) if(arr[i]===v) return true; return false; }
+function on(el, ev, fn){
+  if(el.addEventListener) el.addEventListener(ev, fn, false);
+  else if(el.attachEvent) el.attachEvent("on" + ev, fn);
+}
+function evTarget(e){ return e.target || e.srcElement; }
+function stopEv(e){ if(e.stopPropagation) e.stopPropagation(); else e.cancelBubble = true; }
+function prevEv(e){ if(e.preventDefault) e.preventDefault(); else e.returnValue = false; }
+function isLeftClick(e){ return (typeof e.which != "undefined") ? (e.which == 1) : (e.button == 1); }
+
+/* ================= 1. 多层健壮存储引擎 ================= */
+var VFS = null;
+function defaultVFS(){
+  var now = new Date().getTime();
+  return {
+    _ts: now, count: 2047, bg: "#3a6ea5", book: [],
+    nodes: {
+      "C:\\": {type:"dir", t:now},
+      "C:\\Desktop": {type:"dir", t:now},
+      "C:\\My Documents": {type:"dir", t:now},
+      "C:\\Windows": {type:"dir", t:now},
+      "C:\\回收站": {type:"dir", t:now},
+      "C:\\Desktop\\欢迎阅读.txt": {type:"file", t:now, content:"欢迎来到 IE 怀旧小系统!\n\n你可以在桌面直接拖拽框选图标,双击打开记事本或网页。\n在桌面空白处单击右键,可以新建文本文档、文件夹或换壁纸。\n所有修改会自动同步到 IndexedDB / localStorage / userData / Cookie / window.name。"},
+      "C:\\Desktop\\小明的秘密.txt": {type:"file", t:now, content:"2003年10月14日 晴\n今天学会了用记事本写 HTML。\n记住千万不要点特效实验室里的那个按钮!"},
+      "C:\\Desktop\\个人主页.htm": {type:"file", t:now, content:"<h3>这是本地保存的个人主页</h3><p>双击 .htm 文件会由 <b>Internet Explorer</b> 打开。</p><p style='color:#008000'>您可以用记事本修改本文件!</p>"},
+      "C:\\My Documents\\上网日记.txt": {type:"file", t:now, content:"拨号音真好听:嘀嘀嘀——嘟嘟——嘶嘶嘶……"},
+      "C:\\Windows\\win.ini": {type:"file", t:now, content:"[Windows]\nSystem=IE-WebOS\nCompatible=IE8-IE11\n[Desktop]\nTheme=Classic"}
+    }
+  };
+}
+
+var Store = {
+  db: null,
+  status: { idb:"未检测", ls:"未检测", ck:"未检测", ud:"未检测", wn:"可用" },
+  udEl: null,
+  init: function(onAsyncUpdate){
+    this.udEl = $("ud");
+    try{ this.udEl.addBehavior("#default#userData"); }catch(e){}
+    var best = null, sources = [];
+
+    // 1) localStorage
+    try{
+      if(window.localStorage){
+        var lsRaw = localStorage.getItem("IEOS_VFS");
+        this.status.ls = "可用";
+        if(lsRaw) sources.push(["ls", JSON.parse(lsRaw)]);
+      }else{ this.status.ls = "不可用(file://受限)"; }
+    }catch(e){ this.status.ls = "受限(" + e.message + ")"; }
+
+    // 2) userData (IE5-9 及兼容模式)
+    try{
+      if(this.udEl && this.udEl.load){
+        this.udEl.load("IEOS");
+        var udRaw = this.udEl.getAttribute("vfs");
+        this.status.ud = "可用";
+        if(udRaw) sources.push(["ud", JSON.parse(udRaw)]);
+      }else{ this.status.ud = "仅IE9及以下模式"; }
+    }catch(e){ this.status.ud = "不可用(当前文档模式)"; }
+
+    // 3) Cookie
+    try{
+      document.cookie = "IEOS_PROBE=1; path=/";
+      if(document.cookie.indexOf("IEOS_PROBE=1") >= 0){
+        this.status.ck = "可用";
+        var ckRaw = this.getCookie("IEOS_VFS");
+        if(ckRaw) sources.push(["ck", JSON.parse(ckRaw)]);
+      }else{ this.status.ck = "受限(本地文件协议)"; }
+    }catch(e){ this.status.ck = "不可用"; }
+
+    // 4) window.name
+    try{
+      if(window.name && window.name.indexOf("IEOS:") === 0){
+        sources.push(["wn", JSON.parse(window.name.substring(5))]);
+      }
+      this.status.wn = "可用";
+    }catch(e){ this.status.wn = "异常"; }
+
+    for(var i=0;i<sources.length;i++){
+      var d = sources[i][1];
+      if(d && d.nodes && (!best || (d._ts||0) > (best._ts||0))) best = d;
+    }
+    VFS = best || defaultVFS();
+    if(!best) this.save();
+
+    // 5) IndexedDB (异步: IE10 / IE11)
+    var self = this;
+    try{
+      var idb = window.indexedDB || window.msIndexedDB;
+      if(!idb){ this.status.idb = "不可用(需IE10+/HTTP)"; return; }
+      var req = idb.open("IE_OS_DB", 1);
+      req.onupgradeneeded = function(e){
+        var db = e.target.result;
+        if(!db.objectStoreNames.contains("kv")) db.createObjectStore("kv", {keyPath:"id"});
+      };
+      req.onsuccess = function(e){
+        self.db = e.target.result;
+        self.status.idb = "可用(已连接)";
+        try{
+          var tx = self.db.transaction(["kv"], "readonly");
+          var g = tx.objectStore("kv").get("vfs");
+          g.onsuccess = function(){
+            if(g.result && g.result.data){
+              var idbData = JSON.parse(g.result.data);
+              if(idbData && idbData.nodes && (idbData._ts||0) > (VFS._ts||0)){
+                VFS = idbData;
+                if(onAsyncUpdate) onAsyncUpdate();
+              }
+            }else{
+              self.saveIDB(JSON.stringify(VFS));
+            }
+          };
+        }catch(ex){}
+        updateExpStatus();
+      };
+      req.onerror = function(){ self.status.idb = "被阻止(file://或权限)"; updateExpStatus(); };
+    }catch(e){ this.status.idb = "不可用(" + e.message + ")"; }
+  },
+  getCookie: function(name){
+    var m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  },
+  setCookie: function(name, val){
+    var d = new Date(); d.setTime(d.getTime() + 30*86400000);
+    document.cookie = name + "=" + encodeURIComponent(val) + "; expires=" + d.toUTCString() + "; path=/";
+  },
+  saveIDB: function(json){
+    if(!this.db) return;
+    try{
+      var tx = this.db.transaction(["kv"], "readwrite");
+      tx.objectStore("kv").put({id:"vfs", data:json});
+    }catch(e){}
+  },
+  save: function(){
+    VFS._ts = new Date().getTime();
+    var json = JSON.stringify(VFS);
+    try{ window.name = "IEOS:" + json; }catch(e){}
+    try{ if(window.localStorage) localStorage.setItem("IEOS_VFS", json); }catch(e){}
+    try{ if(this.udEl && this.udEl.save){ this.udEl.setAttribute("vfs", json); this.udEl.save("IEOS"); } }catch(e){}
+    try{
+      var enc = encodeURIComponent(json);
+      if(enc.length < 3600) this.setCookie("IEOS_VFS", json);
+      else this.setCookie("IEOS_META", JSON.stringify({count:VFS.count, bg:VFS.bg, _ts:VFS._ts}));
+    }catch(e){}
+    this.saveIDB(json);
+  },
+  summary: function(){
+    var ok = [];
+    if(this.status.idb.indexOf("可用")===0) ok.push("IDB");
+    if(this.status.ls.indexOf("可用")===0) ok.push("LS");
+    if(this.status.ud.indexOf("可用")===0) ok.push("userData");
+    if(this.status.ck.indexOf("可用")===0) ok.push("Cookie");
+    ok.push("win.name");
+    return ok.join("+");
+  }
+};
+
+/* ================= 2. 虚拟文件系统与图标 ================= */
+function baseName(p){ var i = p.lastIndexOf("\\"); return i>=0 ? p.substring(i+1) : p; }
+function parentDir(p){
+  if(p === "C:\\") return "C:\\";
+  var i = p.lastIndexOf("\\");
+  return i <= 2 ? "C:\\" : p.substring(0, i);
+}
+function joinPath(dir, name){ return dir === "C:\\" ? ("C:\\" + name) : (dir + "\\" + name); }
+function listDir(dir){
+  var prefix = (dir === "C:\\") ? "C:\\" : (dir + "\\");
+  var dirs = [], files = [], k, rest;
+  for(k in VFS.nodes){
+    if(k !== dir && k.indexOf(prefix) === 0){
+      rest = k.substring(prefix.length);
+      if(rest && rest.indexOf("\\") === -1){
+        if(VFS.nodes[k].type === "dir") dirs.push(k); else files.push(k);
+      }
+    }
+  }
+  dirs.sort(); files.sort();
+  return dirs.concat(files);
+}
+function uniquePath(dir, name){
+  var p = joinPath(dir, name);
+  if(!VFS.nodes[p]) return p;
+  var dot = name.lastIndexOf("."), stem = dot>0 ? name.substring(0,dot) : name, ext = dot>0 ? name.substring(dot) : "";
+  var n = 2;
+  while(VFS.nodes[joinPath(dir, stem + " (" + n + ")" + ext)]) n++;
+  return joinPath(dir, stem + " (" + n + ")" + ext);
+}
+function moveNode(oldP, newP){
+  var node = VFS.nodes[oldP];
+  if(!node) return;
+  if(node.type === "dir"){
+    var pref = oldP + "\\", keys = [], k;
+    for(k in VFS.nodes) if(k.indexOf(pref) === 0) keys.push(k);
+    for(var i=0;i<keys.length;i++){
+      VFS.nodes[newP + keys[i].substring(oldP.length)] = VFS.nodes[keys[i]];
+      delete VFS.nodes[keys[i]];
+    }
+  }
+  VFS.nodes[newP] = node;
+  delete VFS.nodes[oldP];
+}
+function deleteNode(p){
+  var node = VFS.nodes[p];
+  if(!node) return;
+  if(p === "C:\\" || p === "C:\\Desktop" || p === "C:\\回收站"){ say("系统关键目录不可删除。"); return; }
+  if(p.indexOf("C:\\回收站\\") === 0){
+    if(node.type === "dir"){
+      for(var k in VFS.nodes) if(k.indexOf(p + "\\") === 0) delete VFS.nodes[k];
+    }
+    delete VFS.nodes[p];
+  }else{
+    var dest = uniquePath("C:\\回收站", baseName(p));
+    moveNode(p, dest);
+  }
+  Store.save();
+}
+function iconHtml(kind){
+  if(kind === "pc") return '<span class="ico"><span class="ico-pc-mon"><span class="ico-pc-scr"></span></span><span class="ico-pc-std"></span></span>';
+  if(kind === "ie") return '<span class="ico"><span class="ico-ie-ring"><span class="ico-ie-e">e</span></span></span>';
+  if(kind === "bin") return '<span class="ico"><span class="ico-bin-lid"></span><span class="ico-bin"></span></span>';
+  if(kind === "note") return '<span class="ico"><span class="ico-note-top"></span><span class="ico-note-pad"><span class="ico-doc-ln" style="top:5px"></span><span class="ico-doc-ln" style="top:10px"></span></span></span>';
+  if(kind === "store") return '<span class="ico"><span class="ico-disk"><span class="ico-disk-led"></span></span></span>';
+  if(kind === "dir") return '<span class="ico"><span class="ico-fld-tab"></span><span class="ico-fld-bdy"></span></span>';
+  if(kind === "htm") return '<span class="ico"><span class="ico-doc"><span style="position:absolute;left:4px;top:2px;font:italic bold 16px Times New Roman;color:#1565c0">e</span></span></span>';
+  return '<span class="ico"><span class="ico-doc"><span class="ico-doc-ln" style="top:5px"></span><span class="ico-doc-ln" style="top:10px"></span><span class="ico-doc-ln" style="top:15px"></span></span></span>';
+}
+function fileKind(p){
+  if(p === "C:\\回收站") return "bin";
+  var n = VFS.nodes[p];
+  if(!n || n.type === "dir") return "dir";
+  return /\.(htm|html)$/i.test(p) ? "htm" : "txt";
+}
+
+/* ================= 3. 窗口管理与任务栏 ================= */
+var topZ = 100, activeWin = "ie", winMeta = {
+  ie:   {title:"Internet Explorer", min:false, max:false, rect:null},
+  exp:  {title:"资源管理器", min:false, max:false, rect:null},
+  note: {title:"记事本", min:false, max:false, rect:null},
+  store:{title:"存储诊断", min:false, max:false, rect:null}
+};
+function focusWin(id){
+  var el = $("win_" + id), k;
+  if(!el) return;
+  for(k in winMeta) $("win_" + k).className = "win raised";
+  el.className = "win raised active";
+  el.style.zIndex = ++topZ;
+  activeWin = id;
+  renderTasks();
+}
+function openWin(id){
+  var el = $("win_" + id);
+  el.style.display = "block";
+  winMeta[id].min = false;
+  focusWin(id);
+}
+function closeWin(id){
+  $("win_" + id).style.display = "none";
+  winMeta[id].min = false;
+  if(id === "ie") stopIt();
+  renderTasks();
+}
+function minWin(id){
+  $("win_" + id).style.display = "none";
+  winMeta[id].min = true;
+  renderTasks();
+}
+function maxWin(id){
+  var el = $("win_" + id), m = winMeta[id], desk = $("desktop");
+  if(!m.max){
+    m.rect = {l:el.style.left, t:el.style.top, w:el.style.width};
+    el.style.left = "0px"; el.style.top = "0px";
+    el.style.width = (desk.clientWidth - 6) + "px";
+    m.max = true;
+  }else{
+    el.style.left = m.rect.l; el.style.top = m.rect.t; el.style.width = m.rect.w;
+    m.max = false;
+  }
+  layoutWin(id);
+  focusWin(id);
+}
+function layoutWin(id){
+  var deskH = $("desktop").clientHeight, m = winMeta[id];
+  if(id === "ie"){
+    var base = m.max ? (deskH - 135) : 310;
+    $("ie_view").style.height = Math.max(120, base - bars * 24) + "px";
+    $("ie_addr").style.width = (m.max ? ($("desktop").clientWidth - 150) : 540) + "px";
+  }else if(id === "exp"){
+    var h = m.max ? (deskH - 115) : 270;
+    $("exp_tree").style.height = h + "px";
+    $("exp_view").style.height = h + "px";
+    $("exp_addr").style.width = (m.max ? ($("desktop").clientWidth - 140) : 450) + "px";
+  }else if(id === "note"){
+    $("note_txt").style.height = (m.max ? (deskH - 90) : 240) + "px";
+  }
+}
+function toggleTask(id){
+  var el = $("win_" + id);
+  if(el.style.display === "block" && activeWin === id) minWin(id);
+  else openWin(id);
+}
+function renderTasks(){
+  var h = "", k;
+  for(k in winMeta){
+    var el = $("win_" + k);
+    if(el.style.display === "block" || winMeta[k].min){
+      var cls = (el.style.display === "block" && activeWin === k) ? "tbtn btn down" : "tbtn btn";
+      h += '<span class="' + cls + '" onclick="toggleTask(\'' + k + '\')">' + winMeta[k].title + '</span>';
+    }
+  }
+  $("tasks").innerHTML = h;
+}
+
+/* 窗口拖拽 */
+var dragW = null, dragOX = 0, dragOY = 0, dragWL = 0, dragWT = 0;
+function initDrag(){
+  var ids = ["ie","exp","note","store"], i;
+  for(i=0;i<ids.length;i++){
+    (function(id){
+      var el = $("win_" + id), tit = el.getElementsByTagName("div")[0];
+      on(el, "mousedown", function(){ focusWin(id); });
+      on(tit, "mousedown", function(e){
+        e = e || window.event;
+        if(!isLeftClick(e)) return;
+        var tgt = evTarget(e);
+        if(tgt.className.indexOf("wb") >= 0 || winMeta[id].max) return;
+        dragW = el; dragOX = e.clientX; dragOY = e.clientY;
+        dragWL = parseInt(el.style.left, 10) || 0;
+        dragWT = parseInt(el.style.top, 10) || 0;
+      });
+    })(ids[i]);
+  }
+}
+
+/* ================= 4. 桌面与框选引擎 ================= */
+var deskSel = [], expSel = [], ctxPath = "", expDir = "C:\\Desktop";
+var deskItems = []; // {id, label, kind, path, action}
+
+function renderDesktop(){
+  $("desktop").style.background = VFS.bg || "#3a6ea5";
+  deskItems = [
+    {id:"sys:pc",    label:"我的电脑",          kind:"pc",    action:function(){ openExp("C:\\"); }},
+    {id:"sys:ie",    label:"Internet Explorer", kind:"ie",    action:function(){ openWin("ie"); }},
+    {id:"sys:note",  label:"记事本",            kind:"note",  action:function(){ noteNew(); openWin("note"); }},
+    {id:"sys:bin",   label:"回收站",            kind:"bin",   action:function(){ openExp("C:\\回收站"); }},
+    {id:"sys:store", label:"存储诊断",          kind:"store", action:function(){ openWin("store"); refreshStoreUI(); }}
+  ];
+  var children = listDir("C:\\Desktop"), i;
+  for(i=0;i<children.length;i++){
+    (function(p){
+      deskItems.push({id:p, label:baseName(p), kind:fileKind(p), path:p, action:function(){ openPath(p); }});
+    })(children[i]);
+  }
+  var maxH = Math.max(200, $("desktop").clientHeight - 20), rows = Math.max(1, Math.floor(maxH / 84));
+  var h = "";
+  for(i=0;i<deskItems.length;i++){
+    var col = Math.floor(i / rows), row = i % rows, it = deskItems[i];
+    var sel = hasArr(deskSel, it.id) ? " sel" : "";
+    h += '<div class="dicon' + sel + '" data-idx="' + i + '" style="left:' + (10 + col*86) + 'px;top:' + (10 + row*84) + 'px">' +
+         iconHtml(it.kind) + '<span class="lbl">' + esc(it.label) + '</span></div>';
+  }
+  $("desk_icons").innerHTML = h;
+}
+function syncDeskSelClasses(){
+  var els = $("desk_icons").children;
+  for(var i=0;i<els.length;i++){
+    var it = deskItems[i];
+    els[i].className = "dicon" + (hasArr(deskSel, it.id) ? " sel" : "");
+  }
+}
+
+/* 通用框选器 */
+var boxState = null;
+function startBox(container, boxEl, getCoords, itemsGetter, selArr, syncFn, e){
+  if(!e.ctrlKey) selArr.length = 0;
+  syncFn();
+  var c = getCoords(e);
+  boxState = {
+    box: boxEl, getCoords: getCoords, itemsGetter: itemsGetter,
+    selArr: selArr, syncFn: syncFn, sx: c.x, sy: c.y, baseSel: selArr.slice(0)
+  };
+  boxEl.style.left = c.x + "px"; boxEl.style.top = c.y + "px";
+  boxEl.style.width = "0px"; boxEl.style.height = "0px";
+  boxEl.style.display = "block";
+}
+function updateBox(e){
+  if(!boxState) return;
+  var c = boxState.getCoords(e);
+  var l = Math.min(boxState.sx, c.x), t = Math.min(boxState.sy, c.y);
+  var w = Math.abs(c.x - boxState.sx), h = Math.abs(c.y - boxState.sy);
+  var b = boxState.box;
+  b.style.left = l + "px"; b.style.top = t + "px";
+  b.style.width = w + "px"; b.style.height = h + "px";
+
+  var items = boxState.itemsGetter(), out = boxState.baseSel.slice(0), i;
+  for(i=0;i<items.length;i++){
+    var el = items[i].el, id = items[i].id;
+    var il = el.offsetLeft, it = el.offsetTop, ir = il + el.offsetWidth, ib = it + el.offsetHeight;
+    if(l < ir && (l + w) > il && t < ib && (t + h) > it){
+      if(!hasArr(out, id)) out.push(id);
+    }
+  }
+  boxState.selArr.length = 0;
+  for(i=0;i<out.length;i++) boxState.selArr.push(out[i]);
+  boxState.syncFn();
+}
+
+/* ================= 5. 资源管理器 ================= */
+function openExp(dir){ expNav(dir || expDir); openWin("exp"); }
+function expNav(dir){
+  if(!VFS.nodes[dir] || VFS.nodes[dir].type !== "dir"){ say("找不到路径: " + esc(dir)); return; }
+  expDir = dir; expSel = [];
+  renderExplorer();
+}
+function expUp(){ if(expDir !== "C:\\") expNav(parentDir(expDir)); }
+function renderExplorer(){
+  $("exp_addr").value = expDir;
+  $("exp_cap").innerHTML = "资源管理器 - " + esc(expDir);
+  $("btn_empty_bin").style.display = (expDir === "C:\\回收站") ? "inline" : "none";
+
+  var roots = [["C:\\Desktop","桌面"],["C:\\My Documents","我的文档"],["C:\\","本地磁盘 (C:)"],["C:\\Windows","Windows"],["C:\\回收站","回收站"]];
+  var th = "", i;
+  for(i=0;i<roots.length;i++){
+    var cls = (expDir === roots[i][0]) ? "cur" : "";
+    th += '<a class="' + cls + '" onclick="expNav(\'' + roots[i][0].replace(/\\/g,"\\\\") + '\')">' + roots[i][1] + '</a>';
+  }
+  $("exp_tree").innerHTML = th;
+
+  var list = listDir(expDir), lh = "";
+  for(i=0;i<list.length;i++){
+    var p = list[i], sel = hasArr(expSel, p) ? " sel" : "";
+    lh += '<div class="ficon' + sel + '" data-path="' + esc(p) + '">' + iconHtml(fileKind(p)) + '<span class="lbl">' + esc(baseName(p)) + '</span></div>';
+  }
+  $("exp_list").innerHTML = lh || '<div style="padding:14px;color:#808080">该文件夹为空。</div>';
+  updateExpStatus();
+}
+function syncExpSelClasses(){
+  var els = $("exp_list").children;
+  for(var i=0;i<els.length;i++){
+    var p = els[i].getAttribute("data-path");
+    if(p) els[i].className = "ficon" + (hasArr(expSel, p) ? " sel" : "");
+  }
+  updateExpStatus();
+}
+function updateExpStatus(){
+  if(!$("exp_status")) return;
+  var total = listDir(expDir).length;
+  $("exp_status").innerHTML = total + " 个对象" + (expSel.length ? " (已选 " + expSel.length + " 个)" : "");
+  $("exp_eng").innerHTML = "存储: " + Store.summary();
+}
+function openPath(p){
+  var n = VFS.nodes[p];
+  if(!n) return;
+  if(n.type === "dir"){ openExp(p); return; }
+  if(/\.(htm|html)$/i.test(p)){
+    $("local_html").innerHTML = n.content;
+    openWin("ie");
+    URLS.local = "file:///" + p.replace(/\\/g,"/");
+    go("local");
+    return;
+  }
+  notePath = p; noteDirty = false;
+  $("note_txt").value = n.content || "";
+  updateNoteCap();
+  openWin("note");
+}
+function newItem(dir, type){
+  var def = (type === "dir") ? "新建文件夹" : "新建文本文档.txt";
+  var p = uniquePath(dir, def);
+  VFS.nodes[p] = (type === "dir") ? {type:"dir", t:new Date().getTime()} : {type:"file", content:"", t:new Date().getTime()};
+  Store.save();
+  renderDesktop();
+  if($("win_exp").style.display === "block") renderExplorer();
+}
+function renamePrompt(p){
+  promptDlg("重命名", "请输入新名称:", baseName(p), function(name){
+    name = trim(name);
+    if(!name || name.indexOf("\\")>=0){ say("文件名无效。"); return; }
+    var np = joinPath(parentDir(p), name);
+    if(np === p) return;
+    if(VFS.nodes[np]){ say("目标名称已存在。"); return; }
+    moveNode(p, np);
+    if(notePath === p){ notePath = np; updateNoteCap(); }
+    Store.save(); renderDesktop(); renderExplorer();
+  });
+}
+function expAction(act){
+  if(!expSel.length){ say("请先选择文件或文件夹。"); return; }
+  if(act === "open") openPath(expSel[0]);
+  else if(act === "ren") renamePrompt(expSel[0]);
+  else if(act === "del"){
+    for(var i=0;i<expSel.length;i++) deleteNode(expSel[i]);
+    expSel = []; renderDesktop(); renderExplorer();
+  }
+}
+function emptyBin(){
+  dlg("清空回收站", "确定要永久删除回收站中的所有项目吗?", [["是", function(){
+    var items = listDir("C:\\回收站");
+    for(var i=0;i<items.length;i++) deleteNode(items[i]);
+    expSel = []; renderExplorer();
+  }],["否"]]);
+}
+function ctxFileDo(act){
+  hideMenus();
+  if(!ctxPath || !VFS.nodes[ctxPath]) return;
+  if(act === "open") openPath(ctxPath);
+  else if(act === "ren") renamePrompt(ctxPath);
+  else if(act === "del"){ deleteNode(ctxPath); deskSel=[]; expSel=[]; renderDesktop(); renderExplorer(); }
+}
+
+/* ================= 6. 记事本 ================= */
+var notePath = "", noteDirty = false;
+function updateNoteCap(){
+  $("note_cap").innerHTML = (noteDirty?"*":"") + (notePath ? baseName(notePath) : "无标题") + " - 记事本";
+  $("note_len").innerHTML = $("note_txt").value.length + " 字符";
+}
+function noteNew(){
+  notePath = ""; noteDirty = false;
+  $("note_txt").value = "";
+  $("note_status").innerHTML = "新建文档";
+  updateNoteCap();
+}
+function noteTime(){
+  var d = new Date(), s = d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+d.getMinutes();
+  $("note_txt").value += s;
+  noteDirty = true; updateNoteCap();
+}
+function noteSave(){
+  if(!notePath){ noteSaveAs(); return; }
+  VFS.nodes[notePath] = {type:"file", content:$("note_txt").value, t:new Date().getTime()};
+  noteDirty = false;
+  Store.save();
+  $("note_status").innerHTML = "已保存到 " + esc(notePath);
+  updateNoteCap(); renderDesktop();
+  if($("win_exp").style.display === "block") renderExplorer();
+}
+function noteSaveAs(){
+  promptDlg("另存为", "请输入完整路径(例如 C:\\Desktop\\笔记.txt):", notePath || "C:\\Desktop\\新笔记.txt", function(p){
+    p = trim(p);
+    if(!p || p.indexOf("C:\\") !== 0){ say("路径必须以 C:\\ 开头。"); return; }
+    var dir = parentDir(p);
+    if(!VFS.nodes[dir] || VFS.nodes[dir].type !== "dir"){ say("目录不存在: " + esc(dir)); return; }
+    notePath = p; noteSave();
+  });
+}
+function noteOpenDlg(){
+  var k, h = "<p>单击要打开的文件:</p><div class='sunk' style='height:150px;overflow:auto;padding:4px'>";
+  for(k in VFS.nodes){
+    if(VFS.nodes[k].type === "file") h += "<div><a onclick=\"pickNoteFile('" + k.replace(/\\/g,"\\\\") + "')\">" + esc(k) + "</a></div>";
+  }
+  dlg("打开文件", h + "</div>", [["取消"]]);
+}
+function pickNoteFile(p){ closeDlg(); openPath(p); }
+
+/* ================= 7. 存储诊断与备份 ================= */
+function refreshStoreUI(){
+  var s = Store.status, rows = [
+    ["IndexedDB (IE10+)", s.idb],
+    ["localStorage (IE8+)", s.ls],
+    ["IE userData (兼容模式)", s.ud],
+    ["Cookie", s.ck],
+    ["window.name 缓存", s.wn],
+    ["OPFS (现代浏览器)", "不支持 (IE 时代无此标准)"]
+  ], h = "<table class='list' width='100%'>", i;
+  for(i=0;i<rows.length;i++) h += "<tr><td bgcolor='#c0c0c0' width='45%'>" + rows[i][0] + "</td><td>" + rows[i][1] + "</td></tr>";
+  $("store_info").innerHTML = h + "</table>";
+}
+function exportVFS(){
+  var json = JSON.stringify(VFS);
+  if(navigator.msSaveBlob){
+    navigator.msSaveBlob(new Blob([json], {type:"application/json"}), "ie-webos-backup.json");
+  }else{
+    try{ window.clipboardData.setData("Text", json); say("已将系统镜像 JSON 复制到剪贴板!"); }
+    catch(e){ dlg("系统镜像 JSON", "<textarea rows='6' cols='44'>" + esc(json) + "</textarea>"); }
+  }
+}
+function importVFS(){
+  dlg("导入镜像", "请粘贴之前导出的 JSON:<br><textarea id='imp_txt' rows='5' cols='44'></textarea>", [
+    ["导入", function(){
+      try{
+        var obj = JSON.parse($("imp_txt").value);
+        if(!obj || !obj.nodes) throw 1;
+        VFS = obj; Store.save(); applyVFS(); say("导入成功!");
+      }catch(e){ say("JSON 格式无效。"); }
+    }],["取消"]
+  ]);
+}
+function resetVFS(){
+  dlg("确认恢复默认", "这将重置桌面文件与留言簿,确定吗?", [["确定", function(){
+    VFS = defaultVFS(); Store.save(); applyVFS(); refreshStoreUI();
+  }],["取消"]]);
+}
+function changeBgPrompt(){
+  dlg("桌面属性", "选择桌面背景色:<br><br>" +
+    "<button onclick=\"setBg('#3a6ea5')\">经典蓝</button> " +
+    "<button onclick=\"setBg('#008080')\">Win98 青</button> " +
+    "<button onclick=\"setBg('#4b83c3')\">天空蓝</button> " +
+    "<button onclick=\"setBg('#202020')\">深灰黑</button>", [["关闭"]]);
+}
+function setBg(c){ VFS.bg = c; Store.save(); $("desktop").style.background = c; }
+
+/* ================= 8. 全局对话框与菜单 ================= */
+var dlgActions = [];
+function dlg(title, html, btns){
+  var i, out = "";
+  btns = btns || [["确定"]];
+  dlgActions = [];
+  for(i=0;i<btns.length;i++){
+    dlgActions[i] = btns[i][1];
+    out += '<button onclick="pickDlg(' + i + ')">' + btns[i][0] + '</button>';
+  }
+  $("dlgtitle").innerHTML = title;
+  $("dlgbody").innerHTML = html;
+  $("dlgbtn").innerHTML = out;
+  $("dlg").style.display = "block";
+}
+function promptDlg(title, label, def, cb){
+  dlg(title, "<p style='margin-top:0'>" + label + "</p><input id='dlg_in' type='text' style='width:310px' value='" + esc(def) + "'>", [
+    ["确定", function(){ cb($("dlg_in").value); }], ["取消"]
+  ]);
+  setTimeout(function(){ try{ $("dlg_in").focus(); $("dlg_in").select(); }catch(e){} }, 20);
+}
+function closeDlg(){ $("dlg").style.display = "none"; }
+function pickDlg(i){ var f = dlgActions[i]; closeDlg(); if(f) f(); }
+function say(s){ dlg("Windows", s); }
+function hideMenus(){
+  $("startmenu").style.display = "none";
+  $("ctx_ie").style.display = "none";
+  $("ctx_desk").style.display = "none";
+  $("ctx_file").style.display = "none";
+}
+function toggleStart(e){
+  stopEv(e || window.event);
+  var sm = $("startmenu"), show = sm.style.display !== "block";
+  hideMenus();
+  if(show) sm.style.display = "block";
+}
+function showCtx(id, e){
+  hideMenus();
+  var c = $(id);
+  c.style.left = e.clientX + "px";
+  c.style.top = e.clientY + "px";
+  c.style.display = "block";
+}
+
+/* ================= 9. 原版 IE 全部功能保留与 IE11 适配 ================= */
+var hist = [], pos = -1, cur = "", stars = false, gameTimer = null, gameOn = false, left = 0, bars = 0, waveTimer = null;
+var URLS = {
+  home:"http://www.xiaoming.com/index.htm", info:"http://www.xiaoming.com/check.htm",
+  museum:"http://www.xiaoming.com/museum.htm", lab:"http://www.xiaoming.com/lab.htm",
+  game:"http://www.xiaoming.com/game.htm", book:"http://www.xiaoming.com/guestbook.htm",
+  local:"file:///C:/Desktop/个人主页.htm"
+};
+var STORY = [
+ ["1.0","1995 年。随 Windows 95 的 Plus! 扩展包登场,一切从这里开始。"],
+ ["2.0","1995 年。开始支持 Cookie 和 SSL,网页记得住你了。"],
+ ["3.0","1996 年。支持 CSS 和 ActiveX,与网景 Netscape 正面交锋。"],
+ ["4.0","1997 年。DHTML 时代,网页开始动起来。"],
+ ["5.0","1999 年。带来了后来被称为 AJAX 基石的 XMLHTTP。"],
+ ["6.0","2001 年。与 Windows XP 一同出场,一代人的上网记忆。"],
+ ["7.0","2006 年。终于有了选项卡浏览。"],
+ ["8.0","2009 年。加速器、网页快讯、InPrivate 浏览。"],
+ ["9.0","2011 年。硬件加速,支持 HTML5 与 SVG。"],
+ ["10.0","2012 年。与 Windows 8 同行,触控优先。"],
+ ["11.0","2013 年。Trident 7.0 内核,更快、更稳,集大成之作。"]
+];
+function ieStatus(s){ $("ie_status").innerHTML = s; }
+function showPage(name){
+  var v = $("ie_view"), f = null, p;
+  try{
+    v.style.filter = "revealTrans(duration=0.6,transition=23)";
+    f = v.filters[0]; f.Apply();
+  }catch(e){ f = null; }
+  for(p in URLS) $("p_" + p).style.display = (p == name) ? "block" : "none";
+  v.scrollTop = 0;
+  if(f){ try{ f.Play(); setTimeout(function(){ v.style.filter = ""; }, 700); }catch(e2){ v.style.filter = ""; } }
+  cur = name;
+  $("ie_addr").value = URLS[name];
+  ieStatus("正在打开网页 " + URLS[name] + " ...");
+  setTimeout(function(){ ieStatus("完毕"); }, 600);
+  if(name == "info") check();
+}
+function go(name){
+  if(name == cur && name !== "local") return;
+  hist.length = pos + 1; hist[++pos] = name; showPage(name);
+}
+function back(){ if(pos > 0) showPage(hist[--pos]); else ieStatus("已经不能再后退了"); }
+function fwd(){ if(pos < hist.length - 1) showPage(hist[++pos]); else ieStatus("前面没有路了"); }
+function refresh(){ showPage(cur); }
+function stopIt(){ stars = false; endGame(); ieStatus("已停止"); }
+function visit(){
+  var u = $("ie_addr").value, p;
+  for(p in URLS) if(URLS[p] == u){ go(p); return; }
+  say("Internet Explorer 无法打开站点 " + esc(u) + "<br>(网线是不是被猫咬了?)");
+}
+function addFav(){
+  try{ window.external.AddFavorite(location.href, "小明的主页"); }
+  catch(e){ say("请按 Ctrl+D 把本站加入收藏夹。"); }
+}
+function setHome(){
+  try{ var a=document.body; a.style.behavior="url(#default#homepage)"; a.setHomePage(location.href); }
+  catch(e){ say("系统阻止了修改主页。您的安全意识很强!"); }
+}
+function copyUrl(){
+  var ok = false;
+  try{ ok = window.clipboardData.setData("Text", location.href); }catch(e){}
+  say(ok ? "网址已复制,快去发给 QQ 好友吧!" : "复制失败,剪贴板访问被拒绝。");
+}
+function viewSrc(){ say("偷看源代码可不是好习惯。<br>(其实在 IE 里按 F12 就可以。)"); }
+function aboutIE(){ dlg("关于本站", "<b>小明的主页 V4.0 (Web OS 联动版)</b><br>制作工具:记事本<br>最佳浏览器:Internet Explorer<br>版权所有 (C) 1995-2015"); }
+function askCloseIE(){
+  dlg("Microsoft Internet Explorer", "您正在查看的网页试图关闭窗口。<br>是否关闭 IE 窗口?", [["是", function(){ closeWin("ie"); }],["否"]]);
+}
+function activex(){
+  dlg("安全警告", "是否要安装此软件?<br><br>名称:高清美图播放控件<br>发行者:<u>未知发行者</u>",
+    [["安装", function(){ say("安装成功!顺便还为您安装了 5 个工具条。"); go("game"); startGame(); }],
+     ["不安装", function(){ say("明智之举。"); }]]);
+}
+function winPrize(){
+  dlg("恭喜中奖", "<center><span class='blink'>您是第 1000000 位访客!</span><br>奖品:笔记本电脑一台</center>",
+    [["马上领取", function(){ say("请先汇款 500 元手续费。<br>——网上中奖信息,千万别信。"); }],["关闭"]]);
+}
+function ax(id){ try{ new ActiveXObject(id); return "可用"; }catch(e){ return "未安装或已阻止"; } }
+function check(){
+  var ua = navigator.userAgent, m = ua.match(/Trident\/(\d+)/), real, rows, i, h = "";
+  if(m) real = parseInt(m[1], 10) + 4;
+  else { m = ua.match(/MSIE (\d+)/); real = m ? m[1] : "?"; }
+  rows = [
+    ["浏览器版本", "Internet Explorer " + real],
+    ["文档模式", "IE " + (document.documentMode || "兼容") + " 模式"],
+    ["脚本引擎", ScriptEngine() + " " + ScriptEngineMajorVersion() + "." + ScriptEngineMinorVersion() + "." + ScriptEngineBuildVersion()],
+    ["CPU 类型", navigator.cpuClass || "未知"],
+    ["系统语言", navigator.systemLanguage || "未知"],
+    ["屏幕分辨率", screen.width + " * " + screen.height],
+    ["Flash 播放器", ax("ShockwaveFlash.ShockwaveFlash")],
+    ["Windows Media Player", ax("WMPlayer.OCX")],
+    ["XML 解析器", ax("Microsoft.XMLDOM")]
+  ];
+  for(i=0;i<rows.length;i++) h += "<tr><td bgcolor='#d4d0c8'>" + rows[i][0] + "</td><td>" + rows[i][1] + "</td></tr>";
+  $("info").innerHTML = "<table class='list'>" + h + "</table>";
+}
+function fx(kind){
+  var e = $("fx"), dm = document.documentMode || 8;
+  if(waveTimer){ clearInterval(waveTimer); waveTimer = null; }
+  e.innerHTML = "IE 滤镜,酷毙了!";
+  e.style.filter = ""; e.style.textShadow = ""; e.style.msTransform = ""; e.style.transform = "";
+  if(!kind) return;
+  if(dm <= 9){
+    var map = {
+      glow:"glow(color=#ff0000,strength=6)",
+      wave:"progid:DXImageTransform.Microsoft.Wave(freq=3,strength=5,lightStrength=20)",
+      blur:"progid:DXImageTransform.Microsoft.MotionBlur(strength=15,direction=90)",
+      shadow:"shadow(color=#888888,direction=135)",
+      flipv:"flipv"
+    };
+    e.style.filter = map[kind];
+  }else{
+    if(kind === "glow") e.style.textShadow = "0 0 8px #ff0000, 0 0 14px #ff0000";
+    else if(kind === "shadow") e.style.textShadow = "4px 4px 0 #888888";
+    else if(kind === "blur") e.style.textShadow = "-4px 0 2px rgba(0,0,128,0.5), -10px 0 4px rgba(0,0,128,0.35), -18px 0 6px rgba(0,0,128,0.2)";
+    else if(kind === "flipv"){ e.style.msTransform = "scaleY(-1)"; e.style.transform = "scaleY(-1)"; }
+    else if(kind === "wave"){
+      var txt = "IE 滤镜,酷毙了!", out = "", i;
+      for(i=0;i<txt.length;i++) out += "<span style='position:relative'>" + txt.charAt(i) + "</span>";
+      e.innerHTML = out;
+      var phase = 0;
+      waveTimer = setInterval(function(){
+        phase += 0.4;
+        var sp = e.getElementsByTagName("span");
+        for(var j=0;j<sp.length;j++) sp[j].style.top = Math.round(Math.sin(phase + j*0.7)*5) + "px";
+      }, 60);
+    }
+  }
+}
+function skin(c){
+  var s = $("ie_view").style;
+  s.scrollbarBaseColor = c; s.scrollbarFaceColor = c;
+  s.scrollbarTrackColor = c ? "#ffffee" : "";
+  s.scrollbarArrowColor = c ? "#ffffff" : "";
+}
+function toggleStar(){ stars = !stars; ieStatus(stars ? "星星已开启,晃动鼠标" : "星星已关闭"); }
+function trail(x, y){
+  var s = document.createElement("div"), n = 0, colors = ["#ff00cc","#ffaa00","#0099ff","#00bb44"];
+  s.className = "star"; s.innerHTML = "*";
+  s.style.left = (x + 8) + "px"; s.style.top = (y + 8) + "px";
+  s.style.color = colors[Math.floor(Math.random()*4)];
+  document.body.appendChild(s);
+  var t = setInterval(function(){
+    s.style.top = (parseInt(s.style.top,10) + 3) + "px";
+    if(++n > 12){ clearInterval(t); document.body.removeChild(s); }
+  }, 40);
+}
+function shake(){
+  var w = $("win_ie"), n = 0, ox = parseInt(w.style.left,10)||60, oy = parseInt(w.style.top,10)||14;
+  var t = setInterval(function(){
+    w.style.left = (ox + (n%2 ? 10 : -10)) + "px";
+    w.style.top = (oy + (n%4<2 ? 5 : -5)) + "px";
+    if(++n > 16){ clearInterval(t); w.style.left = ox + "px"; w.style.top = oy + "px"; }
+  }, 40);
+}
+function bsod(){ $("bsod").style.display = "block"; }
+function story(i){ $("story").innerHTML = "<b>Internet Explorer " + STORY[i][0] + "</b><br>" + STORY[i][1]; }
+
+var TOOLNAMES = ["超级搜索工具条","网址大全助手","极速下载精灵","桌面天气秀秀","购物省钱小秘书","万能影音伴侣"];
+function startGame(){
+  endGame(); gameOn = true; left = 30;
+  var ticks = 0; addBar();
+  gameTimer = setInterval(function(){
+    ticks++;
+    if(ticks % (left > 15 ? 8 : 5) == 0) addBar();
+    if(!gameOn) return;
+    if(ticks % 10 == 0) left--;
+    $("score").innerHTML = "剩余 " + left + " 秒,当前工具条 " + bars + " 个";
+    if(left <= 0){ endGame(); say("清理成功!您的 IE 焕然一新。"); }
+  }, 100);
+}
+function addBar(){
+  var d = document.createElement("div"), name = TOOLNAMES[Math.floor(Math.random()*TOOLNAMES.length)];
+  d.className = "tool";
+  d.innerHTML = "<b>" + name + "</b> <input type='text' size='18'> <button>搜索</button>" +
+                "<button style='position:absolute;top:1px;left:" + (320 + Math.floor(Math.random()*320)) + "px'>卸载</button>";
+  d.getElementsByTagName("button")[1].onclick = function(){ $("ie_tools").removeChild(d); bars--; layoutWin("ie"); };
+  $("ie_tools").appendChild(d);
+  bars++; layoutWin("ie");
+  if(bars >= 7){ endGame(); say("<b>Internet Explorer 已停止工作</b><br>Windows 正在查找该问题的解决方案..."); }
+}
+function endGame(){
+  if(gameTimer) clearInterval(gameTimer);
+  gameTimer = null; gameOn = false; bars = 0;
+  $("ie_tools").innerHTML = ""; $("score").innerHTML = "";
+  layoutWin("ie");
+}
+function drawBook(){
+  var b = VFS.book || [], i, h = "";
+  for(i=b.length-1;i>=0;i--) h += "<div class='box'><b>" + (i+1) + " 楼</b> " + b[i] + "</div>";
+  $("msgs").innerHTML = h || "还没有留言,快来抢沙发!";
+}
+function post(){
+  var t = $("msg").value;
+  if(!/\S/.test(t)){ say("请先写点什么。"); return; }
+  VFS.book = VFS.book || [];
+  VFS.book.push(esc($("nick").value || "匿名") + " 说:<br>" + esc(t));
+  Store.save(); $("msg").value = ""; drawBook();
+}
+function clearBook(){ VFS.book = []; Store.save(); drawBook(); }
+function applyVFS(){
+  $("counter").innerHTML = ("000000" + (VFS.count || 2047)).slice(-6);
+  drawBook(); renderDesktop();
+  if($("win_exp").style.display === "block") renderExplorer();
+}
+
+/* ================= 10. 系统启动与事件总控 ================= */
+function dial(){
+  var n = 0;
+  dlg("拨号连接", "正在拨打 16300 ...<div class='sunk' id='prog' style='height:14px;margin-top:8px;overflow:hidden;white-space:nowrap'></div>", [["跳过"]]);
+  var t = setInterval(function(){
+    var p = $("prog");
+    if(!p || $("dlg").style.display == "none"){ clearInterval(t); return; }
+    p.innerHTML += "<span style='display:inline-block;width:9px;height:12px;margin:1px;background:#0a246a;overflow:hidden'></span>";
+    if(++n >= 26){ clearInterval(t); closeDlg(); }
+  }, 90);
+}
+function hoverMenu(e, add){
+  var t = evTarget(e);
+  while(t && t.tagName != "BODY"){
+    if(/(^| )tb( |$)/.test(t.className) || /(^| )mi( |$)/.test(t.className) ||
+       (t.parentNode && (t.parentNode.className.indexOf("ctx")>=0 || t.parentNode.className == "menu"))){
+      t.className = t.className.replace(/ ?\bon\b/,"") + (add ? " on" : "");
+      return;
+    }
+    t = t.parentNode;
+  }
+}
+
+function start(){
+  document.title = "小明的主页 - Windows IE";
+  $("deny").style.display = "none";
+  document.body.style.overflow = "hidden";
+  $("os").innerHTML = $("tpl").text || $("tpl").innerHTML;
+
+  Store.init(function(){ applyVFS(); refreshStoreUI(); });
+  VFS.count = (VFS.count || 2046) + 1;
+  Store.save();
+
+  var i, vh = "";
+  for(i=0;i<STORY.length;i++) vh += '<button onclick="story(' + i + ')">IE ' + STORY[i][0] + '</button> ';
+  $("vers").innerHTML = vh;
+
+  applyVFS();
+  initDrag();
+  openWin("ie");
+  go("home");
+  dial();
+
+  /* 桌面点击、双击、框选、右键 */
+  on($("desk_icons"), "mousedown", function(e){
+    e = e || window.event;
+    var el = evTarget(e);
+    while(el && el !== $("desk_icons") && el.className.indexOf("dicon") === -1) el = el.parentNode;
+    if(!el || el === $("desk_icons")) return;
+    stopEv(e); hideMenus();
+    var it = deskItems[parseInt(el.getAttribute("data-idx"),10)];
+    if(!e.ctrlKey){
+      if(!isLeftClick(e) && hasArr(deskSel, it.id)) return;
+      if(!hasArr(deskSel, it.id)) deskSel = [it.id];
+      else if(isLeftClick(e)) deskSel = [it.id];
+    }else if(isLeftClick(e)){
+      if(!hasArr(deskSel, it.id)) deskSel.push(it.id);
+    }
+    syncDeskSelClasses();
+  });
+  on($("desk_icons"), "dblclick", function(e){
+    e = e || window.event;
+    var el = evTarget(e);
+    while(el && el !== $("desk_icons") && el.className.indexOf("dicon") === -1) el = el.parentNode;
+    if(el && el !== $("desk_icons")) deskItems[parseInt(el.getAttribute("data-idx"),10)].action();
+  });
+  on($("desktop"), "mousedown", function(e){
+    e = e || window.event;
+    if(evTarget(e) !== $("desktop") && evTarget(e) !== $("desk_icons")) return;
+    hideMenus();
+    if(!isLeftClick(e)) return;
+    startBox($("desktop"), $("desk_sel"),
+      function(ev){ return {x:ev.clientX, y:ev.clientY}; },
+      function(){
+        var els = $("desk_icons").children, out = [];
+        for(var k=0;k<els.length;k++) out.push({el:els[k], id:deskItems[k].id});
+        return out;
+      }, deskSel, syncDeskSelClasses, e);
+  });
+  on($("desktop"), "contextmenu", function(e){
+    e = e || window.event;
+    var tgt = evTarget(e);
+    if(tgt === $("desktop") || tgt === $("desk_icons")){
+      prevEv(e); stopEv(e); showCtx("ctx_desk", e); return;
+    }
+    while(tgt && tgt !== $("desk_icons") && tgt.className.indexOf("dicon") === -1) tgt = tgt.parentNode;
+    if(tgt && tgt !== $("desk_icons")){
+      prevEv(e); stopEv(e);
+      var it = deskItems[parseInt(tgt.getAttribute("data-idx"),10)];
+      if(it.path){ ctxPath = it.path; showCtx("ctx_file", e); }
+      else showCtx("ctx_desk", e);
+    }
+  });
+
+  /* 资源管理器点击、双击、框选、右键 */
+  on($("exp_view"), "mousedown", function(e){
+    e = e || window.event;
+    hideMenus();
+    var el = evTarget(e);
+    while(el && el !== $("exp_view") && el.className.indexOf("ficon") === -1) el = el.parentNode;
+    if(el && el !== $("exp_view")){
+      var p = el.getAttribute("data-path");
+      if(!e.ctrlKey){
+        if(!isLeftClick(e) && hasArr(expSel, p)) return;
+        expSel = [p];
+      }else if(isLeftClick(e)){
+        if(!hasArr(expSel, p)) expSel.push(p);
+      }
+      syncExpSelClasses();
+      return;
+    }
+    if(!isLeftClick(e)) return;
+    startBox($("exp_view"), $("exp_sel"),
+      function(ev){
+        var r = $("exp_view").getBoundingClientRect();
+        return {x:ev.clientX - r.left + $("exp_view").scrollLeft, y:ev.clientY - r.top + $("exp_view").scrollTop};
+      },
+      function(){
+        var els = $("exp_list").children, out = [];
+        for(var k=0;k<els.length;k++){
+          var dp = els[k].getAttribute("data-path");
+          if(dp) out.push({el:els[k], id:dp});
+        }
+        return out;
+      }, expSel, syncExpSelClasses, e);
+  });
+  on($("exp_view"), "dblclick", function(e){
+    e = e || window.event;
+    var el = evTarget(e);
+    while(el && el !== $("exp_view") && el.className.indexOf("ficon") === -1) el = el.parentNode;
+    if(el && el !== $("exp_view")) openPath(el.getAttribute("data-path"));
+  });
+  on($("exp_view"), "contextmenu", function(e){
+    e = e || window.event; prevEv(e); stopEv(e);
+    var el = evTarget(e);
+    while(el && el !== $("exp_view") && el.className.indexOf("ficon") === -1) el = el.parentNode;
+    if(el && el !== $("exp_view")){ ctxPath = el.getAttribute("data-path"); expSel=[ctxPath]; syncExpSelClasses(); showCtx("ctx_file", e); }
+  });
+
+  /* IE 内部右键 */
+  on($("ie_view"), "contextmenu", function(e){
+    e = e || window.event; prevEv(e); stopEv(e); showCtx("ctx_ie", e);
+  });
+
+  /* 全局鼠标、键盘与输入框 */
+  var lastStar = 0;
+  on(document, "mousemove", function(e){
+    e = e || window.event;
+    if(dragW){
+      dragW.style.left = (dragWL + e.clientX - dragOX) + "px";
+      dragW.style.top = Math.max(0, dragWT + e.clientY - dragOY) + "px";
+    }
+    if(boxState) updateBox(e);
+    var now = new Date().getTime();
+    if(stars && now - lastStar > 45){ lastStar = now; trail(e.clientX, e.clientY); }
+  });
+  on(document, "mouseup", function(){
+    dragW = null;
+    if(boxState){ boxState.box.style.display = "none"; boxState = null; }
+  });
+  on(document, "selectstart", function(){ if(dragW || boxState) return false; });
+  on(document, "mouseover", function(e){ hoverMenu(e||window.event, true); });
+  on(document, "mouseout", function(e){ hoverMenu(e||window.event, false); });
+  on(document, "click", function(e){
+    e = e || window.event;
+    var t = evTarget(e);
+    if(t.id !== "startbtn" && !t.parentNode || (t.parentNode && t.parentNode.id !== "startbtn")) hideMenus();
+  });
+  on(document, "keydown", function(e){
+    e = e || window.event;
+    var tag = evTarget(e).tagName;
+    if(tag === "INPUT" || tag === "TEXTAREA"){
+      if(e.ctrlKey && e.keyCode === 83 && activeWin === "note"){ prevEv(e); noteSave(); }
+      return;
+    }
+    if(e.keyCode === 46){ // Delete
+      if(activeWin === "exp" && expSel.length) expAction("del");
+      else if(deskSel.length){
+        for(var k=0;k<deskSel.length;k++) if(deskSel[k].indexOf("sys:")!==0) deleteNode(deskSel[k]);
+        deskSel = []; renderDesktop();
+      }
+    }
+  });
+
+  on($("ie_addr"), "keydown", function(e){ e=e||window.event; if(e.keyCode==13) visit(); });
+  on($("exp_addr"), "keydown", function(e){ e=e||window.event; if(e.keyCode==13) expNav($("exp_addr").value); });
+  on($("note_txt"), "keyup", function(){ noteDirty = true; updateNoteCap(); });
+  on($("bsod"), "click", function(){ this.style.display = "none"; });
+
+  var spin = 0, faces = ["#1565c0","#1e88e5","#42a5f5","#e6a800"];
+  setInterval(function(){
+    var d = new Date(), m = d.getMinutes();
+    $("clock").innerHTML = d.getHours() + ":" + (m < 10 ? "0" : "") + m;
+    $("blink").style.visibility = (spin % 2) ? "hidden" : "visible";
+    $("ie_logo").style.color = faces[spin++ % 4];
+  }, 500);
+}
+
+if(isIE()) start();
+</script>
+</body>
+</html>
