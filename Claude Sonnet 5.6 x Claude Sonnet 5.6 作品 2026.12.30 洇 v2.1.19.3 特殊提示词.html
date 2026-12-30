@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>洇 · 以水分运行的纸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200..900&family=Martian+Mono:wght@300;500&display=swap">
+<script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+:root{--paper:#e6dfcf;--paper2:#efe9dc;--ink:43,52,66;--text:#27303e;--mute:#6f6c66;--line:rgba(43,52,66,.18);--r:10px;
+--ochre:#a0581f;--indigo:#2c4a85;--gamboge:#c98f0a;--cinnabar:#bd3620;--serif:"Noto Serif SC","Songti SC",serif;--mono:"Martian Mono",ui-monospace,monospace}
+body.t-night{--paper:#14171d;--paper2:#1c212a;--ink:178,192,214;--text:#d8dfea;--mute:#8b93a3;--line:rgba(178,192,214,.18);--ochre:#d98d4d;--indigo:#7ea2e8;--gamboge:#e9b73a;--cinnabar:#ee6a52}
+body.t-cyan{--paper:#cfdbe0;--paper2:#dfe8eb;--ink:12,52,78;--text:#0c344e;--mute:#4d6a78;--line:rgba(12,52,78,.2)}
+body.t-hemp{--paper:#bdb8ac;--paper2:#cbc7bc;--ink:28,29,30;--text:#1c1d1e;--mute:#504e49;--line:rgba(28,29,30,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--paper);color:var(--text);font-family:var(--serif);overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+[hidden]{display:none!important}
+canvas.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#stage{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+#tiltshade{position:fixed;inset:0;pointer-events:none;transition:opacity .3s;opacity:0}
+.blot{position:absolute;padding:18px 20px;min-width:96px;cursor:grab;transition:opacity .4s,filter .4s}
+.blot[data-s=dry]{cursor:default}
+.blot textarea{display:block;width:100%;background:transparent;border:0;outline:0;resize:none;overflow:auto;line-height:1.75;font-size:calc(16px * var(--fs,1));font-weight:var(--w,800);letter-spacing:.02em;caret-color:var(--text);transition:font-weight .8s;cursor:text;touch-action:pan-y;user-select:text;-webkit-user-select:text}
+.blot[data-s=dry] textarea{letter-spacing:.055em;cursor:default}
+.blot[data-s=dry] textarea::placeholder{color:transparent}
+.blot .extra{font-size:12px;line-height:1.8}
+.calc{border-top:1px dashed var(--ochre);color:var(--ochre);font-family:var(--mono);font-size:11px;margin-top:4px;padding-top:4px;max-height:130px;overflow:auto;white-space:pre-wrap}
+.chip{display:inline-flex;align-items:center;gap:3px;margin:4px 6px 0 0;padding:1px 8px;border:1px solid currentColor;border-radius:var(--r);font-size:12px;white-space:nowrap}
+.blot .thumb{display:block;max-width:100%;max-height:200px;margin:auto;mix-blend-mode:multiply;pointer-events:none}
+body.t-night .blot .thumb{mix-blend-mode:normal}
+.blot .fname{font-size:13px;text-align:center;word-break:break-all;font-weight:var(--w)}
+.blot .big{display:block;width:44px;height:44px;margin:0 auto 6px}
+.blot.dim{opacity:.18}.blot.found{filter:drop-shadow(0 0 14px rgba(120,190,255,.9))}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+body.ic-blot svg.i{fill:currentColor;fill-opacity:.2;stroke-width:2.2}
+body.ic-carve svg.i{stroke-width:1.15;stroke-linecap:butt;stroke-linejoin:miter;filter:drop-shadow(1px 1px 0 rgba(var(--ink),.3))}
+#rack{position:fixed;z-index:20;display:flex;gap:2px;padding:6px;background:color-mix(in srgb,var(--paper2) 88%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:calc(var(--r) * 1.6);box-shadow:4px 6px 22px rgba(0,0,0,.16);max-width:calc(100vw - 12px);max-height:calc(100vh - 12px);overflow:auto;scrollbar-width:none}
+#rack button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:48px;padding:6px 5px;font-size:11px;border-radius:var(--r);transition:transform .2s,background .2s;flex:none}
+#rack button:hover{background:rgba(var(--ink),.08);transform:translateY(-2px)}
+#rack button.on{background:rgba(var(--ink),.17);box-shadow:inset 0 -3px 0 currentColor}
+#rack hr{border:0;border-left:1px solid var(--line);margin:4px 3px}
+#rack[data-pos=bottom]{left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%)}
+#rack[data-pos=top]{left:50%;top:6px;transform:translateX(-50%)}
+#rack[data-pos=left],#rack[data-pos=right]{flex-direction:column;top:50%;transform:translateY(-50%)}
+#rack[data-pos=left]{left:6px}#rack[data-pos=right]{right:6px}
+#rack[data-pos=left] hr,#rack[data-pos=right] hr{border:0;border-top:1px solid var(--line)}
+#rack.bare{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none}
+#rack.mini button span{display:none}
+#cup{position:fixed;right:14px;top:12px;z-index:15;width:64px;text-align:center;font-size:11px;color:var(--mute)}
+#cup.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#puddle{position:fixed;left:8px;bottom:8px;z-index:15;width:104px;height:80px;cursor:pointer}
+.pop{position:fixed;z-index:60;background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);box-shadow:6px 10px 34px rgba(0,0,0,.26);animation:rise .18s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px) scale(.98)}}
+#menu{min-width:180px;max-height:80vh;overflow:auto;padding:5px}
+#menu button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;padding:7px 10px;font-size:14px;border-radius:calc(var(--r) * .6)}
+#menu button:hover{background:rgba(var(--ink),.1)}#menu button:disabled{opacity:.35}
+#menu hr{border:0;border-top:1px solid var(--line);margin:4px}
+#veil{position:fixed;inset:0;z-index:70;background:rgba(10,12,18,.4);display:grid;place-items:center;padding:16px}
+#veil .pop{position:static;width:min(460px,100%);max-height:86vh;overflow:auto;padding:18px}
+#veil input{width:100%;margin-top:12px;padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+#veil pre{white-space:pre-wrap;word-break:break-all;margin-top:12px;font-family:var(--serif);line-height:1.8;max-height:45vh;overflow:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);border-radius:var(--r);font-size:13px;white-space:nowrap;background:var(--paper2);text-decoration:none;color:inherit;cursor:pointer}
+.btn:hover{background:rgba(var(--ink),.1)}.btn.on{background:var(--text);color:var(--paper)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:90;pointer-events:none;width:max-content;max-width:min(90vw,520px)}
+#toast div{background:var(--text);color:var(--paper);padding:7px 14px;border-radius:var(--r);font-size:13px;margin-bottom:6px;animation:rise .2s}
+.spin{width:34px;height:34px;border-radius:50% 46% 52% 44%;border:3px solid rgba(var(--ink),.2);border-top-color:var(--text);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#12151b;color:#cdd6e4;z-index:8;font-size:13px}
+.loading .spin{border-color:#ffffff2a;border-top-color:#cdd6e4}
+/* 展读页 */
+#sheet{position:fixed;z-index:40;display:flex;flex-direction:column;background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);box-shadow:10px 18px 60px rgba(0,0,0,.34);overflow:hidden;inset:4vh 5vw;animation:rise .25s cubic-bezier(.2,.8,.2,1);transition:opacity .25s}
+#sheet.full{inset:0!important;border-radius:0}#sheet.snap-l{inset:0 50% 0 0!important}#sheet.snap-r{inset:0 0 0 50%!important}
+#sheet.peek{opacity:.08}
+#sheet>header{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line);touch-action:none;cursor:move}
+#sheet>header b{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
+.tools{display:flex;gap:6px;padding:6px 10px;overflow-x:auto;border-bottom:1px solid var(--line);flex:none;align-items:center}
+.tools>*{flex:none}
+.tools select,.tools input{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:4px 8px;font-size:13px}
+#sbody{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.fill{flex:1;min-height:0;position:relative;overflow:auto}
+iframe{border:0;width:100%;height:100%;background:#fff}
+.split{flex:1;min-height:0;display:flex}.split.tb{flex-direction:column}
+.split>.pane{position:relative;min-width:0;min-height:0;overflow:hidden;flex:1}
+.split>.bar{flex:none;width:8px;background:var(--line);cursor:col-resize;touch-action:none}
+.split.tb>.bar{width:auto;height:8px;cursor:row-resize}
+.CodeMirror{position:absolute!important;inset:0;height:100%!important;font-family:var(--mono);font-size:var(--cmfs,13px);line-height:1.7}
+textarea.plain{position:absolute;inset:0;width:100%;height:100%;border:0;outline:0;resize:none;padding:14px;background:var(--paper2);font-family:var(--mono);font-size:var(--cmfs,13px);line-height:1.7}
+.status{display:flex;gap:14px;padding:4px 10px;font-family:var(--mono);font-size:10px;border-top:1px solid var(--line);white-space:nowrap;overflow:auto;flex:none}
+table.csv{border-collapse:collapse;font-size:13px}
+table.csv td,table.csv th{border:1px solid var(--line);padding:4px 10px;text-align:left;white-space:pre;min-width:60px}
+table.csv th{position:sticky;top:0;background:var(--paper)}
+.manga{position:absolute;inset:0;background:#000;overflow-y:auto;overscroll-behavior-y:none;touch-action:pan-y;contain:layout style;-webkit-overflow-scrolling:touch;cursor:grab;user-select:none;-webkit-user-select:none;overflow-anchor:none}
+.manga .pg{display:block;width:100%;max-width:820px;margin:0 auto;aspect-ratio:2/3;position:relative;color:#666;text-align:center}
+.manga .pg img{display:block;width:100%;height:auto;pointer-events:none}
+.xbtn{position:fixed;right:14px;top:14px;z-index:99;width:40px;height:40px;border-radius:50%;background:#0006;color:#fff;opacity:.4;display:grid;place-items:center}
+.xbtn:hover{opacity:1}
+/* 纸背 */
+#ledger{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--paper);background-image:repeating-linear-gradient(97deg,transparent 0 7px,rgba(var(--ink),.025) 7px 8px);animation:flip .38s cubic-bezier(.2,.8,.2,1);transform-origin:left}
+@keyframes flip{from{transform:perspective(1600px) rotateY(-24deg);opacity:0}}
+#ledger .lmain{flex:1;min-height:0;display:flex}
+#tree{width:212px;flex:none;overflow:auto;border-right:1px solid var(--line);padding:8px 4px;font-size:13px}
+#tree .n{display:flex;gap:4px;align-items:center;padding:4px 6px;border-radius:calc(var(--r) * .6);cursor:pointer;white-space:nowrap}
+#tree .n:hover,#tree .n.cur{background:rgba(var(--ink),.11)}
+#tree h4{font-size:11px;color:var(--mute);margin:8px 6px 2px;letter-spacing:.2em}
+#list{flex:1;min-width:0;position:relative;overflow:auto;user-select:none;-webkit-user-select:none;padding-bottom:90px}
+#list.marqmode{touch-action:none}
+.hdr{display:flex;position:sticky;top:0;z-index:2;background:var(--paper2);border-bottom:1px solid var(--line);min-width:100%;width:max-content;font-size:12px}
+.hdr div{position:relative;flex:none;padding:6px 10px;cursor:pointer;white-space:nowrap;overflow:hidden}
+.hdr i{position:absolute;right:0;top:0;bottom:0;width:12px;cursor:col-resize;touch-action:none;border-right:1px solid var(--line)}
+.lr{display:flex;width:max-content;margin:2px 0;font-size:13px;cursor:pointer;border-radius:calc(var(--r) * .5)}
+.lr>div{flex:none;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{display:flex;flex-wrap:wrap;gap:10px;padding:12px;align-content:flex-start}
+.gi{width:108px;padding:8px 4px;text-align:center;font-size:12px;cursor:pointer;border-radius:var(--r);word-break:break-all}
+.gi .pic{height:66px;display:grid;place-items:center;margin-bottom:4px}.gi .pic svg{width:44px;height:44px}.gi img{max-width:96px;max-height:66px;object-fit:contain}
+.cols{display:flex;height:100%;min-width:max-content}
+.col{width:220px;flex:none;border-right:1px solid var(--line);overflow:auto;padding:4px 4px 60px}
+.col .item{display:flex;gap:6px;padding:5px 8px;font-size:13px;cursor:pointer;border-radius:calc(var(--r) * .5);margin-right:24px}
+.item:hover{background:rgba(var(--ink),.07)}
+.item.sel,.item.sel:hover{background:rgba(var(--ink),.19)}
+.item.over{outline:2px dashed var(--indigo)}
+.marquee{position:absolute;border:1px solid var(--indigo);background:color-mix(in srgb,var(--indigo) 18%,transparent);pointer-events:none;z-index:5}
+.ghost{position:fixed;z-index:80;pointer-events:none;background:var(--text);color:var(--paper);padding:4px 10px;border-radius:var(--r);font-size:12px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px}
+.card h3{font-size:14px;margin-bottom:10px}
+.sw{width:118px;border:2px solid var(--line);border-radius:var(--r);padding:8px;font-size:12px;text-align:center}
+.sw.on{border-color:var(--text)}
+.sw .pv{height:52px;border-radius:calc(var(--r) * .6);margin-bottom:5px;display:flex;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden}
+.usebar{display:flex;height:18px;border-radius:var(--r);overflow:hidden;background:rgba(var(--ink),.08)}
+@media (max-width:720px){
+#tree{display:none}#tree.show{display:block;position:absolute;z-index:6;top:0;bottom:0;background:var(--paper2)}
+#sheet{inset:0;border-radius:0}
+#rack{width:calc(100vw - 12px)}#rack[data-pos=left],#rack[data-pos=right]{width:auto}
+#cup{width:48px;right:8px}#puddle{width:70px;bottom:86px}
+}
+</style>
+</head>
+<body>
+<canvas class="layer" id="cPaper"></canvas>
+<canvas class="layer" id="cInk"></canvas>
+<div id="stage"></div>
+<div id="tiltshade"></div>
+<canvas class="layer" id="cFx" style="z-index:10"></canvas>
+<div id="cup" title="整张桌面只有这一杯水"></div>
+<canvas id="puddle" width="208" height="160" title="清水滩：随一天慢慢缩小。点按看日历"></canvas>
+<nav id="rack"></nav>
+<div id="toast"></div>
+<input type="file" id="filein" multiple hidden>
+<script>
+'use strict';
+/* ========== 基础工具 ========== */
+const $ = (s, r = document) => r.querySelector(s);
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'html') n.innerHTML = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  n.append(...kids.flat(Infinity).filter(k => k != null && k !== false));
+  return n;
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const natural = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' }).compare;
+const fmtSize = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : n < 1073741824 ? (n / 1048576).toFixed(1) + ' MB' : (n / 1073741824).toFixed(2) + ' GB';
+const fmtTime = t => t ? new Date(t).toLocaleString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: S.h12 }) : '—';
+const extOf = p => { const n = p.split('/').pop().toLowerCase(); if (n.endsWith('.tar.gz')) return 'tar.gz'; const i = n.lastIndexOf('.'); return i > 0 ? n.slice(i + 1) : ''; };
+const baseName = p => p.split('/').pop();
+const dirName = p => p.slice(0, p.lastIndexOf('/')) || '/';
+const join = (a, b) => (a === '/' ? '' : a) + '/' + b;
+const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', svg: 'image/svg+xml', webp: 'image/webp', bmp: 'image/bmp', ico: 'image/x-icon', avif: 'image/avif', apng: 'image/apng',
+  mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', flac: 'audio/flac', aac: 'audio/aac', m4a: 'audio/mp4', opus: 'audio/ogg', weba: 'audio/webm',
+  mp4: 'video/mp4', webm: 'video/webm', ogv: 'video/ogg', mov: 'video/quicktime', m4v: 'video/mp4', pdf: 'application/pdf',
+  txt: 'text/plain', html: 'text/html', htm: 'text/html', css: 'text/css', js: 'text/javascript', mjs: 'text/javascript', json: 'application/json', xml: 'application/xml', md: 'text/markdown', csv: 'text/csv', tsv: 'text/tab-separated-values',
+  zip: 'application/zip', gz: 'application/gzip', tar: 'application/x-tar', woff: 'font/woff', woff2: 'font/woff2', ttf: 'font/ttf', otf: 'font/otf' };
+const mimeOf = p => MIME[extOf(p)] || 'application/octet-stream';
+function kindOf(p) {
+  const e = extOf(p), m = mimeOf(p);
+  if (m.startsWith('image/')) return 'image';
+  if (m.startsWith('audio/')) return 'audio';
+  if (m.startsWith('video/')) return 'video';
+  if (m.startsWith('font/')) return 'font';
+  if (e === 'pdf') return 'pdf';
+  if (e === 'csv' || e === 'tsv') return 'table';
+  if (['zip', 'gz', 'tar', 'tar.gz', 'tgz', '7z', 'rar', 'xz', 'bz2', 'jar', 'epub', 'cbz', 'docx', 'xlsx', 'pptx'].includes(e)) return 'archive';
+  if (['iso', 'img', 'fda'].includes(e)) return 'disk';
+  if (['txt', 'html', 'htm', 'css', 'js', 'mjs', 'json', 'xml', 'md', 'markdown', 'yaml', 'yml', 'log', 'ini', 'conf', 'py', 'sh', 'c', 'cpp', 'h', 'java', 'ts', 'rs', 'go', 'sql', 'toml', 'srt', 'vtt'].includes(e)) return 'text';
+  return 'other';
+}
+const typeName = (p, dir) => dir ? '纸叠' : ({ image: '图像', audio: '声音', video: '影像', font: '字体', pdf: 'PDF', table: '表格', archive: '压缩包', disk: '磁盘镜像', text: '文稿', other: '其他' })[kindOf(p)] + (extOf(p) ? ' ' + extOf(p).toUpperCase() : '');
+function download(blob, name) {
+  const u = URL.createObjectURL(blob);
+  el('a', { href: u, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(u), 8000);
+}
+const scripts = {};
+function loadScript(src) {
+  return scripts[src] || (scripts[src] = new Promise((res, rej) => {
+    const s = el('script', { src });
+    s.onload = res; s.onerror = () => { delete scripts[src]; s.remove(); rej(new Error('网络资源加载失败')); };
+    document.head.append(s);
+  }));
+}
+function loadCSS(href) { if (!$(`link[href="${href}"]`)) document.head.append(el('link', { rel: 'stylesheet', href })); }
+
+/* ========== 原创笔迹图标 ========== */
+const ICONS = {
+  brush: 'M19 3c-4 3-8 6-10 10l3 3c4-3 6-7 7-13zM9 13c-4 0-3 5-6 7 4 2 9 0 9-4', blot: 'M5 7l13-2 1 12-13 2zM8 10l7-1M9 14l5-1',
+  blow: 'M3 8h10c4 0 4-5 1-5M3 12h15c4 0 4 6 0 6M3 16h7c3 0 3 4 0 4', drop: 'M12 3c3 5 6 8 6 12a6 6 0 01-12 0c0-4 3-7 6-12zM9 15c0 2 1 3 3 3',
+  tube: 'M8 3h8v3H8zM7 6h10l-2 13H9zM10 19v2h4v-2', find: 'M4 10c0-5 9-9 12-2 2 6-6 11-10 6M15 14c2 1 2 3 5 6', back: 'M4 5c5-3 12-2 16 1v13c-5-3-11-3-16 0zM9 9l-2 3 2 3M7 12h8',
+  gear: 'M4 7h9M18 7h2M4 17h3M12 17h8M15 4.500a2.500 2.500 0 11-.1 0zM9.500 14.500a2.500 2.500 0 11-.1 0z',
+  folder: 'M4 7l5-2 3 2h8l-1 12-15 1zM4 10l16-1', file: 'M6 3h9l4 5-1 13H6zM14 3v6h5', image: 'M4 5l16-1v15L4 20zM6 17l5-7 3 4 2-2 3 4M15 8h1',
+  audio: 'M9 18V5l11-2v12M9 18a3 2.500 0 11-3-2M20 15a3 2.500 0 11-3-2', video: 'M3 6l13-1v14l-13-1zM16 10l5-3v10l-5-3', zip: 'M6 3h12v18H6zM11 3v2h2v2h-2v2h2v2h-2v4h2v-4',
+  code: 'M8 6l-5 6 5 6M16 6l5 6-5 6M14 4l-4 16', table: 'M3 5h18v14H3zM3 10h18M9 5v14M15 10v9', web: 'M12 3c12 0 12 18 0 18S0 3 12 3zM3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18',
+  disk: 'M4 4h13l3 3v13H4zM8 4v5h8V4M7 20v-6h10v6', up: 'M12 19V5M6 11l6-6 6 6', down: 'M12 4v11M6 10l6 6 6-6M4 20h16', plus: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6L6 18',
+  full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', small: 'M8 8h12v12H8zM4 16V4h12', eye: 'M2 12c6-9 14-9 20 0-6 9-14 9-20 0zM12 9a3 3 0 11-.1 0z',
+  lock: 'M6 11h12v9H6zM8 11V8c0-6 8-6 8 0v3', send: 'M3 11l18-7-6 17-4-7zM11 14l10-10', copy: 'M8 8h12v12H8zM4 15V4h11', paste: 'M7 5H5v16h14V5h-2M8 3h8v4H8zM9 12h6M9 16h4',
+  cut: 'M6 4l12 13M18 4L6 17M6 20a2 2 0 110-4 2 2 0 010 4zM18 20a2 2 0 110-4 2 2 0 010 4z', pen: 'M4 20l1-5L16 4l4 4L9 19zM13 7l4 4', save: 'M5 12l5 5 9-11', undo: 'M9 5L4 10l5 5M4 10h10c8 0 8 10 0 10', redo: 'M15 5l5 5-5 5M20 10H10c-8 0-8 10 0 10',
+  menu: 'M4 7c5-1 11 1 16 0M4 12c6 1 10-1 16 0M4 17c5 0 11-1 14 0', link: 'M9 15l6-6M10 6l2-2c5-4 12 3 8 8l-2 2M14 18l-2 2c-5 4-12-3-8-8l2-2', sun: 'M12 8a4 4 0 11-.1 0zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M19 5l-1 1M6 18l-1 1'
+};
+const icon = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24"><path d="${ICONS[n] || ICONS.file}"/></svg>`;
+const iconFor = (p, dir) => dir ? 'folder' : ({ image: 'image', audio: 'audio', video: 'video', archive: 'zip', table: 'table', disk: 'disk', text: ['html', 'htm', 'css', 'js', 'json'].includes(extOf(p)) ? 'code' : 'file' })[kindOf(p)] || 'file';
+const btn = (ic, label, fn, extra = {}) => el('button', { class: 'btn', html: icon(ic) + escH(label), onclick: fn, ...extra });
+
+/* ========== 设置 ========== */
+const DEFAULTS = { theme: 'cotton', ink: '', drySec: 90, cup: 3.5, sound: .5, rack: true, rackPos: 'bottom', rackStyle: 'tray', puddle: true, radius: 10, icons: 'line', h12: true, click: 'single', store: 'opfs', maxOpen: false, imgOpen: 'manga', dayStart: 9, dayEnd: 19, fs: 1, wallpaper: false };
+let S = { ...DEFAULTS };
+try { S = { ...S, ...JSON.parse(localStorage.getItem('yin.set') || decodeURIComponent((document.cookie.match(/yinset=([^;]+)/) || [])[1] || '{}')) }; } catch (e) {}
+function saveSettings() {
+  const j = JSON.stringify(S);
+  try { localStorage.setItem('yin.set', j); } catch (e) {}
+  try { document.cookie = 'yinset=' + encodeURIComponent(j) + ';max-age=31536000;SameSite=Lax'; } catch (e) {}
+}
+
+/* ========== 声音：只有沙沙、滴水、咔 ========== */
+let AC, lastScratch = 0;
+addEventListener('pointerdown', () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) {} }, true);
+function sound(type) {
+  if (!AC || !S.sound) return;
+  const t = AC.currentTime, g = AC.createGain(); g.connect(AC.destination);
+  if (type === 'drip') {
+    const o = AC.createOscillator(); o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(1400, t + .09);
+    g.gain.setValueAtTime(S.sound * .16, t); g.gain.exponentialRampToValueAtTime(.001, t + .16);
+    o.connect(g); o.start(t); o.stop(t + .17); return;
+  }
+  if (type === 'scratch') { if (t - lastScratch < .08) return; lastScratch = t; }
+  const len = type === 'crack' ? .025 : .1, buf = AC.createBuffer(1, AC.sampleRate * len, AC.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** (type === 'crack' ? 4 : 1);
+  const src = AC.createBufferSource(), f = AC.createBiquadFilter();
+  src.buffer = buf; f.type = 'bandpass'; f.frequency.value = type === 'crack' ? 2600 : 3800 + Math.random() * 1500;
+  g.gain.value = S.sound * (type === 'crack' ? .22 : .05);
+  src.connect(f); f.connect(g); src.start(t);
+}
+
+/* ========== 提示、对话框、右键菜单 ========== */
+function toast(msg, ms = 2600) {
+  const box = $('#toast'); if (box.lastChild && box.lastChild.textContent === msg) return;
+  const d = el('div', { text: msg }); box.append(d); setTimeout(() => d.remove(), ms);
+  while (box.children.length > 3) box.firstChild.remove();
+}
+function ask(title, { value, ok = '好', cancel = '算了', body, pre } = {}) {
+  return new Promise(res => {
+    const input = value !== undefined ? el('input', { value }) : null;
+    const done = v => { veil.remove(); res(v); };
+    const okb = el('button', { class: 'btn on', text: ok, onclick: () => done(input ? input.value.trim() || null : true) });
+    const veil = el('div', { id: 'veil' }, el('div', { class: 'pop' },
+      el('b', { text: title }), body ? el('p', { text: body, style: 'margin-top:8px;font-size:13px;color:var(--mute)' }) : null,
+      pre != null ? el('pre', { text: pre }) : null, input,
+      el('div', { class: 'row', style: 'justify-content:flex-end;margin-top:14px' }, cancel ? el('button', { class: 'btn', text: cancel, onclick: () => done(null) }) : null, okb)));
+    veil.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && input) okb.click(); if (e.key === 'Escape') done(null); e.stopPropagation(); });
+    document.body.append(veil); (input || okb).focus(); if (input) input.select();
+  });
+}
+function closeMenu() { $('#menu')?.remove(); }
+function menu(x, y, items) {
+  closeMenu();
+  const m = el('div', { id: 'menu', class: 'pop' }, items.filter(Boolean).map(it => it === '-' ? el('hr') :
+    el('button', { html: icon(it[0]) + escH(it[1]), disabled: it[3] === false, onclick: () => { closeMenu(); it[2](); } })));
+  document.body.append(m);
+  m.style.left = clamp(x, 4, innerWidth - m.offsetWidth - 4) + 'px';
+  m.style.top = clamp(y, 4, Math.max(4, innerHeight - m.offsetHeight - 4)) + 'px';
+}
+addEventListener('pointerdown', e => { if (!e.target.closest('#menu')) closeMenu(); if (!e.target.closest('#cal,#puddle')) $('#cal')?.remove(); }, true);
+
+/* ========== 存储底层 ========== */
+let DB = null;
+const req = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function openDB() {
+  try {
+    const r = indexedDB.open('yin-paper', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('files', { keyPath: 'k' }); r.result.createObjectStore('kv'); r.result.createObjectStore('meta'); };
+    DB = await Promise.race([req(r), sleep(3000).then(() => { throw new Error('timeout'); })]);
+  } catch (e) { DB = null; }
+}
+const store = (name, mode = 'readonly') => DB.transaction(name, mode).objectStore(name);
+const txDone = s => new Promise((res, rej) => { s.transaction.oncomplete = res; s.transaction.onabort = s.transaction.onerror = () => rej(s.transaction.error || new Error('写入失败，可能空间不足')); });
+const kvGet = async k => DB ? req(store('kv').get(k)) : undefined;
+const kvSet = async (k, v) => { if (DB) { const s = store('kv', 'readwrite'); s.put(v, k); await txDone(s); } };
+
+/* OPFS 与本地文件夹共用：二者都是 FileSystemDirectoryHandle */
+class HandleBackend {
+  constructor(root) { this.root = root; }
+  async dir(rel, create) { let d = this.root; for (const p of rel.split('/').filter(Boolean)) d = await d.getDirectoryHandle(p, { create }); return d; }
+  async handle(rel) {
+    if (!rel) return this.root;
+    const i = rel.lastIndexOf('/'), d = await this.dir(rel.slice(0, Math.max(i, 0))), n = rel.slice(i + 1);
+    try { return await d.getFileHandle(n); } catch (e) { return d.getDirectoryHandle(n); }
+  }
+  async info(h) { if (h.kind === 'directory') return { type: 'dir', size: 0, mtime: 0 }; const f = await h.getFile(); return { type: 'file', size: f.size, mtime: f.lastModified }; }
+  async stat(rel) { try { return await this.info(await this.handle(rel)); } catch (e) { if (e.name === 'NotAllowedError') throw e; return null; } }
+  async list(rel) {
+    const out = [];
+    for await (const [name, h] of (await this.dir(rel)).entries()) {
+      if (name.endsWith('.crswap')) continue;
+      try { out.push({ name, ...(await this.info(h)) }); } catch (e) {}
+    }
+    return out;
+  }
+  async mkdir(rel) { await this.dir(rel, true); }
+  async read(rel) { return (await this.handle(rel)).getFile(); }
+  async write(rel, blob) {
+    const i = rel.lastIndexOf('/'), d = await this.dir(rel.slice(0, Math.max(i, 0)), true);
+    const w = await (await d.getFileHandle(rel.slice(i + 1), { create: true })).createWritable();
+    try { await w.write(blob); await w.close(); } catch (e) { try { await w.abort(); } catch (_) {} throw e; }
+  }
+  async remove(rel) { const i = rel.lastIndexOf('/'); await (await this.dir(rel.slice(0, Math.max(i, 0)))).removeEntry(rel.slice(i + 1), { recursive: true }); }
+}
+class IdbBackend {
+  key(rel) { return 'r/' + rel; }
+  range(rel) { const p = this.key(rel) + (rel ? '/' : ''); return IDBKeyRange.bound(p, p + '\uffff', true); }
+  async get(rel) { return req(store('files').get(this.key(rel))); }
+  info(r) { return r.type === 'dir' ? { type: 'dir', size: 0, mtime: 0 } : { type: 'file', size: r.blob.size, mtime: r.mtime }; }
+  async stat(rel) { if (!rel) return { type: 'dir', size: 0, mtime: 0 }; const r = await this.get(rel); return r ? this.info(r) : null; }
+  async list(rel) {
+    const p = this.key(rel) + (rel ? '/' : '');
+    return (await req(store('files').getAll(this.range(rel)))).filter(r => !r.k.slice(p.length).includes('/')).map(r => ({ name: r.k.slice(p.length), ...this.info(r) }));
+  }
+  async mkdir(rel) {
+    let cur = '';
+    for (const p of rel.split('/').filter(Boolean)) {
+      cur = cur ? cur + '/' + p : p;
+      if (!(await this.get(cur))) { const s = store('files', 'readwrite'); s.put({ k: this.key(cur), type: 'dir' }); await txDone(s); }
+    }
+  }
+  async read(rel) { const r = await this.get(rel); if (!r || r.type !== 'file') throw new Error('文件不存在'); return r.blob; }
+  async write(rel, blob) {
+    if (rel.includes('/')) await this.mkdir(dirName(rel));
+    const s = store('files', 'readwrite'); s.put({ k: this.key(rel), type: 'file', blob, mtime: Date.now() }); await txDone(s);
+  }
+  async remove(rel) { const s = store('files', 'readwrite'); s.delete(this.key(rel)); s.delete(this.range(rel)); await txDone(s); }
+}
+class MemBackend {
+  constructor() { this.m = new Map(); }
+  async stat(rel) { if (!rel) return { type: 'dir', size: 0, mtime: 0 }; const r = this.m.get(rel); return r ? { type: r.blob ? 'file' : 'dir', size: r.blob?.size || 0, mtime: r.mtime || 0 } : null; }
+  async list(rel) { const p = rel ? rel + '/' : ''; const out = []; for (const k of this.m.keys()) if (k.startsWith(p) && !k.slice(p.length).includes('/')) out.push({ name: k.slice(p.length), ...(await this.stat(k)) }); return out; }
+  async mkdir(rel) { let c = ''; for (const p of rel.split('/').filter(Boolean)) { c = c ? c + '/' + p : p; if (!this.m.has(c)) this.m.set(c, {}); } }
+  async read(rel) { return this.m.get(rel).blob; }
+  async write(rel, blob) { if (rel.includes('/')) await this.mkdir(dirName(rel)); this.m.set(rel, { blob, mtime: Date.now() }); }
+  async remove(rel) { for (const k of [...this.m.keys()]) if (k === rel || k.startsWith(rel + '/')) this.m.delete(k); }
+}
+
+/* ========== 统一 fs ========== */
+const fs = window.fs = {
+  mounts: {}, meta: new Map(), subs: [], queue: new Map(),
+  on(fn) { this.subs.push(fn); },
+  emit(ev) { this.subs.forEach(f => { try { f(ev); } catch (e) { console.error(e); } }); },
+  norm(p) { const o = []; for (const s of String(p).split('/')) { if (!s || s === '.') continue; if (s === '..') o.pop(); else o.push(s); } return '/' + o.join('/'); },
+  clean(n) { return String(n).replace(/[\/\\:*?"<>|\x00-\x1f]/g, '_').replace(/^\.+$/, '_').slice(0, 180) || '未名'; },
+  resolve(p) {
+    const k = Object.keys(this.mounts).sort((a, b) => b.length - a.length).find(m => p === m || p.startsWith(m + '/'));
+    if (!k) return null;
+    return { b: this.mounts[k], rel: p.slice(k.length + 1), mount: k };
+  },
+  virtual(p) { return !this.resolve(p) && (p === '/' || p === '/mnt' || p === '/mnt/local' || Object.keys(this.mounts).some(m => m.startsWith(p + '/'))); },
+  need(p) { const r = this.resolve(p); if (!r) throw new Error('此处不可写入，或本地文件夹尚未重新挂载'); return r; },
+  fix(p, st) { const rec = this.meta.get(p); if (rec && rec.n === st.mtime) st.mtime = rec.m; return st; },
+  async setMeta(p, mtime) {
+    const r = this.need(p), st = await r.b.stat(r.rel); if (!st) return;
+    const rec = { m: mtime, n: st.mtime }; this.meta.set(p, rec);
+    if (DB) { const s = store('meta', 'readwrite'); s.put(rec, p); await txDone(s); }
+  },
+  dropMeta(p) {
+    for (const k of [...this.meta.keys()]) if (k === p || k.startsWith(p + '/')) { this.meta.delete(k); if (DB) store('meta', 'readwrite').delete(k); }
+  },
+  async stat(p) {
+    p = this.norm(p);
+    if (this.virtual(p)) return { type: 'dir', size: 0, mtime: 0 };
+    const r = this.resolve(p); if (!r) return null;
+    const st = await r.b.stat(r.rel); return st && this.fix(p, st);
+  },
+  async exists(p) { return !!(await this.stat(p)); },
+  async readdir(p) {
+    p = this.norm(p);
+    if (this.virtual(p)) {
+      const names = new Set(Object.keys(this.mounts).filter(m => m.startsWith(p === '/' ? '/' : p + '/')).map(m => m.slice(p === '/' ? 1 : p.length + 1).split('/')[0]));
+      if (p === '/') names.add('mnt'); if (p === '/mnt') names.add('local');
+      return [...names].map(name => ({ name, path: join(p, name), type: 'dir', size: 0, mtime: 0 }));
+    }
+    const r = this.need(p);
+    return (await r.b.list(r.rel)).map(e => this.fix(join(p, e.name), { ...e, path: join(p, e.name) }));
+  },
+  async mkdir(p) {
+    p = this.norm(p); const r = this.need(p); const existed = await r.b.stat(r.rel);
+    await r.b.mkdir(r.rel); if (!existed) { await this.setMeta(p, Date.now()); this.emit({ type: 'mkdir', path: p }); }
+  },
+  async readFile(p, flag) {
+    p = this.norm(p); const r = this.need(p), blob = await r.b.read(r.rel);
+    if (flag === 'text') return blob.text();
+    if (flag === 'buffer') return blob.arrayBuffer();
+    return new Blob([blob], { type: mimeOf(p) });
+  },
+  async _write(p, data, mtime) {
+    const prev = this.queue.get(p) || Promise.resolve();
+    const job = prev.catch(() => {}).then(async () => {
+      const r = this.need(p);
+      await r.b.write(r.rel, data instanceof Blob ? data : new Blob([data], { type: mimeOf(p) }));
+      await this.setMeta(p, mtime || Date.now());
+    });
+    this.queue.set(p, job);
+    try { await job; } finally { if (this.queue.get(p) === job) this.queue.delete(p); }
+  },
+  async writeFile(p, data, { mtime, src } = {}) { p = this.norm(p); await this._write(p, data, mtime); this.emit({ type: 'write', path: p, src }); },
+  async _remove(p) { const r = this.need(p); if (!r.rel) throw new Error('挂载点不能删除，请用“卸载”'); await r.b.remove(r.rel); this.dropMeta(p); },
+  async remove(p) { p = this.norm(p); await this._remove(p); this.emit({ type: 'remove', path: p }); },
+  async _copy(a, b) {
+    const st = await this.stat(a); if (!st) throw new Error('来源不存在：' + a);
+    if (st.type === 'dir') {
+      await this.need(b).b.mkdir(this.need(b).rel);
+      for (const c of await this.readdir(a)) await this._copy(c.path, join(b, c.name));
+      await this.setMeta(b, st.mtime || Date.now());
+    } else await this._write(b, await this.readFile(a), st.mtime);
+  },
+  async copy(a, b) {
+    a = this.norm(a); b = this.norm(b);
+    if (b === a || b.startsWith(a + '/')) throw new Error('不能把文件夹放进它自己里面');
+    await this._copy(a, b); this.emit({ type: 'write', path: b });
+  },
+  async rename(a, b) {
+    a = this.norm(a); b = this.norm(b); if (a === b) return;
+    if (b.startsWith(a + '/')) throw new Error('不能把文件夹放进它自己里面');
+    if (await this.exists(b)) throw new Error('同名项目已存在');
+    if (!this.need(a).rel) throw new Error('挂载点不能移动');
+    await this._copy(a, b); await this._remove(a); this.emit({ type: 'move', from: a, to: b });
+  },
+  async unique(dir, name) {
+    name = this.clean(name); let p = join(dir, name), i = 2;
+    const e = name.toLowerCase().endsWith('.tar.gz') ? 7 : name.lastIndexOf('.') > 0 ? name.length - name.lastIndexOf('.') : 0;
+    while (await this.exists(p)) p = join(dir, name.slice(0, name.length - e) + ` (${i++})` + name.slice(name.length - e));
+    return p;
+  },
+  async walk(p, fn) { for (const c of await this.readdir(p)) { await fn(c); if (c.type === 'dir') await this.walk(c.path, fn); } },
+  async dirSize(p) { let n = 0; try { await this.walk(p, c => { n += c.size; }); } catch (e) {} return n; }
+};
+const home = () => (fs.mounts['/' + S.store] ? '/' + S.store : '/idb') + '/墨';
+const fail = e => { console.error(e); toast(e.name === 'QuotaExceededError' ? '空间不足，没能写入' : '没能完成：' + (e.message || e.name)); };
+let pendingMounts = [];
+async function initFS() {
+  await openDB();
+  fs.mounts['/idb'] = DB ? new IdbBackend() : new MemBackend();
+  try {
+    const root = await navigator.storage.getDirectory();
+    const probe = await root.getFileHandle('.probe', { create: true });
+    const w = await probe.createWritable(); await w.write('ok'); await w.close(); await root.removeEntry('.probe');
+    fs.mounts['/opfs'] = new HandleBackend(root);
+  } catch (e) { if (S.store === 'opfs') S.store = 'idb'; }
+  if (DB) {
+    const s = store('meta'), [keys, vals] = await Promise.all([req(s.getAllKeys()), req(s.getAll())]);
+    keys.forEach((k, i) => fs.meta.set(k, vals[i]));
+    pendingMounts = (await kvGet('mounts')) || [];
+  } else toast('浏览器禁用了持久存储，本次内容刷新后会丢失', 8000);
+  navigator.storage?.persist?.().catch(() => {});
+  await fs.mkdir(home());
+}
+
+/* ========== 本地文件夹挂载 ========== */
+const localList = () => Object.keys(fs.mounts).filter(m => m.startsWith('/mnt/local/'));
+async function saveMounts() {
+  const live = localList().map(m => ({ name: baseName(m), handle: fs.mounts[m].root }));
+  await kvSet('mounts', [...live, ...pendingMounts]).catch(() => {});
+}
+async function mountLocal(saved) {
+  try {
+    let handle = saved?.handle, name = saved?.name;
+    if (handle) { if (await handle.requestPermission({ mode: 'readwrite' }) !== 'granted') return toast('没有获得访问权限'); }
+    else {
+      if (!window.showDirectoryPicker) return toast('此浏览器不支持挂载本地文件夹（请用桌面版 Chrome 或 Edge）', 5000);
+      handle = await showDirectoryPicker({ mode: 'readwrite' }); name = handle.name;
+      let i = 2; while (fs.mounts['/mnt/local/' + name]) name = handle.name + ' ' + i++;
+    }
+    pendingMounts = pendingMounts.filter(m => m.name !== name);
+    fs.mounts['/mnt/local/' + name] = new HandleBackend(handle);
+    await saveMounts(); fs.emit({ type: 'mount' }); toast('已挂载 /mnt/local/' + name);
+  } catch (e) { if (e.name !== 'AbortError') fail(e); }
+}
+async function unmount(path) { delete fs.mounts[path]; await saveMounts(); fs.emit({ type: 'mount' }); }
+
+/* ========== 导入（选择器、拖入、粘贴） ========== */
+async function importFiles(list, dir) {
+  const made = [];
+  for (const it of list) {
+    try {
+      const rel = (it.rel || it.file?.name || it.name).split('/').map(x => fs.clean(x));
+      const file = it.file !== undefined ? it.file : it;
+      let folder = dir;
+      for (const part of rel.slice(0, -1)) { folder = join(folder, part); await fs.mkdir(folder); }
+      const name = rel[rel.length - 1];
+      if (file === null) { await fs.mkdir(join(folder, name)); continue; }
+      const p = await fs.unique(folder, name);
+      await fs.writeFile(p, file, { mtime: file.lastModified });
+      made.push(p);
+    } catch (e) { fail(e); }
+  }
+  return made;
+}
+/* 必须在 drop 事件里同步取出 entry，之后才能异步遍历 */
+function collectDrop(dt) {
+  const entries = [...(dt.items || [])].filter(i => i.kind === 'file').map(i => i.webkitGetAsEntry?.() || i.getAsFile());
+  const files = [...dt.files];
+  return (async () => {
+    if (!entries.length) return files;
+    const out = [];
+    const walk = async (en, pre) => {
+      if (!en) return;
+      if (en instanceof File) return out.push(en);
+      if (en.isFile) { const f = await new Promise((r, j) => en.file(r, j)); out.push({ file: f, rel: pre + f.name }); return; }
+      out.push({ file: null, rel: pre + en.name });
+      const rd = en.createReader();
+      for (;;) { const batch = await new Promise((r, j) => rd.readEntries(r, j)); if (!batch.length) break; for (const c of batch) await walk(c, pre + en.name + '/'); }
+    };
+    for (const e of entries) { try { await walk(e, ''); } catch (err) { fail(err); } }
+    return out;
+  })();
+}
+function pickFiles(cb, accept = '') {
+  const i = $('#filein'); i.value = ''; i.accept = accept;
+  i.onchange = () => cb([...i.files]); i.click();
+}
+
+/* ========== 纸面状态 ========== */
+const PIGS = { ochre: ['赭石', '数字会自己计算'], indigo: ['靛蓝', '文字可以发给别人'], gamboge: ['藤黄', '日期到期会重新渗水'], cinnabar: ['朱砂', '锁定，泼水不化'] };
+const stage = $('#stage');
+let paper = { blots: [], links: [], ts: 0 };
+let tool = 'brush', clip = null, lastTouched = null, search = null;
+const tilt = { x: 0, y: 0, last: 0 };
+const byId = id => paper.blots.find(b => b.id === id);
+const stateOf = b => b.m > .55 ? 'wet' : b.m > .15 ? 'damp' : 'dry';
+const locked = b => b.pig.includes('cinnabar');
+const used = () => paper.blots.reduce((n, b) => n + (b.m > .15 ? b.m : 0), 0);
+const avail = () => S.cup - used();
+
+const serial = () => JSON.stringify({ ts: Date.now(), links: paper.links, blots: paper.blots.map(({ el, ta, extra, q, timer, noise, rings, glow, url, loading, ...d }) => d) });
+let persistTimer = 0;
+function persist() {
+  if (persistTimer) return;
+  persistTimer = setTimeout(() => { persistTimer = 0; const j = serial(); try { localStorage.setItem('yin.paper', j); } catch (e) {} kvSet('paper', j).catch(fail); }, 500);
+}
+let resetting = false;
+addEventListener('pagehide', () => { if (resetting) return; const j = serial(); try { localStorage.setItem('yin.paper', j); } catch (e) {} kvSet('paper', j).catch(() => {}); });
+
+function makeBlot(o) {
+  return { id: uid(), path: null, kind: 'text', x: .1, y: .1, w: Math.min(264, innerWidth - 32), m: 1, dens: .8, pig: [], fade: 0, stains: [], seed: Math.random() * 1e6 | 0, created: Date.now(), text: '', base: '', wetSnap: null, tt: Date.now(), ghost: false, seeped: {}, replies: [], ...o };
+}
+function noWater() {
+  const c = $('#cup'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+  toast('杯里没水了。等一处蒸发，或用吸水纸吸干一处');
+}
+function setM(b, m) {
+  const a = stateOf(b); b.m = clamp(m, 0, 1); const z = stateOf(b);
+  if (a === z) return;
+  if (a === 'dry') { b.wetSnap = b.text; b.base = b.text; }
+  if (a === 'wet' && z === 'damp') b.base = b.text;
+  if (z === 'dry') {
+    sound('crack');
+    if (b.kind === 'text' && b.wetSnap && b.wetSnap !== b.text) { b.stains.push({ t: Date.now(), text: b.wetSnap }); if (b.stains.length > 12) b.stains.shift(); }
+    b.wetSnap = null; b.ta?.blur();
+  }
+  applyState(b); persist();
+}
+function wet(b, target = 1) {
+  if (b.ghost) { toast('这里只剩皱痕，什么也唤不回来了'); return false; }
+  if (locked(b)) { toast('朱砂锁住了它，泼水不化'); return false; }
+  const cur = b.m > .15 ? b.m : 0; if (target - cur <= .001) return true;
+  if (avail() < .3) { noWater(); return false; }
+  setM(b, Math.min(target, cur + avail())); sound('scratch'); return true;
+}
+
+/* ---------- 墨迹 DOM ---------- */
+function position(b) {
+  if (!b.el) return;
+  b.el.style.left = clamp(b.x * innerWidth, 6, Math.max(6, innerWidth - b.el.offsetWidth - 6)) + 'px';
+  b.el.style.top = clamp(b.y * innerHeight, 6, Math.max(6, innerHeight - b.el.offsetHeight - 6)) + 'px';
+}
+function fit(b) { if (!b.ta) return; b.ta.style.height = 'auto'; b.ta.style.height = Math.min(b.ta.scrollHeight, Math.min(320, innerHeight * .5)) + 'px'; }
+function applyState(b) {
+  if (!b.el) return;
+  const s = stateOf(b); b.el.dataset.s = s;
+  b.el.style.setProperty('--w', Math.round(320 + b.m * 480 * (.5 + b.dens / 2)));
+  b.el.style.color = `rgba(var(--ink),${clamp((.55 + b.dens * .45) * (1 - b.fade * .17), .15, 1)})`;
+  if (b.ta) b.ta.readOnly = s === 'dry';
+}
+function mount(b) {
+  b.el?.remove();
+  b.el = el('div', { class: 'blot', 'data-id': b.id }); b.el.style.width = b.w + 'px';
+  b.extra = el('div', { class: 'extra' }); b.ta = null;
+  if (b.ghost) b.el.append(el('div', { style: 'height:54px' }));
+  else if (b.kind === 'text') {
+    b.ta = el('textarea', { rows: 1, placeholder: '落墨…', spellcheck: 'false', 'aria-label': '墨迹内容' }); b.ta.value = b.text;
+    bindTyping(b); b.el.append(b.ta);
+  } else filePreview(b);
+  b.el.append(b.extra); stage.append(b.el);
+  applyState(b); updateExtra(b); fit(b); position(b);
+}
+async function filePreview(b) {
+  const box = el('div'); b.el.append(box);
+  const st = await fs.stat(b.path).catch(() => null);
+  if (!st) box.append(el('div', { class: 'fname', text: baseName(b.path) + '（所在文件夹尚未重新挂载）' }));
+  else {
+    if (kindOf(b.path) === 'image' && st.size < 3e7) {
+      if (b.url) URL.revokeObjectURL(b.url);
+      b.url = URL.createObjectURL(await fs.readFile(b.path));
+      box.append(el('img', { class: 'thumb', src: b.url, draggable: 'false', onload: () => position(b) }));
+    } else box.insertAdjacentHTML('beforeend', icon(iconFor(b.path, st.type === 'dir'), 'big'));
+    box.append(el('div', { class: 'fname', text: baseName(b.path) }), el('div', { class: 'extra', style: 'text-align:center;opacity:.6', text: typeName(b.path, st.type === 'dir') + (st.type === 'dir' ? '' : ' · ' + fmtSize(st.size)) }));
+  }
+  position(b);
+}
+let typeStamp = 0, typeAvg = 250;
+function bindTyping(b) {
+  b.ta.addEventListener('input', () => {
+    const s = stateOf(b);
+    if (s === 'dry') { b.ta.value = b.text; return; }
+    if (s === 'damp' && !b.ta.value.startsWith(b.base)) { b.ta.value = b.text; toast('潮的墨只能往后追加。用笔扫一下，重新润湿才能改'); return; }
+    const now = performance.now(), dt = now - typeStamp; typeStamp = now;
+    if (dt < 1800) { typeAvg = typeAvg * .8 + dt * .2; b.dens = b.dens * .85 + clamp(1 - (typeAvg - 120) / 700, .35, 1) * .15; }
+    if (s === 'wet' && b.m < 1) setM(b, Math.min(1, b.m + Math.max(0, avail())));
+    b.text = b.ta.value; b.tt = Date.now(); lastTouched = b; b.typed = Date.now();
+    applyState(b); updateExtra(b); fit(b); sound('scratch'); scheduleSave(b); persist();
+  });
+  b.ta.addEventListener('focus', () => { lastTouched = b; });
+  b.ta.addEventListener('blur', () => setTimeout(() => {
+    if (!b.text && !b.path && b.el && document.activeElement !== b.ta && paper.blots.includes(b)) dropBlot(b);
+  }, 200));
+}
+function scheduleSave(b) {
+  clearTimeout(b.timer);
+  b.timer = setTimeout(() => {
+    b.q = (b.q || Promise.resolve()).then(async () => {
+      if (b.ghost) return;
+      if (!b.path) { const d = new Date(); b.path = await fs.unique(home(), `墨-${d.getMonth() + 1}月${d.getDate()}日-${b.id.slice(-4)}.txt`); }
+      await fs.writeFile(b.path, b.text, { src: 'paper', mtime: b.tt }); persist();
+    }).catch(fail);
+  }, 350);
+}
+function dropBlot(b) {
+  clearTimeout(b.timer); b.el?.remove(); if (b.url) URL.revokeObjectURL(b.url);
+  paper.blots = paper.blots.filter(x => x !== b); paper.links = paper.links.filter(l => l.a !== b.id && l.b !== b.id); persist();
+}
+function newInk(px, py, text = '', opts = {}) {
+  paper.blots.filter(b => b.kind === 'text' && !b.text && !b.path && !b.ghost).forEach(dropBlot);
+  if (avail() < .9) { noWater(); return null; }
+  const b = makeBlot({ x: (px - 24) / innerWidth, y: (py - 30) / innerHeight, text, ...opts });
+  paper.blots.push(b); mount(b); sound('drip'); if (text) scheduleSave(b); persist(); return b;
+}
+function freeSpot(i = 0) {
+  const cols = Math.max(1, Math.floor((innerWidth - 100) / 230));
+  for (let k = i; k < i + 60; k++) {
+    const x = 50 + (k % cols) * 230, y = 70 + (Math.floor(k / cols) % Math.max(1, Math.floor((innerHeight - 190) / 190))) * 190;
+    if (!paper.blots.some(b => b.el && Math.abs(b.el.offsetLeft - x) < 180 && Math.abs(b.el.offsetTop - y) < 140)) return [x, y];
+  }
+  return [60 + Math.random() * (innerWidth - 260), 80 + Math.random() * (innerHeight - 320)];
+}
+async function layOnPaper(path, px, py) {
+  const old = paper.blots.find(b => b.path === path && !b.ghost);
+  if (old) { old.glow = performance.now() + 2500; old.el.classList.add('found'); setTimeout(() => old.el.classList.remove('found'), 2500); return old; }
+  const st = await fs.stat(path); if (!st) return toast('文件不存在');
+  if (px === undefined) [px, py] = freeSpot();
+  const asText = st.type === 'file' && ['txt', 'md', 'log', ''].includes(extOf(path)) && st.size < 6000;
+  const b = makeBlot({ path, kind: asText ? 'text' : 'file', x: px / innerWidth, y: py / innerHeight, m: avail() >= 1 ? 1 : 0, w: asText ? Math.min(264, innerWidth - 32) : 164, tt: st.mtime });
+  if (asText) b.text = await fs.readFile(path, 'text');
+  paper.blots.push(b); mount(b); persist(); return b;
+}
+async function layMany(paths, px, py) {
+  let prev = null, i = 0;
+  for (const p of paths.slice(0, 40)) {
+    const [x, y] = px !== undefined && i === 0 ? [px - 60, py - 40] : freeSpot(i); i++;
+    const b = await layOnPaper(p, x, y);
+    if (b && prev) paper.links.push({ a: prev.id, b: b.id, g: 1, seed: Math.random() * 999 });
+    prev = b || prev;
+  }
+  if (paths.length > 40) toast(`纸上只铺了前 40 件，其余在纸背`);
+}
+
+/* ---------- 颜料 ---------- */
+function evalExpr(src) {
+  const t = src.replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/×/g, '*').replace(/÷/g, '/').replace(/[\s,，]/g, '').match(/\d+(\.\d+)?|[-+*/()%]|./g) || [];
+  let i = 0;
+  const factor = () => {
+    const c = t[i++];
+    if (c === '-') return -factor();
+    if (c === '(') { const v = expr(); if (t[i++] !== ')') throw 0; return v; }
+    let v = Number(c); if (c === undefined || isNaN(v)) throw 0;
+    if (t[i] === '%') { i++; v /= 100; } return v;
+  };
+  const term = () => { let v = factor(); while (t[i] === '*' || t[i] === '/') v = t[i++] === '*' ? v * factor() : v / factor(); return v; };
+  const expr = () => { let v = term(); while (t[i] === '+' || t[i] === '-') v = t[i++] === '+' ? v + term() : v - term(); return v; };
+  const v = expr(); if (i < t.length) throw 0; return v;
+}
+const num = v => (Math.round(v * 1e6) / 1e6).toLocaleString('zh-CN', { maximumFractionDigits: 6 });
+const DATE_RE = /(\d{4})[-\/年.](\d{1,2})[-\/月.](\d{1,2})日?|(\d{1,2})月(\d{1,2})[日号]/g;
+function calc(text) {
+  let sum = 0, n = 0, hasTotal = false; const out = [];
+  for (const raw of text.split('\n')) {
+    const line = raw.replace(DATE_RE, '');
+    if (/合计|总计|小计/.test(line)) { out.push(`${line.replace(/[:：=\s]+$/, '')}  ${num(sum)}`); hasTotal = true; continue; }
+    const c = (line.match(/[-(（]?\d[\d\s.,+\-*\/×÷()（）%]*/g) || []).map(s => s.trim()); if (!c.length) continue;
+    const ex = c.find(s => /\d\s*[+\-*\/×÷]\s*[\d(（]/.test(s));
+    try {
+      const v = evalExpr((ex || c[c.length - 1]).replace(/[+\-*\/×÷.,\s]+$/, ''));
+      if (!isFinite(v)) continue; sum += v; n++; if (ex) out.push(`${ex} = ${num(v)}`);
+    } catch (e) {}
+  }
+  if (!hasTotal && n > 1) out.push('合  ' + num(sum));
+  return { lines: out, sum };
+}
+function dues(b) {
+  const out = [], base = new Date(b.created); base.setHours(0, 0, 0, 0);
+  for (const m of b.text.matchAll(DATE_RE)) out.push({ label: m[0], date: m[1] ? new Date(+m[1], m[2] - 1, +m[3]) : new Date(base.getFullYear(), m[4] - 1, +m[5]) });
+  for (const m of b.text.matchAll(/(下)?(?:周|星期)([一二三四五六日天])/g)) {
+    const w = '日一二三四五六'.indexOf(m[2] === '天' ? '日' : m[2]), d = new Date(base); let add = (w - d.getDay() + 7) % 7; if (m[1]) add += 7;
+    d.setDate(d.getDate() + add); out.push({ label: m[0], date: d });
+  }
+  for (const m of b.text.matchAll(/今天|明天|后天/g)) { const d = new Date(base); d.setDate(d.getDate() + ['今天', '明天', '后天'].indexOf(m[0])); out.push({ label: m[0], date: d }); }
+  return out;
+}
+function updateExtra(b) {
+  const x = b.extra; if (!x) return; x.textContent = '';
+  if (b.ghost) return;
+  const chip = (label, fn, color) => el('button', { class: 'chip', style: color ? `color:var(--${color})` : '', text: label, onclick: fn });
+  if (b.pig.includes('ochre') && b.kind === 'text') {
+    const c = calc(b.text), lines = [...c.lines];
+    if (b.replies.length) { let t = 0; for (const r of b.replies) { const s = r.vals.reduce((a, v) => a + v, 0); t += s; lines.push(`${r.from}：${num(s)}`); } lines.push(`收回合计  ${num(t)}`); }
+    if (lines.length) x.append(el('div', { class: 'calc', text: lines.join('\n') }));
+  }
+  if (b.pig.includes('gamboge')) {
+    const today = new Date().setHours(0, 0, 0, 0);
+    for (const d of dues(b).slice(0, 3)) { const n = Math.round((d.date - today) / 864e5); x.append(chip(`${d.label} · ${n > 0 ? n + ' 天后渗水' : n === 0 ? '今天到期' : '已过 ' + -n + ' 天'}`, null, 'gamboge')); }
+  }
+  if (b.pig.includes('indigo')) x.append(chip('发送', e => sendMenu(b, e.clientX, e.clientY), 'indigo'));
+  if (locked(b)) x.append(chip('朱砂已锁', () => blotMenu(b, innerWidth / 2, innerHeight / 2), 'cinnabar'));
+  if (b.stains.length) x.append(chip(`水痕 ${b.stains.length}`, () => showStain(b, b.stains.length - 1)));
+  const q = b.text.trim();
+  if (b.kind === 'text' && q && q.length <= 12 && !q.includes('\n') && paper.blots.length > 1) x.append(chip('以此寻墨', () => seek(q, b.id)));
+}
+function sendMenu(b, x, y) {
+  const text = b.ta ? b.text : '';
+  menu(x, y, [
+    ['send', '系统分享', async () => {
+      try {
+        if (text) await navigator.share({ text });
+        else await navigator.share({ files: [new File([await fs.readFile(b.path)], baseName(b.path), { type: mimeOf(b.path) })] });
+      } catch (e) { if (e.name !== 'AbortError') toast('此浏览器不支持系统分享，请用复制或导出'); }
+    }],
+    text && ['copy', '复制全文', () => copyText(text)],
+    text && ['send', '写进邮件', () => { location.href = 'mailto:?body=' + encodeURIComponent(text); }],
+    ['down', '导出成文件', async () => download(text ? new Blob([text]) : await fs.readFile(b.path), b.path ? baseName(b.path) : '墨.txt')],
+    text && b.pig.includes('ochre') && ['table', '做成填数单（对方填数）', () => makeForm(b)],
+    text && b.pig.includes('ochre') && ['paste', '收回填数回执', async () => { const c = await ask('贴入对方发回的回执', { value: '' }); if (c) takeReply(c); }]
+  ]);
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { const a = el('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+  toast('已复制');
+}
+function makeForm(b) {
+  const rows = b.text.split('\n').map(l => /[:：_]\s*_*\s*$/.test(l) ? `<p><label>${escH(l.replace(/[:：_\s]+$/, ''))} <input type="number" step="any" class="v"></label></p>` : `<p>${escH(l)}</p>`).join('');
+  if (!rows.includes('class="v"')) return toast('在需要对方填数的行末尾写“：”，例如“交通费：”', 5000);
+  const html = `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>填数单</title><style>body{font-family:serif;background:#e8e1d1;color:#27303e;max-width:520px;margin:auto;padding:24px}input{font:inherit;padding:4px}textarea{width:100%;height:90px}</style>${rows}<p><label>你的名字 <input id="who"></label></p><button onclick="go()">生成回执</button><p>把下面整段发回给对方：</p><textarea id="out" readonly></textarea><script>function go(){var d={id:'${b.id}',from:document.getElementById('who').value||'匿名',vals:[].map.call(document.querySelectorAll('.v'),function(i){return +i.value||0})};var o=document.getElementById('out');o.value='YIN1:'+btoa(unescape(encodeURIComponent(JSON.stringify(d))));o.select()}<\/script>`;
+  download(new Blob([html], { type: 'text/html' }), '填数单.html'); toast('填数单已导出，发给对方即可');
+}
+function takeReply(code) {
+  try {
+    const d = JSON.parse(decodeURIComponent(escape(atob(code.trim().replace(/^YIN1:/, '')))));
+    const b = byId(d.id); if (!b) return toast('找不到发出这张单子的墨迹');
+    b.replies = b.replies.filter(r => r.from !== d.from); b.replies.push({ from: String(d.from), vals: d.vals.map(Number) });
+    updateExtra(b); persist(); toast(`收到 ${d.from} 的填数`);
+  } catch (e) { toast('回执无法识别'); }
+}
+function togglePig(b, p) {
+  if (b.ghost) return toast('皱痕吃不进颜料');
+  const i = b.pig.indexOf(p);
+  if (i >= 0) b.pig.splice(i, 1);
+  else { b.pig.push(p); if (p === 'cinnabar') setM(b, 0); }
+  sound('drip'); updateExtra(b); applyState(b); persist();
+  toast(i >= 0 ? `刮去了${PIGS[p][0]}` : `${PIGS[p][0]}：${PIGS[p][1]}`);
+  if (p === 'gamboge') checkDue();
+}
+function checkDue() {
+  const today = new Date().setHours(0, 0, 0, 0);
+  for (const b of paper.blots) {
+    if (!b.pig.includes('gamboge') || b.ghost) continue;
+    for (const d of dues(b)) {
+      const key = d.label + +d.date;
+      if (+d.date === today && !b.seeped[key]) { b.seeped[key] = 1; if (!locked(b)) wet(b, .8); droplet(`到期：${d.label} · ${b.text.split('\n')[0].slice(0, 20)}`, b); persist(); }
+    }
+  }
+}
+
+/* ---------- 冲淡、拓印、水痕 ---------- */
+async function dilute(b) {
+  if (locked(b) || b.ghost) return toast(b.ghost ? '已经只剩皱痕了' : '朱砂锁住了它');
+  if (b.fade >= 4) {
+    if (!await ask('再注一次水，这里就只剩皱痕', { ok: '冲掉', body: '内容和它的水痕都会消失，无法找回。' })) return;
+    clearTimeout(b.timer); await b.q;
+    const p = b.path; Object.assign(b, { ghost: true, fade: 5, text: '', stains: [], replies: [], pig: [], m: 0, path: null, wetSnap: null });
+    if (p && !paper.blots.some(o => o !== b && o.path === p)) await fs.remove(p).catch(fail);
+    mount(b);
+  } else { b.fade++; applyState(b); toast(`冲淡了一些（还能注 ${5 - b.fade} 次）`); }
+  sound('drip'); persist();
+}
+async function takeImprint(b) { clip = { text: b.text, path: b.path, kind: b.kind, dens: b.dens, pig: b.pig.filter(p => p !== 'cinnabar'), w: b.w }; }
+async function stamp(px, py) {
+  if (!clip) return toast('还没有拓下任何东西');
+  if (avail() < .9) return noWater();
+  let path = null;
+  try {
+    if (clip.kind === 'file') { path = await fs.unique(home(), baseName(clip.path)); await fs.copy(clip.path, path); }
+    const n = newInk(px, py, clip.text, { kind: clip.kind, path, dens: clip.dens * .72, pig: [...clip.pig], w: clip.w });
+    if (n) toast('拓印好了，副本略淡');
+  } catch (e) { fail(e); }
+}
+async function showStain(b, i) {
+  const s = b.stains[i]; if (!s) return;
+  const r = await ask(`第 ${i + 1} 圈水痕 · ${fmtTime(s.t)}`, { pre: s.text, ok: '拓一份出来', cancel: i > 0 ? '看更早一圈' : '收起' });
+  if (r) { const [x, y] = freeSpot(); newInk(x, y, s.text, { dens: .6 }); }
+  else if (i > 0) showStain(b, i - 1);
+}
+function blotMenu(b, x, y) {
+  if (b.ghost) return menu(x, y, [['blot', '抹平这道皱痕', () => dropBlot(b)]]);
+  menu(x, y, [
+    b.path && ['eye', '展开阅读与编辑', () => openPath(b.path)],
+    ['drop', '滴水润湿', () => wet(b)],
+    ['blot', '吸干（定稿）', () => setM(b, 0)],
+    ['drop', '注水冲淡', () => dilute(b)],
+    ['copy', '拓印', () => { takeImprint(b); toast('已拓下。在空白处按住右键，或点空白处菜单“拓印到这里”'); }],
+    ['send', '发送与导出', () => sendMenu(b, x, y)],
+    '-',
+    ...Object.entries(PIGS).map(([k, v]) => ['tube', (b.pig.includes(k) ? '刮去' : '染上') + v[0], () => togglePig(b, k)]),
+    '-',
+    b.path && ['back', '到纸背里找它', () => openLedger(dirName(b.path), b.path)],
+    ['folder', '收进纸背（文件保留）', async () => { if (b.text) { scheduleSave(b); await sleep(450); await b.q; } dropBlot(b); }]
+  ]);
+}
+function paperMenu(x, y) {
+  menu(x, y, [
+    ['pen', '在此落墨', () => newInk(x, y)?.ta.focus()],
+    ['paste', '拓印到这里', () => stamp(x, y), !!clip],
+    ['code', '新建网页', () => newDoc('未命名.html', '<!DOCTYPE html>\n<meta charset="utf-8">\n<h1>你好，纸</h1>\n')],
+    ['table', '新建表格', () => newDoc('表格.csv', '项目,数量,金额\n,,\n')],
+    ['brush', '画一张画', () => openDraw()],
+    '-',
+    ['up', '把本地文件铺到纸上', () => pickFiles(async f => layMany(await importFiles(f, home()), x, y))],
+    ['folder', '挂载本地文件夹', async () => { await mountLocal(); if (localList().length) openLedger('/mnt/local'); }],
+    ['web', '网页浏览器', () => openBrowser()],
+    ['disk', '虚拟机', () => openVM()],
+    '-',
+    ['find', '寻墨', () => seekAsk()],
+    ['back', '翻到纸背', () => openLedger()],
+    ['full', document.fullscreenElement ? '退出全屏' : '全屏', toggleFull],
+    ['undo', '重新铺纸（刷新）', () => location.reload()],
+    ['gear', '纸性（设置）', () => openSettings()]
+  ]);
+}
+async function newDoc(name, content) {
+  try { const p = await fs.unique(home(), name); await fs.writeFile(p, content); await layOnPaper(p); openPath(p); } catch (e) { fail(e); }
+}
+function toggleFull() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.().catch(() => toast('浏览器不允许全屏'));
+}
+
+/* ---------- 毛笔、吸水纸、拖动 ---------- */
+let P = null, H = null, pressTimer = 0, trail = [], ledgerDirty = false;
+const touches = new Map();
+const blotAt = (x, y) => [...paper.blots].reverse().find(b => b.el && x >= b.el.offsetLeft && x <= b.el.offsetLeft + b.el.offsetWidth && y >= b.el.offsetTop && y <= b.el.offsetTop + b.el.offsetHeight);
+function ringAt(x, y) {
+  const c = cInk.getContext('2d'); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.lineWidth = 11;
+  let hit = null;
+  for (const b of paper.blots) b.rings?.forEach((r, i) => { if (c.isPointInStroke(r, x, y)) hit = [b, i]; });
+  c.restore(); return hit;
+}
+stage.addEventListener('contextmenu', e => e.preventDefault());
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) return;
+  const x = e.clientX, y = e.clientY;
+  if (e.pointerType === 'touch') {
+    touches.set(e.pointerId, [x, y]);
+    if (touches.size > 1) { clearTimeout(pressTimer); P = null; H = null; return; }
+  }
+  const d = drops.find(q => !q.fall && Math.hypot(q.x - x, q.y - y) < 24);
+  if (d) { d.fall = true; toast(d.text, 5000); return; }
+  const node = e.target.closest('.blot'), b = node && byId(node.dataset.id);
+  const inText = e.target.tagName === 'TEXTAREA';
+  if (e.button === 2 || (tool === 'blot' && e.button === 0)) {
+    e.preventDefault(); H = { b, x, y, t0: performance.now(), absorbed: false, stamped: false, right: e.button === 2 };
+    stage.setPointerCapture(e.pointerId); return;
+  }
+  if (e.button !== 0) return;
+  if (PIGS[tool] && b) { e.preventDefault(); togglePig(b, tool); setTool('brush'); return; }
+  if (e.pointerType === 'touch' && !(inText && stateOf(b) !== 'dry'))
+    pressTimer = setTimeout(() => { if (P && !P.mode) { P = null; b ? blotMenu(b, x, y) : paperMenu(x, y); } }, 600);
+  if (inText && stateOf(b) !== 'dry') return;
+  e.preventDefault(); document.activeElement?.blur();
+  P = { id: e.pointerId, sx: x, sy: y, b, onText: inText, mode: null, touched: new Set(), ox: b ? b.el.offsetLeft : 0, oy: b ? b.el.offsetTop : 0 };
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e => {
+  const x = e.clientX, y = e.clientY;
+  mouse.x = x; mouse.y = y;
+  if (touches.has(e.pointerId)) {
+    const [px, py] = touches.get(e.pointerId); touches.set(e.pointerId, [x, y]);
+    if (touches.size > 1) { tilt.x = clamp(tilt.x + (x - px) / 260, -1, 1); tilt.y = clamp(tilt.y + (y - py) / 260, -1, 1); tilt.last = performance.now(); return; }
+  }
+  if (H && Math.hypot(x - H.x, y - H.y) > 14) H = null;
+  if (!P || P.id !== e.pointerId) return;
+  if (!P.mode) {
+    if (Math.hypot(x - P.sx, y - P.sy) < 7) return;
+    clearTimeout(pressTimer);
+    P.mode = P.b && stateOf(P.b) !== 'dry' && !locked(P.b) ? 'move' : 'brush';
+    if (P.mode === 'brush') trail.push({ break: true });
+  }
+  if (P.mode === 'move') {
+    P.b.x = clamp(P.ox + x - P.sx, 6, innerWidth - P.b.el.offsetWidth - 6) / innerWidth;
+    P.b.y = clamp(P.oy + y - P.sy, 6, innerHeight - P.b.el.offsetHeight - 6) / innerHeight;
+    position(P.b);
+  } else {
+    trail.push({ x, y, t: performance.now() }); sound('scratch');
+    const hit = blotAt(x, y);
+    if (hit && !P.touched.has(hit.id)) { P.touched.add(hit.id); if (!hit.ghost && wet(hit)) lastTouched = hit; }
+  }
+});
+function endPointer(e) {
+  clearTimeout(pressTimer); touches.delete(e.pointerId);
+  const x = e.clientX, y = e.clientY;
+  if (H) {
+    const h = H; H = null;
+    if (h.right && !h.absorbed && !h.stamped && e.type === 'pointerup') h.b ? blotMenu(h.b, x, y) : paperMenu(x, y);
+    else if (!h.right && !h.b && !h.stamped && e.type === 'pointerup') paperMenu(x, y);
+    persist(); return;
+  }
+  if (!P || P.id !== e.pointerId) return;
+  const p = P; P = null;
+  if (p.mode || e.type !== 'pointerup') { persist(); return; }
+  const b = p.b;
+  if (b) {
+    const twice = lastTap.id === b.id && performance.now() - lastTap.t < 380;
+    lastTap = { id: twice ? null : b.id, t: performance.now() };
+    if (twice) return doubleTap(b, p.onText);
+    if (b.ghost) return toast('皱痕：这里曾经有过东西');
+    if (b.kind === 'file') { if (S.click === 'single') openPath(b.path); }
+    else if (stateOf(b) === 'dry') toast(locked(b) ? '朱砂锁定，只读' : '干了。用笔扫过它，或双击滴一点水');
+  } else {
+    const ring = ringAt(x, y); if (ring) return showStain(...ring);
+    if (search) return endSeek();
+    newInk(x, y)?.ta.focus();
+  }
+}
+stage.addEventListener('pointerup', endPointer);
+stage.addEventListener('pointercancel', endPointer);
+/* 指针捕获会改写 dblclick 的目标，所以双击自己判定 */
+let lastTap = { id: null, t: 0 };
+function doubleTap(b, onText) {
+  if (b.ghost) return;
+  if (b.kind === 'file') { if (S.click === 'double') openPath(b.path); return; }
+  if (stateOf(b) === 'dry') { if (wet(b)) b.ta?.focus(); }
+  else if (!onText) dilute(b);
+}
+stage.addEventListener('wheel', e => {
+  if (e.target.tagName === 'TEXTAREA' && e.target.scrollHeight > e.target.clientHeight + 2) return;
+  e.preventDefault();
+  tilt.x = clamp(tilt.x + (e.shiftKey ? e.deltaY : e.deltaX) / 500, -1, 1);
+  tilt.y = clamp(tilt.y + (e.shiftKey ? 0 : e.deltaY) / 500, -1, 1); tilt.last = performance.now();
+}, { passive: false });
+stage.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+stage.addEventListener('drop', async e => {
+  e.preventDefault(); const x = e.clientX, y = e.clientY;
+  const own = e.dataTransfer.getData('application/x-yin'), incoming = collectDrop(e.dataTransfer);
+  if (own) return layMany(JSON.parse(own), x, y);
+  layMany(await importFiles(await incoming, home()), x, y);
+});
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => e.preventDefault());
+addEventListener('paste', async e => {
+  if (e.target.closest?.('input,textarea,[contenteditable]') || ledgerOpen() || sheet || $('#veil')) return;
+  const files = [...e.clipboardData.files], t = e.clipboardData.getData('text');
+  if (files.length) layMany(await importFiles(files, home()));
+  else if (t.startsWith('YIN1:')) takeReply(t);
+  else if (t) { const [x, y] = freeSpot(); newInk(x, y, t); }
+});
+
+/* ---------- 画纸与墨 ---------- */
+const cPaper = $('#cPaper'), cInk = $('#cInk'), cFx = $('#cFx');
+const mouse = { x: innerWidth / 2, y: innerHeight / 2 };
+let fiber = null, wallImg = null, COL = {};
+try { fiber = JSON.parse(localStorage.getItem('yin.fiber')); } catch (e) {}
+if (!fiber) { fiber = { a: Math.random() * Math.PI, seed: Math.random() * 1e9 | 0 }; try { localStorage.setItem('yin.fiber', JSON.stringify(fiber)); } catch (e) {} }
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function sizeCanvas(c) { const d = Math.min(devicePixelRatio || 1, 2); c.width = innerWidth * d; c.height = innerHeight * d; const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return g; }
+function readColors() {
+  const cs = getComputedStyle(document.body);
+  COL = { ink: cs.getPropertyValue('--ink').trim(), night: S.theme === 'night' };
+  for (const k of Object.keys(PIGS)) COL[k] = cs.getPropertyValue('--' + k).trim();
+}
+function drawPaper() {
+  const g = sizeCanvas(cPaper), W = innerWidth, H_ = innerHeight, r = rng(fiber.seed);
+  g.clearRect(0, 0, W, H_);
+  if (wallImg) { const k = Math.max(W / wallImg.width, H_ / wallImg.height); g.drawImage(wallImg, (W - wallImg.width * k) / 2, (H_ - wallImg.height * k) / 2, wallImg.width * k, wallImg.height * k); }
+  const light = g.createRadialGradient(0, 0, 0, 0, 0, Math.hypot(W, H_));
+  light.addColorStop(0, COL.night ? 'rgba(160,185,230,.09)' : 'rgba(255,253,240,.6)'); light.addColorStop(1, COL.night ? 'rgba(0,0,0,.3)' : 'rgba(90,70,40,.12)');
+  g.fillStyle = light; g.fillRect(0, 0, W, H_);
+  const n = Math.min(5200, W * H_ / 260);
+  for (let i = 0; i < n; i++) {
+    const x = r() * W, y = r() * H_, a = fiber.a + (r() - .5) * 1.1, len = 4 + r() * r() * 30;
+    g.strokeStyle = r() > .5 ? (COL.night ? `rgba(190,205,235,${r() * .07})` : `rgba(120,98,64,${r() * .2})`) : (COL.night ? `rgba(0,0,0,${r() * .25})` : `rgba(255,255,250,${r() * .7})`);
+    g.lineWidth = .4 + r() * .7; g.beginPath(); g.moveTo(x, y);
+    g.quadraticCurveTo(x + Math.cos(a) * len / 2 + (r() - .5) * 6, y + Math.sin(a) * len / 2 + (r() - .5) * 6, x + Math.cos(a) * len, y + Math.sin(a) * len); g.stroke();
+  }
+  for (let i = 0; i < n / 14; i++) { g.fillStyle = COL.night ? `rgba(200,210,230,${r() * .12})` : `rgba(90,72,48,${r() * .32})`; g.fillRect(r() * W, r() * H_, r() * 1.8, r() * 1.2); }
+}
+function outline(b, spread, t, wetness) {
+  if (!b.noise) { const r = rng(b.seed); const a = Array.from({ length: 56 }, () => r() - .5); b.noise = a.map((v, i) => (v * 2 + a[(i + 1) % 56] + a[(i + 55) % 56]) / 3); }
+  const x = b.el.offsetLeft, y = b.el.offsetTop, w = b.el.offsetWidth, h = b.el.offsetHeight, pts = [];
+  for (let i = 0; i < 56; i++) {
+    const a = i / 56 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+    const fib = 1 + Math.abs(Math.cos(a - fiber.a)) ** 8 * 1.6;
+    const off = spread + b.noise[i] * (7 + wetness * 9) * fib + (wetness ? Math.sin(t / 700 + i * .8 + b.seed) * 1.4 * wetness : 0);
+    pts.push([x + w / 2 + (w / 2 + off) * Math.sign(c) * Math.abs(c) ** .45, y + h / 2 + (h / 2 + off) * Math.sign(s) * Math.abs(s) ** .45]);
+  }
+  const p = new Path2D(), mid = i => [(pts[i % 56][0] + pts[(i + 1) % 56][0]) / 2, (pts[i % 56][1] + pts[(i + 1) % 56][1]) / 2];
+  p.moveTo(...mid(0));
+  for (let i = 1; i <= 56; i++) p.quadraticCurveTo(...pts[i % 56], ...mid(i));
+  p.pts = pts; return p;
+}
+const rgba = (c, a) => c.startsWith('#') ? c + Math.round(clamp(a, 0, 1) * 255).toString(16).padStart(2, '0') : `rgba(${c},${a})`;
+const colorOf = b => b.pig.length ? COL[b.pig[0]] : COL.ink;
+function drawBlot(g, b, t) {
+  const s = stateOf(b), col = colorOf(b), k = 1 - b.fade * .17, wetness = s === 'wet' ? (b.m - .55) / .45 : 0;
+  const x = b.el.offsetLeft, y = b.el.offsetTop, w = b.el.offsetWidth, h = b.el.offsetHeight;
+  b.rings = [];
+  b.stains.forEach((st, i) => {
+    const ring = outline(b, 9 + i * 7, 0, 0); b.rings.push(ring);
+    g.strokeStyle = `rgba(150,100,48,${.22 + (i % 3) * .09})`; g.lineWidth = 2.2; g.stroke(ring);
+    g.strokeStyle = 'rgba(150,100,48,.1)'; g.lineWidth = 6; g.stroke(ring);
+  });
+  const p = outline(b, 0, t, wetness);
+  if (!b.ghost) {
+    if (s !== 'dry') for (const [sp, a] of s === 'wet' ? [[15, .035], [8, .05], [0, .075]] : [[4, .05], [0, .11]]) { g.fillStyle = rgba(col, a * k); g.fill(sp ? outline(b, sp * (.5 + wetness), t, wetness) : p); }
+    else { g.fillStyle = rgba(col, .065 * k); g.fill(p); g.strokeStyle = rgba(col, .34 * k); g.lineWidth = 1.2; g.stroke(p); }
+    if (s === 'damp') { g.strokeStyle = rgba(col, .25 * k); g.lineWidth = 2.5; g.stroke(p); }
+    b.pig.forEach((pg, i) => { const gr = g.createRadialGradient(x + w * (.85 - i * .25), y + h * .85, 0, x + w * (.85 - i * .25), y + h * .85, w * .5); gr.addColorStop(0, rgba(COL[pg], .25)); gr.addColorStop(1, rgba(COL[pg], 0)); g.fillStyle = gr; g.fill(p); });
+  }
+  if (s === 'wet') {
+    g.strokeStyle = rgba(col, .16 * wetness * k); g.lineWidth = .9;
+    const r = rng(b.seed + 7);
+    for (let i = 0; i < 40; i++) { const pt = p.pts[r() * 56 | 0], dir = Math.cos(Math.atan2(pt[1] - y - h / 2, pt[0] - x - w / 2) - fiber.a) > 0 ? fiber.a : fiber.a + Math.PI, len = (4 + r() * 22) * wetness; g.beginPath(); g.moveTo(...pt); g.lineTo(pt[0] + Math.cos(dir + (r() - .5) * .4) * len, pt[1] + Math.sin(dir + (r() - .5) * .4) * len); g.stroke(); }
+    g.save(); g.clip(p);
+    const gl = g.createRadialGradient(x + w * .2, y + h * .12, 0, x + w * .2, y + h * .12, Math.max(w, h) * .55);
+    gl.addColorStop(0, `rgba(255,255,255,${(COL.night ? .17 : .7) * wetness})`); gl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(x - 20, y - 20, w + 40, h + 40); g.restore();
+    g.strokeStyle = `rgba(255,255,255,${.85 * wetness})`; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + 6, y + 30); g.quadraticCurveTo(x + 7, y + 7, x + 36 + Math.sin(t / 900) * 5, y + 5); g.stroke();
+  }
+  if (s === 'dry' && (b.ghost || b.stains.length || b.tt < Date.now())) {
+    const r = rng(b.seed + 3);
+    for (let i = 0; i < (b.ghost ? 16 : 6); i++) {
+      const wx = x + r() * w, wy = y + r() * h, a = r() * Math.PI, len = 8 + r() * 26;
+      for (const [o, c] of [[0, `rgba(80,65,45,${b.ghost ? .25 : .12})`], [1.3, `rgba(255,255,255,${COL.night ? .08 : .6})`]]) { g.strokeStyle = c; g.lineWidth = 1; g.beginPath(); g.moveTo(wx + o, wy + o); g.quadraticCurveTo(wx + Math.cos(a) * len / 2 + 4 + o, wy + Math.sin(a) * len / 2 + o, wx + Math.cos(a) * len + o, wy + Math.sin(a) * len + o); g.stroke(); }
+    }
+  }
+  if (locked(b)) { g.strokeStyle = rgba(COL.cinnabar, .75); g.lineWidth = 2; g.stroke(p); }
+}
+function drawLink(g, l) {
+  const a = byId(l.a), b = byId(l.b); if (!a?.el || !b?.el) return;
+  const c = n => [n.el.offsetLeft + n.el.offsetWidth / 2, n.el.offsetTop + n.el.offsetHeight / 2];
+  const [ax, ay] = c(a), [bx, by] = c(b), dx = bx - ax, dy = by - ay, dist = Math.hypot(dx, dy) || 1;
+  const edge = n => Math.min(.45, Math.min(n.el.offsetWidth / 2 / (Math.abs(dx) || 1), n.el.offsetHeight / 2 / (Math.abs(dy) || 1)));
+  const sx = ax + dx * edge(a), sy = ay + dy * edge(a), ex = bx - dx * edge(b), ey = by - dy * edge(b);
+  const r = rng(l.seed * 1000 | 0), alpha = clamp(1 - dist / 800, .3, 1);
+  for (let i = 0; i < 9; i++) {
+    const fromA = i % 2 === 0, col = colorOf(fromA ? a : b), j = (r() - .5) * 36, nx = -dy / dist, ny = dx / dist;
+    const x0 = (fromA ? sx : ex) + nx * j, y0 = (fromA ? sy : ey) + ny * j;
+    const reach = l.g * (.5 + r() * .5), x1 = x0 + ((fromA ? ex : sx) - x0) * reach, y1 = y0 + ((fromA ? ey : sy) - y0) * reach, bend = (r() - .5) * Math.min(70, dist * .3);
+    g.strokeStyle = rgba(col, (.07 + r() * .15) * alpha); g.lineWidth = .7 + r() * 2.6; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2 + Math.cos(fiber.a) * bend, (y0 + y1) / 2 + Math.sin(fiber.a) * bend, x1, y1); g.stroke();
+  }
+}
+
+/* ---------- 水珠 ---------- */
+let drops = [];
+function droplet(text, blot) { drops.push({ text, x: 80 + Math.random() * (innerWidth - 200), y: 26, vx: 0, vy: 0, born: performance.now(), fall: false, from: blot?.id }); sound('drip'); }
+function drawDrops(g, now, dt) {
+  drops = drops.filter(d => {
+    let r = 12;
+    if (d.fall) {
+      d.vy += 420 * dt; d.vx += tilt.x * 700 * dt; d.x = clamp(d.x + d.vx * dt, 10, innerWidth - 10); d.y += d.vy * dt;
+      const hit = blotAt(d.x, d.y);
+      if (hit && hit.id !== d.from && !hit.ghost && !locked(hit) && d.y > 60) { setM(hit, Math.min(1, hit.m + .5)); sound('drip'); toast('水珠砸湿了一块墨'); return false; }
+      if (d.y > innerHeight - 8) return false;
+    } else { r = 13 * (1 - (now - d.born) / 40000); if (r < 3) return false; }
+    const gr = g.createRadialGradient(d.x - r * .3, d.y - r * .3, 0, d.x, d.y, r * 1.2);
+    gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(.5, 'rgba(165,195,215,.55)'); gr.addColorStop(1, 'rgba(60,90,120,.65)');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(d.x, d.y - r * 1.8); g.bezierCurveTo(d.x + r * .4, d.y - r, d.x + r, d.y - r * .6, d.x + r, d.y); g.arc(d.x, d.y, r, 0, Math.PI); g.bezierCurveTo(d.x - r, d.y - r * .6, d.x - r * .4, d.y - r, d.x, d.y - r * 1.8); g.fill();
+    if (!d.fall) { g.fillStyle = `rgb(${COL.ink})`; g.font = '11px "Noto Serif SC",serif'; g.textAlign = 'center'; g.fillText(d.text.slice(0, 14), d.x, d.y + 27); }
+    return true;
+  });
+}
+
+/* ---------- 水路搜索 ---------- */
+async function seekAsk() { const q = await ask('写下要寻的词', { value: '', ok: '渗出去找' }); if (q) seek(q); }
+async function seek(q, originId) {
+  endSeek();
+  const has = b => !b.ghost && b.id !== originId && (b.text + ' ' + (b.path ? baseName(b.path) : '')).toLowerCase().includes(q.toLowerCase());
+  const hits = paper.blots.filter(has), path = [], seen = new Set();
+  for (const start of [originId && byId(originId), ...hits].filter(Boolean)) {
+    if (seen.has(start.id)) continue;
+    const queue = [start.id]; seen.add(start.id);
+    while (queue.length) {
+      const id = queue.shift();
+      for (const l of paper.links) { const o = l.a === id ? l.b : l.b === id ? l.a : null; if (o && !seen.has(o) && byId(o)) { seen.add(o); queue.push(o); path.push([id, o]); } }
+    }
+  }
+  /* 只保留通向匹配项的水路 */
+  const parent = new Map(path.map(([a, b]) => [b, a])), edges = [], done = new Set();
+  for (const h of hits) { const chain = []; let c = h.id; while (parent.has(c) && !done.has(c)) { done.add(c); chain.unshift([parent.get(c), c]); c = parent.get(c); } edges.push(...chain); }
+  const lit = new Set([...hits.map(b => b.id), ...edges.flat()]); if (originId) lit.add(originId);
+  let files = 0;
+  try { for (const m of Object.keys(fs.mounts).filter(m => !m.startsWith('/mnt'))) await fs.walk(m, c => { if (c.name.toLowerCase().includes(q.toLowerCase()) && !paper.blots.some(b => b.path === c.path)) files++; }); } catch (e) {}
+  if (!hits.length && !files) return toast(`水渗了一圈，没有找到“${q}”`);
+  search = { q, edges, lit, t0: performance.now() };
+  paper.blots.forEach(b => { b.el.classList.toggle('dim', !lit.has(b.id)); b.el.classList.toggle('found', hits.includes(b)); });
+  const bar = el('div', { id: 'route', class: 'pop row ui', style: 'left:50%;top:44px;transform:translateX(-50%);padding:8px 12px;z-index:25;max-width:92vw;font-size:13px;animation:none' }, `水路“${q}”`);
+  hits.forEach((b, i) => bar.append(i ? '→' : '：', el('button', { class: 'btn', text: (b.text || (b.path && baseName(b.path)) || '').split('\n')[0].slice(0, 10), onclick: () => { endSeek(); if (b.kind === 'file') openPath(b.path); else if (wet(b)) b.ta.focus(); } })));
+  if (files) bar.append(el('button', { class: 'btn', text: `纸背另有 ${files} 件`, onclick: () => { endSeek(); openLedger('/', null, q); } }));
+  bar.append(btn('x', '收水', endSeek));
+  document.body.append(bar); sound('drip');
+}
+function endSeek() { search = null; $('#route')?.remove(); paper.blots.forEach(b => b.el?.classList.remove('dim', 'found')); }
+
+/* ---------- 吹干 ---------- */
+let mic = null;
+async function toggleBlow() {
+  if (mic) { mic.stream.getTracks().forEach(t => t.stop()); mic.ctx.close(); mic = null; return renderRack(); }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: false, echoCancellation: false, autoGainControl: false } });
+    const ctx = new AudioContext(), an = ctx.createAnalyser(); an.fftSize = 512; ctx.createMediaStreamSource(stream).connect(an);
+    mic = { stream, ctx, an, buf: new Uint8Array(an.fftSize) }; toast('对着麦克风吹气，吹干指针下或刚碰过的墨');
+  } catch (e) {
+    const b = lastTouched && byId(lastTouched.id);
+    if (b) { setM(b, 0); toast('没有麦克风，已直接吹干刚碰过的墨'); } else toast('无法使用麦克风。也可以用吸水纸吸干');
+  }
+  renderRack();
+}
+function blowStep(dt) {
+  if (!mic) return;
+  mic.an.getByteTimeDomainData(mic.buf);
+  const rms = Math.sqrt(mic.buf.reduce((n, v) => n + ((v - 128) / 128) ** 2, 0) / mic.buf.length);
+  const b = blotAt(mouse.x, mouse.y) || (lastTouched && byId(lastTouched.id));
+  if (rms > .16 && b && b.m > 0) setM(b, b.m - dt * .7);
+}
+
+/* ---------- 时间：清水滩与日历 ---------- */
+function drawPuddle() {
+  const c = $('#puddle'), g = c.getContext('2d'), d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+  const p = clamp((h - S.dayStart) / Math.max(1, S.dayEnd - S.dayStart), 0, 1), k = Math.sqrt(1 - p);
+  g.clearRect(0, 0, 208, 160); c.hidden = !S.puddle;
+  const shape = s => { g.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2, r = 1 + Math.sin(a * 3 + 1) * .08 + Math.sin(a * 5) * .05; g.lineTo(104 + Math.cos(a) * 88 * s * r, 86 + Math.sin(a) * 58 * s * r); } g.closePath(); };
+  shape(1); g.strokeStyle = 'rgba(140,100,55,.3)'; g.setLineDash([9, 5]); g.lineWidth = 2; g.stroke(); g.setLineDash([]);
+  if (k < .05) return;
+  shape(k); const gr = g.createRadialGradient(104 - 40 * k, 86 - 30 * k, 2, 104, 86, 95 * k);
+  gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(.6, 'rgba(150,190,210,.35)'); gr.addColorStop(1, 'rgba(60,100,130,.45)'); g.fillStyle = gr; g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; g.beginPath(); g.ellipse(104, 86, 66 * k, 40 * k, 0, 3.4, 4.3); g.stroke();
+}
+function calendar(month = new Date()) {
+  $('#cal')?.remove();
+  const y = month.getFullYear(), m = month.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate(), today = new Date().toDateString();
+  const due = new Set(paper.blots.filter(b => b.pig.includes('gamboge')).flatMap(b => dues(b).map(d => d.date.toDateString())));
+  const grid = el('div', { style: 'display:grid;grid-template-columns:repeat(7,34px);text-align:center;line-height:30px;font-size:13px;margin-top:6px' });
+  '一二三四五六日'.split('').forEach(d => grid.append(el('small', { text: d })));
+  for (let i = 0; i < first; i++) grid.append(el('span'));
+  for (let i = 1; i <= days; i++) { const ds = new Date(y, m, i).toDateString(); grid.append(el('span', { text: i, style: (ds === today ? 'background:var(--text);color:var(--paper);border-radius:50%;' : '') + (due.has(ds) ? 'box-shadow:inset 0 -4px 0 var(--gamboge)' : '') })); }
+  const time = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: S.h12 });
+  document.body.append(el('div', { id: 'cal', class: 'pop', style: 'left:8px;bottom:96px;padding:12px;animation:none' },
+    el('div', { style: 'font-size:22px;font-weight:300', text: time }),
+    el('div', { class: 'row', style: 'justify-content:space-between;margin-top:6px' }, el('button', { class: 'btn', text: '上月', onclick: () => calendar(new Date(y, m - 1, 1)) }), el('button', { class: 'btn', text: `${y} 年 ${m + 1} 月`, onclick: () => calendar() }), el('button', { class: 'btn', text: '下月', onclick: () => calendar(new Date(y, m + 1, 1)) })), grid));
+}
+$('#puddle').onclick = () => $('#cal') ? $('#cal').remove() : calendar();
+
+/* ---------- 笔架 ---------- */
+function setTool(t) { tool = t; renderRack(); }
+function renderRack() {
+  const r = $('#rack'); r.textContent = ''; r.hidden = !S.rack; r.dataset.pos = S.rackPos;
+  r.className = S.rackStyle === 'bare' ? 'bare' : S.rackStyle === 'mini' ? 'mini' : '';
+  const add = (ic, label, fn, on, color, title) => { if (!(S.hidden || []).includes(label)) r.append(el('button', { class: on ? 'on' : '', title: title || label, style: color ? `color:var(--${color})` : '', html: icon(ic) + `<span>${label}</span>`, onclick: fn })); };
+  add('brush', '毛笔', () => setTool('brush'), tool === 'brush');
+  add('blot', '吸水纸', () => setTool(tool === 'blot' ? 'brush' : 'blot'), tool === 'blot', null, '按住墨迹吸干，挪到空白处再按住即拓印（也可直接按住右键）');
+  add('blow', mic ? '停止吹' : '吹干', toggleBlow, !!mic);
+  r.append(el('hr'));
+  for (const [k, v] of Object.entries(PIGS)) add('tube', v[0], () => setTool(tool === k ? 'brush' : k), tool === k, k, v[1] + '：先点颜料，再点墨迹');
+  r.append(el('hr'));
+  add('find', '寻墨', seekAsk); add('back', '纸背', () => openLedger()); add('menu', '更多', e => paperMenu(e.clientX, e.clientY - 20)); add('gear', '纸性', () => openSettings());
+}
+
+/* ---------- 主循环 ---------- */
+let lastFrame = 0, gInk, gFx, lastShade = '';
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (now - lastFrame < 32 || !$('#ledger').hidden) return;
+  const dt = Math.min(.1, (now - lastFrame) / 1000); lastFrame = now;
+  if (now - tilt.last > 900) { tilt.x *= .9; tilt.y *= .9; }
+  const tilting = Math.abs(tilt.x) + Math.abs(tilt.y) > .04;
+  if (tilting) for (const b of paper.blots) {
+    if (b.m <= .55 || locked(b) || document.activeElement === b.ta) continue;
+    b.x = clamp(b.x + tilt.x * dt * 90 * b.m / innerWidth, 0, Math.max(0, 1 - (b.el.offsetWidth + 6) / innerWidth));
+    b.y = clamp(b.y + tilt.y * dt * 90 * b.m / innerHeight, 0, Math.max(0, 1 - (b.el.offsetHeight + 6) / innerHeight));
+    position(b);
+  }
+  const shade = tilting ? `linear-gradient(${Math.atan2(tilt.x, -tilt.y)}rad,transparent 40%,rgba(30,25,15,${Math.min(.22, Math.hypot(tilt.x, tilt.y) * .2)}))` : '';
+  if (shade !== lastShade) { const s = $('#tiltshade'); s.style.opacity = shade ? 1 : 0; if (shade) s.style.background = shade; lastShade = shade; }
+  if (H) {
+    const held = now - H.t0;
+    if (H.b && !H.b.ghost && held > 220 && !locked(H.b)) {
+      if (!H.absorbed) { takeImprint(H.b); H.absorbed = true; toast('吸水中。松开后在空白处按住即可拓印'); }
+      setM(H.b, H.b.m - dt * .5);
+    } else if (!H.b && clip && held > 450 && !H.stamped) { H.stamped = true; stamp(H.x, H.y); }
+  }
+  blowStep(dt);
+  gInk.clearRect(0, 0, innerWidth, innerHeight);
+  paper.links.forEach(l => drawLink(gInk, l));
+  for (const b of paper.blots) if (b.el) drawBlot(gInk, b, now);
+  gFx.clearRect(0, 0, innerWidth, innerHeight);
+  trail = trail.filter(p => p.break || now - p.t < 700);
+  while (trail[0]?.break && (trail.length === 1 || trail[1].break)) trail.shift();
+  for (let i = 1; i < trail.length; i++) {
+    const a = trail[i - 1], b = trail[i]; if (a.break || b.break) continue;
+    const life = 1 - (now - b.t) / 700;
+    gFx.lineCap = 'round'; gFx.strokeStyle = `rgba(120,160,190,${life * .3})`; gFx.lineWidth = 22 * life; gFx.beginPath(); gFx.moveTo(a.x, a.y); gFx.lineTo(b.x, b.y); gFx.stroke();
+    gFx.strokeStyle = `rgba(255,255,255,${life * .6})`; gFx.lineWidth = 2.5 * life; gFx.stroke();
+  }
+  if (H && now - H.t0 > 220) {
+    const r = Math.min(80, 20 + (now - H.t0) / 25);
+    gFx.fillStyle = 'rgba(250,247,238,.55)'; gFx.strokeStyle = 'rgba(120,100,70,.4)'; gFx.fillRect(H.x - r / 2, H.y - r / 2, r, r); gFx.setLineDash([3, 3]); gFx.strokeRect(H.x - r / 2, H.y - r / 2, r, r); gFx.setLineDash([]);
+  }
+  if (search) {
+    const el_ = (now - search.t0) / 450;
+    search.edges.forEach(([a, b], i) => {
+      const A = byId(a)?.el, B = byId(b)?.el, k = clamp(el_ - i, 0, 1); if (!A || !B || !k) return;
+      const x0 = A.offsetLeft + A.offsetWidth / 2, y0 = A.offsetTop + A.offsetHeight / 2, x1 = B.offsetLeft + B.offsetWidth / 2, y1 = B.offsetTop + B.offsetHeight / 2;
+      gFx.strokeStyle = 'rgba(90,170,230,.55)'; gFx.lineWidth = 7; gFx.lineCap = 'round'; gFx.beginPath(); gFx.moveTo(x0, y0); gFx.lineTo(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k); gFx.stroke();
+      gFx.strokeStyle = 'rgba(255,255,255,.9)'; gFx.lineWidth = 2; gFx.setLineDash([2, 14]); gFx.lineDashOffset = -now / 30; gFx.stroke(); gFx.setLineDash([]);
+    });
+  }
+  drawDrops(gFx, now, dt);
+}
+let lastTick = Date.now(), tickN = 0;
+function tick() {
+  const now = Date.now(), dt = Math.min(5, (now - lastTick) / 1000); lastTick = now; tickN++;
+  for (const b of paper.blots) {
+    if (b.m <= 0) continue;
+    const holding = document.activeElement === b.ta && now - (b.typed || 0) < 4000;
+    const busy = (P && P.b === b) || holding || (openBlotPath && openBlotPath === b.path);
+    if (!busy) setM(b, b.m - dt / (S.drySec * (.6 + b.dens * .6)));
+    applyState(b);
+  }
+  const wets = paper.blots.filter(b => b.el && !b.ghost && !locked(b) && stateOf(b) === 'wet');
+  for (let i = 0; i < wets.length; i++) for (let j = i + 1; j < wets.length; j++) {
+    const a = wets[i].el, b = wets[j].el;
+    const gx = Math.max(0, Math.max(a.offsetLeft, b.offsetLeft) - Math.min(a.offsetLeft + a.offsetWidth, b.offsetLeft + b.offsetWidth));
+    const gy = Math.max(0, Math.max(a.offsetTop, b.offsetTop) - Math.min(a.offsetTop + a.offsetHeight, b.offsetTop + b.offsetHeight));
+    if (Math.hypot(gx, gy) > 46) continue;
+    let l = paper.links.find(l => (l.a === wets[i].id && l.b === wets[j].id) || (l.b === wets[i].id && l.a === wets[j].id));
+    if (!l) { l = { a: wets[i].id, b: wets[j].id, g: .05, seed: Math.random() * 999 }; paper.links.push(l); sound('drip'); }
+    if (l.g < 1) l.g = Math.min(1, l.g + dt / 5);
+  }
+  const u = clamp(avail() / S.cup, 0, 1), y = 62 - u * 44;
+  $('#cup').innerHTML = `<svg width="54" height="68" viewBox="0 0 54 68"><clipPath id="cc"><path d="M7 8h40l-5 56H12z"/></clipPath><g clip-path="url(#cc)"><path d="M0 ${y}q13 -4 27 0t27 0V68H0z" fill="rgba(96,150,185,.5)"/></g><path d="M7 8h40l-5 56H12z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 14l3 42" stroke="#fff" stroke-width="2" opacity=".8"/></svg><div>还能润 ${Math.max(0, Math.floor(avail() + .1))} 处</div>`;
+  if (tickN % 40 === 0) { drawPuddle(); checkDue(); }
+  if (tickN % 8 === 0) persist();
+}
+
+/* ---------- 与文件系统同步 ---------- */
+let openBlotPath = null;
+fs.on(async ev => {
+  const under = (p, root) => p === root || p?.startsWith(root + '/');
+  if (ev.type === 'move') paper.blots.forEach(b => { if (under(b.path, ev.from)) { b.path = ev.to + b.path.slice(ev.from.length); mount(b); } });
+  else if (ev.type === 'remove') paper.blots.forEach(b => { if (under(b.path, ev.path)) { clearTimeout(b.timer); Object.assign(b, { ghost: true, fade: 5, path: null, text: '', pig: [], stains: [], m: 0 }); mount(b); } });
+  else if (ev.type === 'write' && ev.src !== 'paper') {
+    for (const b of paper.blots) if (under(b.path, ev.path)) {
+      if (b.kind === 'text') { try { b.text = b.base = await fs.readFile(b.path, 'text'); b.tt = Date.now(); b.ta.value = b.text; fit(b); updateExtra(b); } catch (e) {} }
+      else mount(b);
+    }
+  } else if (ev.type === 'mount') paper.blots.forEach(b => { if (b.path?.startsWith('/mnt/')) mount(b); });
+  persist();
+});
+async function loadPaper() {
+  let a = null, b = null;
+  try { a = JSON.parse(await kvGet('paper')); } catch (e) {}
+  try { b = JSON.parse(localStorage.getItem('yin.paper')); } catch (e) {}
+  const s = (b?.ts || 0) > (a?.ts || 0) ? b : a;
+  if (!s) return false;
+  const gone = (Date.now() - s.ts) / 1000;
+  paper.links = s.links || [];
+  for (const d of s.blots) {
+    const n = makeBlot(d); n.m = Math.max(0, n.m - gone / (S.drySec * (.6 + n.dens * .6)));
+    if (n.m <= .15) { if (n.kind === 'text' && n.wetSnap && n.wetSnap !== n.text) n.stains.push({ t: s.ts, text: n.wetSnap }); n.wetSnap = null; }
+    if (n.kind === 'text' && n.path && !n.ghost) {
+      try {
+        const st = await fs.stat(n.path);
+        if (st && st.mtime > n.tt + 1500) n.text = n.base = await fs.readFile(n.path, 'text');
+        else if (!st && !n.path.startsWith('/mnt/')) await fs.writeFile(n.path, n.text, { src: 'paper', mtime: n.tt });
+        else if (st && await fs.readFile(n.path, 'text') !== n.text) await fs.writeFile(n.path, n.text, { src: 'paper', mtime: n.tt });
+      } catch (e) { console.warn(e); }
+    } else if (n.kind === 'text' && !n.path && n.text) scheduleSave(n);
+    paper.blots.push(n); mount(n);
+  }
+  return true;
+}
+
+/* ========== 展读页：从纸上揭起的一页 ========== */
+let sheet = null;
+function closeSheet() {
+  if (!sheet) return;
+  const s = sheet; sheet = null; openBlotPath = null;
+  s.cleanup.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+  if (document.fullscreenElement && s.root.contains(document.fullscreenElement)) document.exitFullscreen().catch(() => {});
+  s.root.remove();
+}
+function openSheet(title, ic = 'eye') {
+  closeSheet();
+  const cleanup = [], urls = [];
+  const tools = el('div', { class: 'tools' }), body = el('div', { id: 'sbody' });
+  const sizeBtn = btn(S.maxOpen ? 'small' : 'full', S.maxOpen ? '还原' : '铺满', () => setSize(root.classList.contains('full') || root.classList.contains('snap-l') || root.classList.contains('snap-r') ? '' : 'full'));
+  const setSize = c => { root.classList.remove('full', 'snap-l', 'snap-r'); root.style.transform = ''; if (c) root.classList.add(c); sizeBtn.innerHTML = c ? icon('small') + '还原' : icon('full') + '铺满'; };
+  const peek = btn('eye', '透看', () => { root.classList.toggle('peek'); setTimeout(() => root.classList.remove('peek'), 2200); });
+  const head = el('header', { html: icon(ic) }, el('b', { text: title }), peek, sizeBtn, btn('x', '收起', closeSheet));
+  const root = el('div', { id: 'sheet', class: S.maxOpen ? 'full' : '' }, head, tools, body);
+  head.addEventListener('pointerdown', e => {
+    if (e.target.closest('button') || innerWidth <= 720) return;
+    const m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px/.exec(root.style.transform), ox = m ? +m[1] : 0, oy = m ? +m[2] : 0, sx = e.clientX, sy = e.clientY;
+    head.setPointerCapture(e.pointerId); let moved = false;
+    head.onpointermove = ev => {
+      if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+      if (!moved && root.className) { setSize(''); } moved = true;
+      root.style.transform = `translate(${ox + ev.clientX - sx}px,${oy + ev.clientY - sy}px)`;
+    };
+    head.onpointerup = head.onpointercancel = ev => {
+      head.onpointermove = head.onpointerup = head.onpointercancel = null;
+      if (!moved) return;
+      if (ev.clientY < 14) setSize('full'); else if (ev.clientX < 24) setSize('snap-l'); else if (ev.clientX > innerWidth - 24) setSize('snap-r');
+    };
+  });
+  head.ondblclick = e => { if (!e.target.closest('button')) sizeBtn.click(); };
+  document.body.append(root);
+  cleanup.push(() => urls.forEach(URL.revokeObjectURL));
+  return sheet = { root, tools, body, head, cleanup, url: blob => { const u = URL.createObjectURL(blob); urls.push(u); return u; }, title: t => { $('b', head).textContent = t; } };
+}
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || $('#veil') || e.defaultPrevented) return;
+  if ($('#menu')) closeMenu(); else if (sheet) { if (!e.target.closest('.CodeMirror')) closeSheet(); }
+  else if (search) endSeek(); else if (ledgerOpen()) closeLedger(); else if (clip) { clip = null; toast('放下了拓片'); }
+});
+const loader = (text = '正在展开') => el('div', { class: 'loading' }, el('div', { class: 'spin' }), el('span', { text }));
+const siblings = async (path, kind) => (await fs.readdir(dirName(path))).filter(e => e.type === 'file' && kindOf(e.name) === kind).sort((a, b) => natural(a.name, b.name)).map(e => e.path);
+
+async function openPath(path, as) {
+  try {
+    const st = await fs.stat(path);
+    if (!st) return toast('找不到它。若在本地文件夹，请先重新挂载');
+    if (st.type === 'dir') return openLedger(path);
+    const b = paper.blots.find(b => b.path === path && !b.ghost);
+    let ro = false;
+    if (b) { if (b.kind === 'text') { await b.q; ro = !wet(b); } else { ro = locked(b); if (!ro && avail() >= .3) wet(b); } }
+    const k = as || kindOf(path);
+    if (k === 'image') await (S.imgOpen === 'manga' ? openManga(path) : viewImage(path));
+    else if (k === 'audio' || k === 'video') await viewMedia(path, k);
+    else if (k === 'pdf') { const s = openSheet(baseName(path), 'file'); s.body.append(el('div', { class: 'fill' }, el('iframe', { src: s.url(await fs.readFile(path)), title: 'PDF' }))); s.tools.append(btn('down', '导出', async () => download(await fs.readFile(path), baseName(path)))); }
+    else if (k === 'table') await viewTable(path, ro);
+    else if (k === 'archive') await openArchive(path);
+    else if (k === 'font') await viewFont(path);
+    else if (k === 'disk') await openVM(path);
+    else if (k === 'text') await openEditor(path, ro);
+    else if (await ask('不认识这种格式', { body: baseName(path), ok: '以纯文本打开' })) await openEditor(path, ro);
+    else return;
+    openBlotPath = path;
+  } catch (e) { fail(e); }
+}
+
+/* ---------- 图片查看器 ---------- */
+async function viewImage(path) {
+  const s = openSheet(baseName(path), 'image'), list = await siblings(path, 'image');
+  let i = list.indexOf(path), zoom = 0, natW = 1;
+  const img = el('img', { style: 'display:block;margin:auto;touch-action:none', draggable: 'false', alt: '' });
+  const box = el('div', { class: 'fill', style: 'display:flex;background:#101216;cursor:grab;touch-action:none' }, img);
+  const apply = () => { if (zoom) { img.style.maxWidth = img.style.maxHeight = 'none'; img.style.width = natW * zoom + 'px'; } else { img.style.width = 'auto'; img.style.maxWidth = img.style.maxHeight = '100%'; } };
+  const scale = k => { const cur = zoom || img.clientWidth / natW; zoom = clamp(cur * k, .05, 16); apply(); };
+  const show = async () => { s.title(`${baseName(list[i])}  ${i + 1}/${list.length}`); img.src = s.url(await fs.readFile(list[i])); zoom = 0; apply(); };
+  img.onload = () => { natW = img.naturalWidth || 600; };
+  const go = d => { i = (i + d + list.length) % list.length; show().catch(fail); };
+  s.tools.append(btn('undo', '上一张', () => go(-1)), btn('redo', '下一张', () => go(1)), btn('plus', '放大', () => scale(1.3)), btn('find', '缩小', () => scale(1 / 1.3)), btn('small', '适合页面', () => { zoom = 0; apply(); }), btn('image', '原始大小', () => { zoom = 1; apply(); }), btn('menu', '条漫阅读', () => openManga(list[i])), btn('down', '导出', async () => download(await fs.readFile(list[i]), baseName(list[i]))));
+  box.addEventListener('wheel', e => { e.preventDefault(); scale(e.deltaY < 0 ? 1.12 : .89); }, { passive: false });
+  const pts = new Map();
+  box.onpointerdown = e => { pts.set(e.pointerId, [e.clientX, e.clientY]); box.setPointerCapture(e.pointerId); };
+  box.onpointermove = e => {
+    const p = pts.get(e.pointerId); if (!p) return;
+    if (pts.size === 2) { const o = [...pts].find(([k]) => k !== e.pointerId)[1]; scale(Math.hypot(e.clientX - o[0], e.clientY - o[1]) / (Math.hypot(p[0] - o[0], p[1] - o[1]) || 1)); }
+    else { box.scrollLeft -= e.clientX - p[0]; box.scrollTop -= e.clientY - p[1]; }
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+  };
+  box.onpointerup = box.onpointercancel = e => pts.delete(e.pointerId);
+  s.body.append(box); await show();
+}
+
+/* ---------- 条漫阅读器 ---------- */
+async function openManga(path) {
+  let list;
+  try { list = await siblings(path, 'image'); } catch (e) { return ask('目录读取失败', { body: e.message, cancel: null }); }
+  const s = openSheet(baseName(dirName(path)) + ' · 条漫', 'image');
+  const view = el('div', { class: 'manga' }), status = el('span', { style: 'font-size:12px' });
+  s.body.append(el('div', { class: 'fill', style: 'overflow:hidden' }, view));
+  const pages = list.map(p => el('div', { class: 'pg' }, el('span', { text: '载入中 · ' + baseName(p), style: 'display:block;padding-top:40%' })));
+  view.append(...pages);
+  const start = Math.max(0, list.indexOf(path));
+  view.scrollTop = pages[start]?.offsetTop || 0;
+  let alive = true, raf = 0, done = 0, bad = 0;
+  s.cleanup.push(() => { alive = false; cancelAnimationFrame(raf); });
+  const reads = list.map(p => fs.readFile(p).catch(() => null));
+  const resize = (pg, change) => { const before = pg.offsetHeight, above = pg.offsetTop < view.scrollTop; change(); if (above) view.scrollTop += pg.offsetHeight - before; };
+  const report = () => status.textContent = done + bad < list.length ? `载入 ${done + bad}/${list.length}` : `共 ${done} 页${bad ? `，跳过 ${bad} 张读不出的图` : ''}`;
+  (async () => {
+    for (let i = 0; i < reads.length && alive; i++) {
+      const blob = await reads[i]; if (!alive) return;
+      const pg = pages[i], skip = () => { bad++; resize(pg, () => pg.remove()); report(); };
+      if (!blob) { skip(); continue; }
+      const img = el('img', { alt: baseName(list[i]) });
+      img.onload = () => { resize(pg, () => { pg.style.aspectRatio = 'auto'; pg.textContent = ''; pg.append(img); }); done++; report(); };
+      img.onerror = skip; img.src = s.url(blob);
+    }
+  })();
+  let drag = null, v = 0;
+  view.addEventListener('pointerdown', e => { cancelAnimationFrame(raf); if (e.pointerType !== 'mouse' || e.button) return; drag = { y: e.clientY, t: performance.now() }; v = 0; view.setPointerCapture(e.pointerId); view.style.cursor = 'grabbing'; });
+  view.addEventListener('pointermove', e => { if (!drag) return; const dy = e.clientY - drag.y, t = performance.now(); view.scrollTop -= dy; v = dy / Math.max(1, t - drag.t) * 16; drag = { y: e.clientY, t }; });
+  const release = () => {
+    if (!drag) return; const idle = performance.now() - drag.t > 80; drag = null; view.style.cursor = 'grab'; if (idle) return;
+    const glide = () => { v *= .96; view.scrollTop -= v; if (Math.abs(v) > .4 && alive) raf = requestAnimationFrame(glide); }; glide();
+  };
+  view.addEventListener('pointerup', release); view.addEventListener('pointercancel', release);
+  view.addEventListener('wheel', () => cancelAnimationFrame(raf), { passive: true });
+  let x = null;
+  const leave = () => { if (!x) return; x.remove(); x = null; const r = view.scrollTop / view.scrollHeight; s.head.hidden = s.tools.hidden = false; s.root.classList.toggle('full', S.maxOpen); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); requestAnimationFrame(() => view.scrollTop = r * view.scrollHeight); };
+  const enter = () => {
+    const r = view.scrollTop / view.scrollHeight;
+    s.head.hidden = s.tools.hidden = true; s.root.classList.add('full');
+    x = el('button', { class: 'xbtn', 'aria-label': '退出全屏', html: icon('x'), onclick: leave }); s.root.append(x);
+    (s.root.requestFullscreen || s.root.webkitRequestFullscreen)?.call(s.root)?.catch?.(() => {});
+    setTimeout(() => view.scrollTop = r * view.scrollHeight, 120);
+  };
+  const onFs = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement) leave(); };
+  document.addEventListener('fullscreenchange', onFs); s.cleanup.push(() => document.removeEventListener('fullscreenchange', onFs));
+  s.tools.append(btn('full', '沉浸全屏', enter), btn('image', '单图查看', () => {
+    const mid = view.scrollTop + view.clientHeight / 2, i = pages.findIndex(p => p.isConnected && p.offsetTop + p.offsetHeight > mid);
+    viewImage(list[i < 0 ? start : i]).catch(fail);
+  }), status);
+  report();
+}
+
+/* ---------- 声音与影像 ---------- */
+async function viewMedia(path, k) {
+  const s = openSheet(baseName(path), k), list = await siblings(path, k);
+  let i = list.indexOf(path);
+  const m = el(k, { controls: true, autoplay: true, playsinline: true, style: k === 'video' ? 'width:100%;height:100%;background:#000' : 'width:min(520px,90%)' });
+  const show = async () => { s.title(baseName(list[i])); m.src = s.url(await fs.readFile(list[i])); m.play().catch(() => {}); };
+  const go = d => { i = (i + d + list.length) % list.length; show().catch(fail); };
+  m.onended = () => { if (!m.loop && i < list.length - 1) go(1); };
+  m.onerror = () => toast('浏览器无法解码这个文件');
+  s.cleanup.push(() => { m.pause(); m.removeAttribute('src'); m.load(); });
+  const speed = el('select', { onchange: e => m.playbackRate = +e.target.value }, [.5, 1, 1.25, 1.5, 2].map(v => el('option', { value: v, text: v + ' 倍速', selected: v === 1 })));
+  s.tools.append(btn('undo', '上一首', () => go(-1)), btn('redo', '下一首', () => go(1)), btn('back', '单曲循环', e => { m.loop = !m.loop; e.currentTarget.classList.toggle('on', m.loop); }), speed, btn('down', '导出', async () => download(await fs.readFile(list[i]), baseName(list[i]))));
+  if (k === 'video') s.tools.append(btn('small', '画中画', () => m.requestPictureInPicture?.().catch(() => toast('不支持画中画'))));
+  s.body.append(el('div', { class: 'fill', style: 'display:grid;place-items:center' }, m)); await show();
+}
+async function viewFont(path) {
+  const s = openSheet(baseName(path), 'pen'), name = 'f' + uid();
+  const face = new FontFace(name, await (await fs.readFile(path)).arrayBuffer()); await face.load(); document.fonts.add(face); s.cleanup.push(() => document.fonts.delete(face));
+  s.body.append(el('div', { class: 'fill', contenteditable: 'true', style: `font-family:${name};font-size:34px;padding:24px;line-height:1.7`, html: '纸上的水正在变干<br>The quick brown fox jumps over the lazy dog<br>0123456789 ！？（）' }));
+}
+
+/* ---------- 表格 ---------- */
+function parseCSV(t, sep) {
+  const rows = []; let row = [], c = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"' && !c) q = true;
+    else if (ch === sep) { row.push(c); c = ''; }
+    else if (ch === '\n') { row.push(c.replace(/\r$/, '')); rows.push(row); row = []; c = ''; }
+    else c += ch;
+  }
+  if (c || row.length) { row.push(c); rows.push(row); }
+  return rows;
+}
+async function viewTable(path, ro) {
+  const s = openSheet(baseName(path), 'table'), sep = extOf(path) === 'tsv' ? '\t' : ',';
+  const area = el('textarea', { class: 'plain', spellcheck: 'false' }); area.value = await fs.readFile(path, 'text'); area.readOnly = ro;
+  const box = el('div', { class: 'fill' }); let timer = 0, dirty = false, sortCol = -1, sortDir = 1;
+  const save = async () => { clearTimeout(timer); if (!dirty) return; dirty = false; await fs.writeFile(path, area.value, { src: 'editor' }).catch(fail); };
+  area.oninput = () => { dirty = true; clearTimeout(timer); timer = setTimeout(save, 700); };
+  s.cleanup.push(save);
+  const table = () => {
+    const [head = [], ...rows] = parseCSV(area.value, sep);
+    if (sortCol >= 0) rows.sort((a, b) => sortDir * natural(a[sortCol] || '', b[sortCol] || ''));
+    const cols = Math.max(head.length, ...rows.slice(0, 3000).map(r => r.length));
+    const sums = Array.from({ length: cols }, (_, i) => { const v = rows.map(r => r[i]).filter(x => x?.trim()); return v.length && v.every(x => !isNaN(+x)) ? num(v.reduce((a, x) => a + +x, 0)) : ''; });
+    const tr = (r, tag) => el('tr', {}, Array.from({ length: cols }, (_, i) => el(tag, { text: r[i] ?? '', onclick: tag === 'th' ? () => { sortDir = sortCol === i ? -sortDir : 1; sortCol = i; table(); } : null })));
+    box.textContent = ''; box.append(el('table', { class: 'csv' }, el('thead', {}, tr(head, 'th')), el('tbody', {}, rows.slice(0, 3000).map(r => tr(r, 'td')), sums.some(Boolean) ? el('tr', { style: 'color:var(--ochre)' }, sums.map(v => el('td', { text: v ? '合 ' + v : '' }))) : null)));
+    if (rows.length > 3000) box.append(el('p', { text: `表格视图只显示前 3000 行（共 ${rows.length} 行），文本视图是完整的` }));
+  };
+  const wrap = el('div', { class: 'fill' });
+  const tabs = [btn('table', '表格视图', () => show(0)), btn('file', '文本视图', () => show(1))];
+  const show = i => { tabs.forEach((t, j) => t.classList.toggle('on', i === j)); wrap.textContent = ''; if (i) wrap.append(area); else { table(); wrap.append(box); box.style.cssText = 'position:absolute;inset:0'; } };
+  s.tools.append(...tabs, btn('save', '保存', async () => { dirty = true; await save(); toast('已保存'); }, { disabled: ro }), btn('copy', '复制全部', () => copyText(area.value)), btn('down', '导出', () => download(new Blob([area.value], { type: mimeOf(path) }), baseName(path))));
+  s.body.append(wrap); show(0);
+}
+
+/* ---------- 代码编辑器 ---------- */
+const CM_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/';
+let cmReady = null;
+function loadCM() {
+  return cmReady || (cmReady = Promise.race([(async () => {
+    ['codemirror.min.css', 'theme/material-darker.min.css', 'addon/dialog/dialog.min.css'].forEach(f => loadCSS(CM_BASE + f));
+    await loadScript(CM_BASE + 'codemirror.min.js');
+    await Promise.all(['mode/xml/xml', 'mode/javascript/javascript', 'mode/css/css', 'mode/markdown/markdown', 'addon/selection/active-line', 'addon/search/searchcursor', 'addon/dialog/dialog'].map(f => loadScript(CM_BASE + f + '.min.js')));
+    await loadScript(CM_BASE + 'mode/htmlmixed/htmlmixed.min.js');
+    await loadScript(CM_BASE + 'addon/search/search.min.js');
+  })(), sleep(9000).then(() => { throw new Error('timeout'); })]).catch(e => { cmReady = null; throw e; }));
+}
+const LANGS = { htmlmixed: ['HTML', 'html'], css: ['CSS', 'css'], javascript: ['JavaScript', 'js'], 'application/json': ['JSON', 'json'], markdown: ['Markdown', 'md'], xml: ['XML', 'xml'], svg: ['SVG', 'svg'], 'text/plain': ['纯文本', 'txt'] };
+const langOf = p => ({ html: 'htmlmixed', htm: 'htmlmixed', css: 'css', js: 'javascript', mjs: 'javascript', json: 'application/json', md: 'markdown', markdown: 'markdown', xml: 'xml', svg: 'svg' })[extOf(p)] || 'text/plain';
+function mdToHtml(src) {
+  const inline = t => escH(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>').replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img alt="$1" src="$2">').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+  return src.split(/```/).map((part, i) => i % 2 ? `<pre>${escH(part.replace(/^.*\n/, ''))}</pre>` : part.split(/\n{2,}/).map(b => {
+    const h = b.match(/^(#{1,6})\s+(.*)$/s); if (h) return `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`;
+    if (/^\s*[-*]\s/.test(b)) return '<ul>' + b.split('\n').map(l => `<li>${inline(l.replace(/^\s*[-*]\s+/, ''))}</li>`).join('') + '</ul>';
+    if (/^>/.test(b)) return `<blockquote>${inline(b.replace(/^>\s?/gm, ''))}</blockquote>`;
+    return b.trim() ? `<p>${inline(b).replace(/\n/g, '<br>')}</p>` : '';
+  }).join('')).join('');
+}
+function previewDoc(code, lang) {
+  const wrap = h => `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{font-family:serif;padding:16px;line-height:1.8}pre{background:#f1eee6;padding:10px;white-space:pre-wrap}img{max-width:100%}</style>${h}`;
+  if (lang === 'htmlmixed') return code;
+  if (lang === 'markdown') return wrap(mdToHtml(code));
+  if (lang === 'css') return wrap(`<style>${code}</style><h1>标题</h1><p>一段用于预览样式的文字，<a href="#">链接</a>。</p><button>按钮</button><input placeholder="输入框"><ul><li>列表一</li><li>列表二</li></ul>`);
+  if (lang === 'javascript') return wrap(`<pre id="o"></pre><script>const o=document.getElementById('o');['log','warn','error','info'].forEach(k=>console[k]=(...a)=>o.textContent+=a.map(v=>typeof v==='object'?JSON.stringify(v):String(v)).join(' ')+'\\n');onerror=m=>console.error(m)<\/script><script>${code.replace(/<\/script/gi, '<\\/script')}<\/script>`);
+  if (lang === 'svg') return wrap(code);
+  if (lang === 'application/json') { try { return wrap(`<pre>${escH(JSON.stringify(JSON.parse(code), null, 2))}</pre>`); } catch (e) { return wrap(`<p style="color:#b33">JSON 有误：${escH(e.message)}</p>`); } }
+  return wrap(`<pre>${escH(code)}</pre>`);
+}
+async function openEditor(path, ro = false) {
+  const s = openSheet(baseName(path) + (ro ? '（只读：墨已干或水不够）' : ''), 'code');
+  const codePane = el('div', { class: 'pane' }, loader('正在取编辑器'));
+  s.body.append(codePane);
+  let text = await fs.readFile(path, 'text'), lang = langOf(path), cm = null, area = null, hasCM = true, timer = 0, pvTimer = 0, dirty = false, saved = '已保存';
+  try { await loadCM(); } catch (e) { hasCM = false; toast('编辑器内核没能加载，改用朴素文本框'); }
+  if (sheet !== s) return;
+  const frameEl = el('iframe', { sandbox: 'allow-scripts allow-modals allow-forms', title: '预览' }), veil = loader('预览载入中');
+  const pvPane = el('div', { class: 'pane' }, frameEl, veil), bar = el('div', { class: 'bar' }), split = el('div', { class: 'split' }, codePane, bar, pvPane);
+  const status = el('div', { class: 'status' });
+  s.body.textContent = ''; s.body.append(split, status);
+  frameEl.onload = () => { if (frameEl.srcdoc) veil.hidden = true; };
+  const get = () => cm ? cm.getValue() : area.value;
+  const set = v => { if (cm) cm.setValue(v); else { area.value = v; changed(); } };
+  const refresh = () => { clearTimeout(pvTimer); frameEl.srcdoc = previewDoc(get(), lang); };
+  const save = async () => { clearTimeout(timer); if (!dirty || ro) return; dirty = false; try { await fs.writeFile(path, get(), { src: 'editor' }); saved = '已保存'; } catch (e) { dirty = true; saved = '未能保存'; fail(e); } stat(); };
+  const stat = () => {
+    let line, col, sel, lines;
+    if (cm) { const c = cm.getCursor(); line = c.line + 1; col = c.ch + 1; sel = cm.getSelection().length; lines = cm.lineCount(); }
+    else { const b = area.value.slice(0, area.selectionStart).split('\n'); line = b.length; col = b.at(-1).length + 1; sel = area.selectionEnd - area.selectionStart; lines = area.value.split('\n').length; }
+    status.textContent = '';
+    status.append(...[`行 ${line}, 列 ${col}`, sel ? `已选 ${sel} 字符` : null, `共 ${lines} 行`, `${get().length} 字符`, LANGS[lang][0], 'UTF-8', ro ? '只读' : saved].filter(Boolean).map(t => el('span', { text: t })));
+  };
+  const changed = () => { if (!ro) { dirty = true; saved = '待保存'; clearTimeout(timer); timer = setTimeout(save, 900); } clearTimeout(pvTimer); pvTimer = setTimeout(refresh, 450); stat(); };
+  const cmMode = () => lang === 'svg' ? 'xml' : lang;
+  const build = (value, history) => {
+    codePane.textContent = '';
+    if (hasCM) {
+      const style = S.edInput === 'pc' ? 'textarea' : S.edInput === 'phone' ? 'contenteditable' : CodeMirror.defaults.inputStyle;
+      cm = CodeMirror(codePane, { value, mode: cmMode(), theme: 'material-darker', lineNumbers: true, lineWrapping: true, styleActiveLine: true, readOnly: ro, inputStyle: style, viewportMargin: style === 'contenteditable' ? Infinity : 10 });
+      if (history) cm.setHistory(history);
+      cm.on('change', changed); cm.on('cursorActivity', stat);
+      setTimeout(() => cm?.refresh(), 60);
+    } else {
+      area = el('textarea', { class: 'plain', spellcheck: 'false' }); area.value = value; area.readOnly = ro; area.oninput = changed; area.onkeyup = area.onclick = stat; codePane.append(area);
+    }
+  };
+  build(text);
+  const layout = () => {
+    const v = S.edLayout || (innerWidth < 720 ? 'tb' : 'lr');
+    split.classList.toggle('tb', v === 'tb'); codePane.hidden = v === 'preview'; pvPane.hidden = v === 'code'; bar.hidden = v === 'code' || v === 'preview';
+    codePane.style.flex = ''; setTimeout(() => cm?.refresh(), 50);
+  };
+  bar.onpointerdown = e => {
+    bar.setPointerCapture(e.pointerId); frameEl.style.pointerEvents = 'none';
+    bar.onpointermove = ev => { const r = split.getBoundingClientRect(), tb = split.classList.contains('tb'); codePane.style.flex = `0 0 ${clamp(tb ? (ev.clientY - r.top) / r.height : (ev.clientX - r.left) / r.width, .12, .88) * 100}%`; cm?.refresh(); };
+    bar.onpointerup = bar.onpointercancel = () => { bar.onpointermove = null; frameEl.style.pointerEvents = ''; };
+  };
+  const select = (opts, val, fn, label) => el('select', { title: label, onchange: e => fn(e.target.value) }, opts.map(([v, t]) => el('option', { value: v, text: t, selected: v === val })));
+  const replaceAllText = v => { if (ro) return toast('只读'); if (cm) { cm.setValue(v); } else { area.value = v; changed(); } };
+  const format = async () => {
+    if (ro) return;
+    try {
+      const src = get(), c = cm?.getCursor(), pos = area?.selectionStart; let out;
+      if (lang === 'application/json') out = JSON.stringify(JSON.parse(src), null, 2);
+      else {
+        const lib = 'https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/';
+        const [file, fn] = lang === 'css' ? ['beautify-css', 'css_beautify'] : lang === 'javascript' ? ['beautify', 'js_beautify'] : ['htmlmixed', 'xml', 'svg'].includes(lang) ? ['beautify-html', 'html_beautify'] : [null];
+        if (!file) return toast('这种语言不需要格式化');
+        if (fn === 'html_beautify') { await loadScript(lib + 'beautify.min.js'); await loadScript(lib + 'beautify-css.min.js'); }
+        await loadScript(lib + file + '.min.js'); out = window[fn](src, { indent_size: 2 });
+      }
+      replaceAllText(out); if (cm) cm.setCursor(c); else area.setSelectionRange(pos, pos);
+    } catch (e) { toast('没能格式化：' + e.message); }
+  };
+  const findReplace = async replace => {
+    if (cm) return cm.execCommand(replace ? 'replace' : 'findPersistent');
+    const q = await ask('查找', { value: '' }); if (!q) return;
+    if (replace) { const r = await ask('替换为', { value: '' }); if (r !== null) replaceAllText(area.value.split(q).join(r)); }
+    else { const i = area.value.indexOf(q, area.selectionEnd); const j = i < 0 ? area.value.indexOf(q) : i; if (j < 0) toast('没有找到'); else { area.focus(); area.setSelectionRange(j, j + q.length); } }
+  };
+  const exportName = async () => ask('导出为', { value: baseName(path).replace(/\.[^.]*$/, '') + '.' + LANGS[lang][1] });
+  s.tools.append(
+    btn('save', '保存', async () => { dirty = true; await save(); toast('已保存到 ' + dirName(path)); }),
+    btn('undo', '撤销', () => cm ? cm.undo() : document.execCommand('undo')), btn('redo', '重做', () => cm ? cm.redo() : document.execCommand('redo')),
+    select(Object.entries(LANGS).map(([k, v]) => [k, '语言: ' + v[0]]), lang, v => { lang = v; cm?.setOption('mode', cmMode()); stat(); refresh(); }, '语言'),
+    select([['lr', '布局: 左右分屏'], ['tb', '布局: 上下分屏'], ['code', '布局: 只看代码'], ['preview', '布局: 只看预览']], S.edLayout || (innerWidth < 720 ? 'tb' : 'lr'), v => { S.edLayout = v; saveSettings(); layout(); }, '布局'),
+    select([['auto', '模式: 自动'], ['pc', '模式: 电脑'], ['phone', '模式: 手机']], S.edInput || 'auto', v => { S.edInput = v; saveSettings(); if (hasCM) { const val = get(), h = cm.getHistory(); build(val, h); stat(); } }, '输入模式'),
+    btn('plus', '字号加大', () => font(1)), btn('find', '字号减小', () => font(-1)),
+    btn('pen', '格式化', format), btn('find', '查找', () => findReplace(false)), btn('cut', '替换', () => findReplace(true)),
+    btn('copy', '复制全部', () => copyText(get())), btn('x', '清空', async () => { if (await ask('清空全部内容？', { body: '可以用“撤销”找回。' })) replaceAllText(''); }),
+    btn('up', '导入', () => pickFiles(async f => { if (!f[0]) return; replaceAllText(await f[0].text()); lang = langOf(f[0].name); cm?.setOption('mode', cmMode()); stat(); refresh(); })),
+    btn('down', '导出到电脑', async () => { const n = await exportName(); if (n) download(new Blob([get()], { type: mimeOf(n) }), n); }),
+    btn('folder', '导出到纸上', async () => { const n = await exportName(); if (!n) return; try { const p = await fs.unique(home(), n); await fs.writeFile(p, get()); await layOnPaper(p); toast('已放到纸上：' + baseName(p)); } catch (e) { fail(e); } }),
+    btn('eye', '刷新预览', () => { veil.hidden = false; frameEl.srcdoc = ''; setTimeout(refresh, 30); }),
+    btn('web', '在浏览器中打开', async () => { await save(); openBrowser(path); }),
+    btn('send', '在新标签打开', () => { const u = URL.createObjectURL(new Blob([previewDoc(get(), lang)], { type: 'text/html;charset=utf-8' })); window.open(u, '_blank'); setTimeout(() => URL.revokeObjectURL(u), 60000); })
+  );
+  const font = d => { S.edFont = clamp((S.edFont || 13) + d, 10, 26); saveSettings(); s.root.style.setProperty('--cmfs', S.edFont + 'px'); cm?.refresh(); };
+  font(0);
+  const key = e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); dirty = true; save().then(() => toast('已保存到 ' + dirName(path))); } };
+  addEventListener('keydown', key);
+  s.cleanup.push(() => { removeEventListener('keydown', key); save(); clearTimeout(pvTimer); cm?.getWrapperElement().remove(); cm = null; frameEl.srcdoc = ''; });
+  layout(); refresh(); stat();
+}
+
+/* ---------- 网页浏览器 ---------- */
+async function openBrowser(start = '') {
+  const s = openSheet('网页浏览器', 'web');
+  const addr = el('input', { placeholder: '网址，或纸背里的路径（/idb/…）', style: 'flex:1 0 200px', enterkeyhint: 'go' });
+  const veil = loader('载入中'), box = el('div', { class: 'fill' }, veil);
+  let stack = [], i = -1, frameEl = null;
+  const load = async () => {
+    const u = stack[i]; addr.value = u; veil.hidden = !u; frameEl?.remove();
+    frameEl = el('iframe', { title: '网页' });
+    try {
+      if (!u) frameEl.srcdoc = '<body style="font-family:serif;background:#14171d;color:#cdd6e4;padding:30px;line-height:2"><h2>空白的一页</h2><p>输入网址后回车。许多网站禁止被嵌入显示，遇到空白请点“在新标签打开”。</p>';
+      else if (u.startsWith('/')) { frameEl.sandbox = 'allow-scripts allow-forms allow-modals allow-popups'; frameEl.src = s.url(new Blob([await fs.readFile(u)], { type: 'text/html;charset=utf-8' })); }
+      else { frameEl.sandbox = 'allow-scripts allow-same-origin allow-forms allow-popups'; frameEl.src = u; }
+    } catch (e) { fail(e); }
+    frameEl.onload = () => veil.hidden = true; box.append(frameEl);
+  };
+  const go = u => { if (!u) return; if (!u.startsWith('/') && !/^https?:\/\//i.test(u)) u = /\.\w{2,}/.test(u) ? 'https://' + u : 'https://www.bing.com/search?q=' + encodeURIComponent(u); stack = stack.slice(0, i + 1); stack.push(u); i++; load(); };
+  addr.onkeydown = e => { if (e.key === 'Enter') go(addr.value.trim()); };
+  s.tools.append(btn('undo', '后退', () => { if (i > 0) { i--; load(); } }), btn('redo', '前进', () => { if (i < stack.length - 1) { i++; load(); } }), btn('back', '刷新', load), addr, btn('send', '前往', () => go(addr.value.trim())), btn('web', '在新标签打开', () => { if (/^http/.test(stack[i])) window.open(stack[i], '_blank', 'noopener'); }));
+  s.body.append(box);
+  if (start) go(start); else { stack = ['']; i = 0; load(); }
+}
+
+/* ---------- 画板 ---------- */
+function openDraw() {
+  const s = openSheet('画一张画', 'brush');
+  const c = el('canvas', { width: 1200, height: 800, style: 'width:100%;height:100%;object-fit:contain;touch-action:none;cursor:crosshair' }), g = c.getContext('2d');
+  const blank = () => { g.fillStyle = '#efe9dc'; g.fillRect(0, 0, 1200, 800); }; blank();
+  let color = '#2b3442', size = 12, last = null; const undo = [];
+  const pos = e => { const r = c.getBoundingClientRect(), k = Math.min(r.width / 1200, r.height / 800); return [(e.clientX - r.left - (r.width - 1200 * k) / 2) / k, (e.clientY - r.top - (r.height - 800 * k) / 2) / k]; };
+  c.onpointerdown = e => { c.setPointerCapture(e.pointerId); undo.push(g.getImageData(0, 0, 1200, 800)); if (undo.length > 20) undo.shift(); last = [...pos(e), size]; };
+  c.onpointermove = e => {
+    if (!last) return; const [x, y] = pos(e), d = Math.hypot(x - last[0], y - last[1]), w = last[2] * .7 + clamp(size * (1.6 - d / 40), size * .25, size * 1.6) * (e.pointerType === 'pen' ? e.pressure * 2 : 1) * .3;
+    g.strokeStyle = color; g.lineCap = 'round'; g.lineWidth = w; g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(x, y); g.stroke(); last = [x, y, w]; sound('scratch');
+  };
+  c.onpointerup = c.onpointercancel = () => last = null;
+  [['墨', '#2b3442'], ['赭石', '#a0581f'], ['靛蓝', '#2c4a85'], ['藤黄', '#c98f0a'], ['朱砂', '#bd3620'], ['清水', 'rgba(239,233,220,.55)']].forEach(([n, v]) => s.tools.append(btn('drop', n, () => color = v, { style: v.startsWith('#') ? 'color:' + v : '' })));
+  s.tools.append(el('input', { type: 'range', min: 2, max: 60, value: size, title: '笔锋粗细', oninput: e => size = +e.target.value }), btn('undo', '撤销', () => { const d = undo.pop(); if (d) g.putImageData(d, 0, 0); }), btn('x', '换一张纸', () => { undo.push(g.getImageData(0, 0, 1200, 800)); blank(); }),
+    btn('save', '晾到纸上', () => c.toBlob(async b => { try { const p = await fs.unique(home(), '画.png'); await fs.writeFile(p, b); await layOnPaper(p); toast('画已放到纸上'); } catch (e) { fail(e); } })), btn('down', '导出', () => c.toBlob(b => download(b, '画.png'))));
+  s.body.append(el('div', { class: 'fill', style: 'overflow:hidden' }, c));
+}
+
+/* ---------- 压缩包 ---------- */
+const needZip = () => { if (!window.JSZip) throw new Error('JSZip 没能从网络加载，请联网后刷新'); };
+const gunzip = blob => { if (!window.DecompressionStream) throw new Error('此浏览器不支持解压 gzip'); return new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob(); };
+async function readTar(blob) {
+  const buf = new Uint8Array(await blob.arrayBuffer()), dec = new TextDecoder(), out = [];
+  const str = (o, n) => dec.decode(buf.subarray(o, o + n)).replace(/\0.*$/s, '');
+  let long = null, pax = {};
+  for (let o = 0; o + 512 <= buf.length;) {
+    if (!buf[o]) break;
+    const size = parseInt(str(o + 124, 12).trim() || '0', 8), type = String.fromCharCode(buf[o + 156] || 48), data = o + 512;
+    let name = str(o, 100); const pre = str(o + 345, 155); if (pre && str(o + 257, 5) === 'ustar') name = pre + '/' + name;
+    if (type === 'L') long = str(data, size);
+    else if (type === 'x') { const m = dec.decode(buf.subarray(data, data + size)).match(/\d+ path=([^\n]*)/); if (m) pax.path = m[1]; }
+    else if (type !== 'g') {
+      name = pax.path || long || name; long = null; pax = {};
+      if (type === '0' || type === '5' || type === '\0') { const bytes = buf.subarray(data, data + size); out.push({ name, dir: type === '5' || name.endsWith('/'), size, mtime: parseInt(str(o + 136, 12), 8) * 1000, get: async () => new Blob([bytes]) }); }
+    }
+    o = data + Math.ceil(size / 512) * 512;
+  }
+  return out;
+}
+async function read7z(blob, ext) {
+  const cdn = 'https://cdn.jsdelivr.net/npm/7z-wasm@1.2.0/';
+  const mod = await import(cdn + '7zz.es6.min.js');
+  const sz = await mod.default({ locateFile: () => cdn + '7zz.wasm', print() {}, printErr() {} });
+  const input = '/in.' + ext.split('.').pop();
+  sz.FS.writeFile(input, new Uint8Array(await blob.arrayBuffer())); sz.FS.mkdir('/out');
+  try { sz.callMain(['x', input, '-o/out', '-y', '-p']); } catch (e) {}
+  const out = [];
+  const walk = (dir, pre) => {
+    for (const n of sz.FS.readdir(dir)) {
+      if (n === '.' || n === '..') continue;
+      const p = dir + '/' + n, st = sz.FS.stat(p), isDir = sz.FS.isDir(st.mode);
+      out.push({ name: pre + n, dir: isDir, size: isDir ? 0 : st.size, mtime: +st.mtime, get: async () => new Blob([sz.FS.readFile(p)]) });
+      if (isDir) walk(p, pre + n + '/');
+    }
+  };
+  walk('/out', '');
+  if (!out.length) throw new Error('解不开：文件损坏、有密码或格式不支持');
+  if (out.length === 1 && out[0].name.endsWith('.tar')) return readTar(await out[0].get());
+  return out;
+}
+async function archiveEntries(path) {
+  const blob = await fs.readFile(path), e = extOf(path);
+  if (['zip', 'jar', 'epub', 'cbz', 'docx', 'xlsx', 'pptx'].includes(e)) {
+    needZip();
+    const z = await JSZip.loadAsync(blob, { decodeFileName: bytes => { try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch (_) { return new TextDecoder('gbk').decode(bytes); } } });
+    return Object.values(z.files).map(f => ({ name: f.name, dir: f.dir, size: f._data?.uncompressedSize || 0, mtime: f.date.getTime() + f.date.getTimezoneOffset() * 60000, get: () => f.async('blob') }));
+  }
+  if (e === 'tar') return readTar(blob);
+  if (e === 'tgz' || e === 'tar.gz') return readTar(await gunzip(blob));
+  if (e === 'gz') { const out = await gunzip(blob); return [{ name: baseName(path).replace(/\.gz$/i, ''), dir: false, size: out.size, mtime: (await fs.stat(path)).mtime, get: async () => out }]; }
+  return read7z(blob, e);
+}
+async function openArchive(path) {
+  const s = openSheet(baseName(path), 'zip'), box = el('div', { class: 'fill', style: 'padding:8px 14px' }, loader('正在读取压缩包'));
+  s.body.append(box);
+  let list;
+  try { list = await archiveEntries(path); } catch (e) { box.textContent = '没能打开：' + e.message; return; }
+  box.textContent = '';
+  list.slice(0, 2000).forEach(f => box.append(el('div', { class: 'row', style: 'justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0;font-size:13px;flex-wrap:nowrap' }, el('span', { style: 'word-break:break-all;flex:1', html: icon(iconFor(f.name, f.dir)) + ' ' + escH(f.name) }), el('small', { text: f.dir ? '' : fmtSize(f.size) }), el('small', { text: fmtTime(f.mtime) }))));
+  const extract = async () => {
+    const wait = loader('解压中'); s.body.append(wait);
+    try {
+      const out = await fs.unique(dirName(path), baseName(path).replace(/\.(tar\.gz|[^.]+)$/i, '') || '解压');
+      await fs.mkdir(out);
+      let n = 0; const dirs = [];
+      for (const f of list) {
+        const parts = f.name.split('/').filter(x => x && x !== '.' && x !== '..').map(x => fs.clean(x)); if (!parts.length) continue;
+        let cur = out; for (const p of parts.slice(0, -1)) { cur = join(cur, p); await fs.mkdir(cur); }
+        const target = join(cur, parts.at(-1));
+        if (f.dir) { await fs.mkdir(target); dirs.push([target, f.mtime]); }
+        else await fs.writeFile(target, new Blob([await f.get()], { type: mimeOf(target) }), { mtime: f.mtime });
+        wait.lastChild.textContent = `解压中 ${++n}/${list.length}`;
+      }
+      for (const [p, t] of dirs) await fs.setMeta(p, t);
+      closeSheet(); openLedger(out);
+    } catch (e) { fail(e); wait.remove(); }
+  };
+  s.tools.append(btn('up', '全部解压到同一处', extract), el('span', { text: `${list.length} 项`, style: 'font-size:12px' }));
+}
+async function compressZip(paths, dir) {
+  try {
+    needZip(); toast('正在压缩');
+    const zip = new JSZip(), stamp_ = t => new Date((t || Date.now()) - new Date(t || Date.now()).getTimezoneOffset() * 60000);
+    const add = async (p, name) => {
+      const st = await fs.stat(p);
+      if (st.type === 'dir') { zip.file(name + '/', null, { dir: true, date: stamp_(st.mtime), createFolders: false }); for (const c of await fs.readdir(p)) await add(c.path, name + '/' + c.name); }
+      else zip.file(name, await fs.readFile(p), { date: stamp_(st.mtime), createFolders: false });
+    };
+    for (const p of paths) await add(p, baseName(p));
+    const out = await fs.unique(dir, (paths.length === 1 ? baseName(paths[0]) : '归拢') + '.zip');
+    await fs.writeFile(out, await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' })); toast('已压缩为 ' + baseName(out));
+  } catch (e) { fail(e); }
+}
+
+/* ---------- 虚拟机（v86 版本锁定） ---------- */
+async function openVM(path) {
+  const s = openSheet('虚拟机', 'disk'), V = 'https://cdn.jsdelivr.net/npm/v86@0.5.319/build/', BIOS = 'https://cdn.jsdelivr.net/gh/copy/v86@bbb2a5b4fd44e85d902792f9b93ec3e0d42e1b0f/bios/';
+  const screenText = el('div', { style: 'white-space:pre;font:14px monospace;line-height:14px' }), canvas = el('canvas', { style: 'display:none' });
+  const screen = el('div', { id: 'screen_container', style: 'margin:auto' }, screenText, canvas);
+  const hint = el('p', { style: 'color:#aab;padding:16px', text: '选择本机的 .iso / .img / .fda / .bin 镜像启动。系统不会自动下载任何镜像。' });
+  s.body.append(el('div', { class: 'fill', style: 'background:#000;color:#ddd;display:flex;flex-direction:column' }, hint, screen));
+  let emu = null;
+  const stop = () => { if (!emu) return; const e = emu; emu = null; try { if (e.destroy) e.destroy(); else e.stop(); } catch (_) {} if (document.pointerLockElement) document.exitPointerLock(); };
+  s.cleanup.push(stop);
+  const mem = el('select', {}, [64, 128, 256, 512].map(v => el('option', { value: v, text: '内存 ' + v + ' MB', selected: v === 128 })));
+  const boot = async (blob, name) => {
+    stop(); hint.textContent = '正在载入虚拟机…';
+    try {
+      await loadScript(V + 'libv86.js');
+      const Ctor = window.V86 || window.V86Starter, e = extOf(name);
+      const opts = { wasm_path: V + 'v86.wasm', memory_size: +mem.value * 1048576, vga_memory_size: 8 * 1048576, screen_container: screen, bios: { url: BIOS + 'seabios.bin' }, vga_bios: { url: BIOS + 'vgabios.bin' }, autostart: true };
+      opts[e === 'iso' ? 'cdrom' : ['img', 'fda', 'bin'].includes(e) ? 'fda' : 'hda'] = { buffer: await blob.arrayBuffer() };
+      if (sheet !== s) return;
+      emu = new Ctor(opts); hint.textContent = name + ' · 点“锁定鼠标”后按 Esc 释放';
+    } catch (e) { hint.textContent = '启动失败：' + e.message; }
+  };
+  const lock = () => (screen.requestPointerLock?.(), canvas.focus());
+  screen.onclick = () => { if (emu && canvas.style.display !== 'none') lock(); };
+  s.tools.append(btn('up', '选择镜像启动', () => pickFiles(f => f[0] && boot(f[0], f[0].name), '.iso,.img,.fda,.bin')), mem, btn('lock', '锁定鼠标', lock), btn('full', '屏幕全屏', () => screen.requestFullscreen?.()), btn('x', '关机', () => { stop(); hint.textContent = '已关机'; }));
+  if (path) boot(await fs.readFile(path), baseName(path));
+}
+
+/* ========== 纸背：文件账册 ========== */
+const L = { cwd: '/', sel: new Set(), sort: { k: 'name', d: 1 }, q: '', global: false, clip: null, marq: true, open: new Set(['/']), items: [], token: 0, anchor: null, cache: new Map() };
+const COLS = { name: '名称', mtime: '修改日期', type: '类型', size: '大小' };
+const coarse = matchMedia('(pointer:coarse)').matches;
+const ledgerOpen = () => !!$('#ledger') && !$('#ledger').hidden;
+const label = p => p === '/' ? '全部' : p === '/idb' ? 'IndexedDB' : p === '/opfs' ? 'OPFS' : p === '/mnt' ? '挂载' : p === '/mnt/local' ? '本地文件夹' : baseName(p);
+const view = () => S.lview || 'details';
+
+function buildLedger() {
+  const search = el('input', { placeholder: '搜索名称与内容', type: 'search', oninput: e => { L.q = e.target.value.trim(); clearTimeout(L.st); L.st = setTimeout(renderList, 250); } });
+  const scope = el('select', { onchange: e => { L.global = e.target.value === '1'; renderList(); } }, el('option', { value: '0', text: '搜本纸叠' }), el('option', { value: '1', text: '全局搜索' }));
+  const vs = el('select', { onchange: e => { S.lview = e.target.value; saveSettings(); renderList(); } }, [['details', '视图: 详细列表'], ['icons', '视图: 图标'], ['columns', '视图: 分栏']].map(([v, t]) => el('option', { value: v, text: t, selected: v === view() })));
+  const tools = el('div', { class: 'tools' },
+    btn('back', '翻回正面', closeLedger, { id: 'toFront' }), btn('menu', '目录', () => $('#tree').classList.toggle('show')), btn('up', '上一层', () => goDir(dirName(L.cwd))),
+    search, scope, vs,
+    btn('folder', '新建纸叠', () => newItem(true)), btn('file', '新建文稿', () => newItem(false)),
+    btn('up', '上传', () => pickFiles(async f => { if (needWritable()) { await importFiles(f, L.cwd); renderLedger(); } })),
+    btn('paste', '粘贴', () => pasteInto(L.cwd)), btn('link', '挂载本地文件夹', () => mountLocal()),
+    coarse ? btn('plus', '手指框选: 开', e => { L.marq = !L.marq; e.currentTarget.innerHTML = icon('plus') + '手指框选: ' + (L.marq ? '开' : '关'); }) : null,
+    btn('copy', '所选操作', e => { const r = e.currentTarget.getBoundingClientRect(); L.sel.size ? itemMenu(r.left, r.bottom) : toast('先选中一些项目'); }),
+    btn('web', '浏览器', () => openBrowser()), btn('disk', '虚拟机', () => openVM()), btn('gear', '纸性', () => openSettings()));
+  const crumbs = el('div', { class: 'tools', id: 'crumbs' });
+  const list = el('div', { id: 'list', tabindex: '0' });
+  const led = el('div', { id: 'ledger', hidden: true }, tools, crumbs, el('div', { class: 'lmain' }, el('div', { id: 'tree' }), list), el('div', { class: 'status', id: 'lstat' }));
+  document.body.append(led);
+  bindList(list);
+  const front = $('#toFront');
+  front.ondragover = e => e.preventDefault();
+  front.ondrop = e => { e.preventDefault(); const d = e.dataTransfer.getData('application/x-yin'); if (d) { closeLedger(); layMany(JSON.parse(d)); } };
+}
+function openLedger(dir, select, query) {
+  if (sheet) closeSheet();
+  endSeek(); $('#ledger').hidden = false;
+  L.cwd = dir || L.cwd || '/'; L.sel = new Set(select ? [select] : []);
+  if (query) { L.q = query; L.global = true; $('#ledger input').value = query; $('#ledger select').value = '1'; }
+  renderLedger();
+}
+function closeLedger() { $('#ledger').hidden = true; drawPuddle(); paper.blots.forEach(b => { fit(b); position(b); }); }
+function goDir(p) { L.cwd = p; L.sel.clear(); L.q = ''; $('#ledger input').value = ''; $('#tree').classList.remove('show'); renderLedger(); }
+const needWritable = () => fs.resolve(L.cwd) ? true : (toast('请先进入 IndexedDB、OPFS 或某个本地文件夹'), false);
+function renderLedger() {
+  const c = $('#crumbs'); c.textContent = '';
+  let acc = '';
+  c.append(el('button', { class: 'btn', text: '全部', onclick: () => goDir('/') }));
+  for (const part of L.cwd.split('/').filter(Boolean)) { acc += '/' + part; const p = acc; c.append('›', el('button', { class: 'btn', text: label(p), onclick: () => goDir(p), 'data-dir': p })); }
+  renderTree(); renderList();
+}
+async function renderTree() {
+  const token = L.tt = (L.tt || 0) + 1, t = document.createDocumentFragment();
+  const node = (p, depth, text, ic = 'folder') => el('div', { class: 'n' + (L.cwd === p ? ' cur' : ''), 'data-dir': p, style: `padding-left:${6 + depth * 14}px`, onclick: () => goDir(p) },
+    el('span', { text: L.open.has(p) ? '▾' : '▸', style: 'width:14px;text-align:center', onclick: e => { e.stopPropagation(); L.open.has(p) ? L.open.delete(p) : L.open.add(p); renderTree(); } }), el('span', { html: icon(ic) + ' ' + escH(text) }));
+  t.append(el('h4', { text: '快速访问' }), node(home(), 0, '纸上的墨', 'brush'));
+  localList().forEach(m => t.append(node(m, 0, baseName(m), 'link')));
+  t.append(el('h4', { text: '全部位置' }));
+  const walk = async (p, depth) => {
+    t.append(node(p, depth, label(p), p === '/idb' || p === '/opfs' ? 'disk' : 'folder'));
+    if (!L.open.has(p)) return;
+    try { for (const e of (await fs.readdir(p)).filter(e => e.type === 'dir').sort((a, b) => natural(a.name, b.name))) await walk(e.path, depth + 1); } catch (e) {}
+  };
+  await walk('/', 0);
+  for (const m of pendingMounts) t.append(el('div', { class: 'n', style: 'color:var(--cinnabar)', html: icon('link') + escH('重新挂载 ' + m.name), onclick: () => mountLocal(m) }));
+  if (token !== L.tt) return;
+  $('#tree').textContent = ''; $('#tree').append(t);
+}
+async function gather() {
+  if (!L.q) return fs.readdir(L.cwd);
+  const q = L.q.toLowerCase(), out = [];
+  const roots = L.global ? Object.keys(fs.mounts) : [L.cwd];
+  for (const r of roots) await fs.walk(r, async c => {
+    let ok = c.name.toLowerCase().includes(q);
+    if (!ok && c.type === 'file' && c.size < 2e5 && ['text', 'table'].includes(kindOf(c.name))) { try { ok = (await fs.readFile(c.path, 'text')).toLowerCase().includes(q); } catch (e) {} }
+    if (ok && out.length < 500) out.push(c);
+  });
+  return out;
+}
+const sortItems = a => a.sort((x, y) => (x.type !== y.type ? (x.type === 'dir' ? -1 : 1) : 0) || L.sort.d * (L.sort.k === 'name' ? natural(x.name, y.name) : L.sort.k === 'type' ? natural(typeName(x.name, x.type === 'dir'), typeName(y.name, y.type === 'dir')) : x[L.sort.k] - y[L.sort.k]) || natural(x.name, y.name));
+async function renderList() {
+  const list = $('#list'), token = ++L.token, keep = [list.scrollLeft, list.scrollTop];
+  const slow = setTimeout(() => { list.textContent = ''; list.append(el('div', { class: 'row', style: 'padding:30px;justify-content:center' }, el('div', { class: 'spin' }), '正在读取，请稍候')); }, 180);
+  let items = [], error = null, columns = [];
+  try {
+    if (view() === 'columns' && !L.q) {
+      const parts = L.cwd.split('/').filter(Boolean), dirs = ['/']; parts.reduce((a, p) => { const n = a + '/' + p; dirs.push(n); return n; }, '');
+      for (const d of dirs) columns.push([d, sortItems(await fs.readdir(d))]);
+      items = columns.at(-1)[1];
+    } else {
+      items = await gather();
+      if (L.sort.k === 'size') for (const e of items) if (e.type === 'dir') e.size = await fs.dirSize(e.path);
+      sortItems(items);
+    }
+  } catch (e) { error = e.name === 'NotAllowedError' ? '访问权限已失效，请在左侧重新挂载' : e.message; }
+  clearTimeout(slow);
+  if (token !== L.token) return;
+  L.items = items; L.sel = new Set([...L.sel].filter(p => items.some(e => e.path === p) || columns.length));
+  L.observer?.disconnect();
+  list.textContent = '';
+  if (error) return list.append(el('p', { style: 'padding:30px', text: '读取失败：' + error }));
+  const drag = coarse ? false : 'true';
+  const item = (e, cls, ...kids) => el('div', { class: 'item ' + cls + (L.sel.has(e.path) ? ' sel' : ''), 'data-path': e.path, 'data-dir': e.type === 'dir' ? e.path : null, draggable: drag, title: L.q ? e.path : e.name }, kids);
+  const nameEl = e => el('span', { class: 'grab', html: icon(iconFor(e.name, e.type === 'dir')) + ' ' + escH(L.q ? e.path : fs.virtual(e.path) || fs.resolve(e.path)?.rel === '' ? label(e.path) : e.name) });
+  const sizeCell = (e, cell) => { if (e.type === 'file') cell.textContent = fmtSize(e.size); else { cell.textContent = '计算中'; fs.dirSize(e.path).then(n => cell.textContent = fmtSize(n)); } return cell; };
+  if (columns.length) {
+    const wrap = el('div', { class: 'cols' }, columns.map(([d, a]) => el('div', { class: 'col', 'data-dir': d }, a.map(e => { const n = item(e, '', nameEl(e)); if (L.cwd === e.path || L.cwd.startsWith(e.path + '/')) n.classList.add('sel'); return n; }))));
+    list.append(wrap); list.scrollLeft = list.scrollWidth;
+  } else if (view() === 'icons') {
+    L.observer = new IntersectionObserver(es => es.forEach(async en => {
+      if (!en.isIntersecting) return; L.observer.unobserve(en.target);
+      try { const u = URL.createObjectURL(await fs.readFile(en.target.dataset.thumb)); en.target.textContent = ''; en.target.append(el('img', { src: u, draggable: 'false', alt: '', onload: () => URL.revokeObjectURL(u) })); } catch (e) {}
+    }), { root: list });
+    const g = el('div', { class: 'grid' }, items.map(e => {
+      const pic = el('div', { class: 'pic', html: icon(iconFor(e.name, e.type === 'dir')) });
+      if (e.type === 'file' && kindOf(e.name) === 'image') { pic.dataset.thumb = e.path; L.observer.observe(pic); }
+      return item(e, 'gi', pic, el('div', { class: 'grab', text: fs.resolve(e.path)?.rel === '' || fs.virtual(e.path) ? label(e.path) : e.name }));
+    }));
+    list.append(g);
+  } else {
+    const order = S.colOrder || ['name', 'mtime', 'type', 'size'];
+    const W = { name: innerWidth < 720 ? 190 : 260, mtime: 150, type: 110, size: 90, ...S.colW };
+    const cellsOf = k => [...list.querySelectorAll(`[data-col="${k}"]`)];
+    const head = el('div', { class: 'hdr' }, order.map(k => {
+      const h = el('div', { 'data-col': k, draggable: coarse ? false : 'true', style: `width:${W[k]}px`, text: COLS[k] + (L.sort.k === k ? (L.sort.d > 0 ? ' ▲' : ' ▼') : '') });
+      const grip = el('i');
+      h.onclick = e => { if (e.target === grip) return; L.sort = { k, d: L.sort.k === k ? -L.sort.d : 1 }; renderList(); };
+      h.ondragstart = e => { e.dataTransfer.setData('application/x-col', k); };
+      h.ondragover = e => e.preventDefault();
+      h.ondrop = e => { e.preventDefault(); e.stopPropagation(); const from = e.dataTransfer.getData('application/x-col'); if (!from || from === k) return; const o = order.filter(x => x !== from); o.splice(order.indexOf(k), 0, from); S.colOrder = o; saveSettings(); renderList(); };
+      grip.onpointerdown = e => {
+        e.preventDefault(); e.stopPropagation(); h.draggable = false; grip.setPointerCapture(e.pointerId);
+        const x = e.clientX, w = h.offsetWidth;
+        grip.onpointermove = ev => { W[k] = clamp(w + ev.clientX - x, 56, 800); cellsOf(k).forEach(c => c.style.width = W[k] + 'px'); };
+        grip.onpointerup = grip.onpointercancel = () => { grip.onpointermove = null; h.draggable = !coarse; S.colW = W; saveSettings(); };
+      };
+      h.append(grip); return h;
+    }));
+    list.append(head, ...items.map(e => item(e, 'lr', order.map(k => {
+      const cell = el('div', { 'data-col': k, style: `width:${W[k]}px` });
+      if (k === 'name') cell.append(nameEl(e)); else if (k === 'mtime') cell.textContent = fmtTime(e.mtime); else if (k === 'type') cell.textContent = typeName(e.name, e.type === 'dir'); else sizeCell(e, cell);
+      return cell;
+    }))));
+  }
+  if (!items.length && !columns.length) list.append(el('p', { style: 'padding:30px;opacity:.6', text: L.q ? '没有匹配的项目' : '这里还是白纸。拖文件进来，或点“上传”' }));
+  [list.scrollLeft, list.scrollTop] = columns.length ? [list.scrollWidth, keep[1]] : keep;
+  ledgerStatus();
+}
+function ledgerStatus() {
+  const size = L.items.filter(e => L.sel.has(e.path)).reduce((n, e) => n + e.size, 0);
+  $('#lstat').textContent = `${L.items.length} 项${L.sel.size ? ` · 已选 ${L.sel.size} 项 ${size ? fmtSize(size) : ''}` : ''}${L.clip ? ` · 剪贴 ${L.clip.paths.length} 项` : ''}`;
+}
+const paintSel = () => { $('#list').querySelectorAll('.item').forEach(n => n.classList.toggle('sel', L.sel.has(n.dataset.path))); ledgerStatus(); };
+async function activate(p) {
+  const st = await fs.stat(p); if (!st) return toast('项目已不存在');
+  if (st.type === 'dir') goDir(p); else openPath(p);
+}
+function bindList(list) {
+  const xy = e => { const t = e.touches?.[0] || e.changedTouches?.[0] || e; return [t.clientX, t.clientY]; };
+  let cleanup = null, suppress = false;
+  function marquee(e, touch) {
+    cleanup?.();
+    const box = e.target.closest('.col') || list, [sx, sy] = xy(e), r0 = box.getBoundingClientRect();
+    const ax = sx - r0.left + box.scrollLeft, ay = sy - r0.top + box.scrollTop;
+    const base = e.ctrlKey || e.metaKey ? new Set(L.sel) : new Set();
+    const rects = [...box.querySelectorAll('.item')].map(n => { const r = n.getBoundingClientRect(); return [n.dataset.path, r.left - r0.left + box.scrollLeft, r.top - r0.top + box.scrollTop, r.width, r.height]; });
+    const m = el('div', { class: 'marquee', hidden: true }); box.style.position = 'relative'; box.append(m);
+    let cx = sx, cy = sy, on = false, raf = 0;
+    const update = () => {
+      const r = box.getBoundingClientRect(), x = clamp(cx - r.left + box.scrollLeft, 0, box.scrollWidth), y = clamp(cy - r.top + box.scrollTop, 0, box.scrollHeight);
+      const l = Math.min(x, ax), t = Math.min(y, ay), w = Math.abs(x - ax), h = Math.abs(y - ay);
+      Object.assign(m.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' });
+      L.sel = new Set(base); for (const [p, ix, iy, iw, ih] of rects) if (ix < l + w && ix + iw > l && iy < t + h && iy + ih > t) L.sel.add(p);
+      paintSel();
+    };
+    const auto = () => {
+      const r = box.getBoundingClientRect(), v = (p, a, b) => p < a + 40 ? -(a + 40 - p) / 3 : p > b - 40 ? (p - b + 40) / 3 : 0;
+      const dx = v(cx, r.left, r.right), dy = v(cy, r.top, r.bottom);
+      if (on && (dx || dy)) { box.scrollLeft += dx; box.scrollTop += dy; update(); }
+      raf = requestAnimationFrame(auto);
+    };
+    const move = ev => {
+      [cx, cy] = xy(ev);
+      if (!on && Math.hypot(cx - sx, cy - sy) < 5) return;
+      on = true; m.hidden = false; ev.preventDefault(); update();
+    };
+    const end = () => { cleanup(); if (!on && !base.size) { L.sel.clear(); paintSel(); } suppress = on; setTimeout(() => suppress = false, 50); };
+    const events = touch ? [['touchmove', move], ['touchend', end], ['touchcancel', end]] : [['mousemove', move], ['mouseup', end]];
+    events.forEach(([n, f]) => document.addEventListener(n, f, { passive: false })); raf = requestAnimationFrame(auto);
+    cleanup = () => { events.forEach(([n, f]) => document.removeEventListener(n, f)); cancelAnimationFrame(raf); m.remove(); cleanup = null; };
+  }
+  list.addEventListener('mousedown', e => {
+    const n = e.target.closest('.item');
+    if (n) { preload(n.dataset.path); return; }
+    if (e.button || coarse || e.target.closest('.hdr')) return;
+    const r = list.getBoundingClientRect(); if (e.clientX - r.left > list.clientWidth || e.clientY - r.top > list.clientHeight) return;
+    e.preventDefault(); list.focus({ preventScroll: true }); marquee(e, false);
+  });
+  /* 触摸：名称区域拖动为移动，空白处拖动为框选 */
+  list.addEventListener('touchstart', e => {
+    if (e.touches.length > 1) return cleanup?.();
+    const n = e.target.closest('.item');
+    if (!n) { if (L.marq && !e.target.closest('.hdr')) marquee(e, true); return; }
+    if (!e.target.closest('.grab')) return;
+    const [sx, sy] = xy(e), p = n.dataset.path; let ghost = null, over = null;
+    const move = ev => {
+      const [x, y] = xy(ev); if (!ghost && Math.hypot(x - sx, y - sy) < 12) return;
+      ev.preventDefault();
+      if (!ghost) { if (!L.sel.has(p)) { L.sel = new Set([p]); paintSel(); } ghost = el('div', { class: 'ghost', text: `移动 ${L.sel.size} 项` }); document.body.append(ghost); }
+      ghost.style.left = x + 12 + 'px'; ghost.style.top = y - 34 + 'px';
+      over?.classList.remove('over'); over = document.elementFromPoint(x, y)?.closest('[data-dir],#toFront'); over?.classList.add('over');
+    };
+    const end = ev => {
+      document.removeEventListener('touchmove', move); document.removeEventListener('touchend', end); document.removeEventListener('touchcancel', end);
+      if (!ghost) return;
+      ghost.remove(); over?.classList.remove('over'); suppress = true; setTimeout(() => suppress = false, 400);
+      if (ev.type !== 'touchend' || !over) return;
+      if (over.id === 'toFront') { const a = [...L.sel]; closeLedger(); layMany(a); } else transfer([...L.sel], over.dataset.dir, true);
+    };
+    document.addEventListener('touchmove', move, { passive: false }); document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
+  }, { passive: true });
+  list.addEventListener('click', e => {
+    if (suppress || e.target.closest('.hdr')) return;
+    const n = e.target.closest('.item'); if (!n) return;
+    const p = n.dataset.path;
+    if (e.ctrlKey || e.metaKey) { L.sel.has(p) ? L.sel.delete(p) : L.sel.add(p); paintSel(); }
+    else if (e.shiftKey && L.anchor) { const a = L.items.map(x => x.path), [i, j] = [a.indexOf(L.anchor), a.indexOf(p)].sort((x, y) => x - y); L.sel = new Set(a.slice(Math.max(i, 0), j + 1)); paintSel(); return; }
+    else { L.sel = new Set([p]); paintSel(); if (view() === 'columns' && n.dataset.dir) goDir(p); else if (S.click === 'single') activate(p); }
+    L.anchor = p;
+  });
+  list.addEventListener('dblclick', e => { const n = e.target.closest('.item'); if (n && S.click === 'double') activate(n.dataset.path); });
+  list.addEventListener('contextmenu', e => {
+    e.preventDefault(); cleanup?.();
+    const n = e.target.closest('.item');
+    if (n) { if (!L.sel.has(n.dataset.path)) { L.sel = new Set([n.dataset.path]); paintSel(); } itemMenu(e.clientX, e.clientY); }
+    else blankMenu(e.clientX, e.clientY);
+  });
+  list.addEventListener('mouseover', e => { const n = e.target.closest('.item'); if (n) preload(n.dataset.path); });
+  list.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    if (mod && k === 'a') L.sel = new Set(L.items.map(x => x.path));
+    else if (mod && (k === 'c' || k === 'x')) L.clip = { paths: [...L.sel], cut: k === 'x' };
+    else if (mod && k === 'v') pasteInto(L.cwd);
+    else if (k === 'delete') removeSel();
+    else if (k === 'f2') renameSel();
+    else if (k === 'enter' && L.sel.size) activate([...L.sel][0]);
+    else if (k === 'backspace') goDir(dirName(L.cwd));
+    else return;
+    e.preventDefault(); paintSel();
+  });
+  /* 原生拖放（鼠标） */
+  async function preload(p) {
+    if (coarse || L.cache.has(p)) return; L.cache.set(p, null);
+    try {
+      const st = await fs.stat(p); if (st.type !== 'file' || st.size > 6e7) return L.cache.delete(p);
+      const file = new File([await fs.readFile(p)], baseName(p), { type: mimeOf(p), lastModified: st.mtime });
+      L.cache.set(p, { file, url: URL.createObjectURL(file) });
+    } catch (e) { L.cache.delete(p); }
+  }
+  list.addEventListener('dragstart', e => {
+    const n = e.target.closest?.('.item'); if (!n) return;
+    cleanup?.();
+    const p = n.dataset.path; if (!L.sel.has(p)) { L.sel = new Set([p]); paintSel(); }
+    const dt = e.dataTransfer; dt.effectAllowed = 'copyMove';
+    dt.setData('application/x-yin', JSON.stringify([...L.sel]));
+    const c = L.sel.size === 1 && L.cache.get(p);
+    if (c) { try { dt.items.add(c.file); } catch (_) {} dt.setData('DownloadURL', `${mimeOf(p)}:${baseName(p)}:${c.url}`); }
+  });
+  list.addEventListener('dragend', () => { const old = [...L.cache.values()]; L.cache.clear(); setTimeout(() => old.forEach(c => c && URL.revokeObjectURL(c.url)), 6000); });
+  const led = $('#ledger');
+  led.addEventListener('dragover', e => {
+    if (e.dataTransfer.types.includes('application/x-col')) return;
+    e.preventDefault(); led.querySelectorAll('.over').forEach(n => n.classList.remove('over'));
+    e.target.closest?.('[data-dir]')?.classList.add('over');
+  });
+  led.addEventListener('dragleave', e => e.target.closest?.('.over')?.classList.remove('over'));
+  led.addEventListener('drop', async e => {
+    if (e.target.closest('#toFront')) return;
+    e.preventDefault(); led.querySelectorAll('.over').forEach(n => n.classList.remove('over'));
+    const dest = e.target.closest('[data-dir]')?.dataset.dir || L.cwd;
+    const own = e.dataTransfer.getData('application/x-yin');
+    if (own) return transfer(JSON.parse(own), dest, !(e.ctrlKey || e.altKey));
+    const incoming = collectDrop(e.dataTransfer);
+    if (!fs.resolve(dest)) return toast('这里不能放文件，请进入某个存储位置');
+    const files = await incoming; if (files.length) { toast('正在导入'); await importFiles(files, dest); renderLedger(); }
+  });
+}
+async function transfer(paths, dest, move) {
+  if (!fs.resolve(dest)) return toast('这里不能放文件');
+  let n = 0;
+  for (const p of paths) {
+    if (p === dest || (move && dirName(p) === dest)) continue;
+    try {
+      const to = await fs.unique(dest, baseName(p));
+      if (move) await fs.rename(p, to); else await fs.copy(p, to);
+      n++;
+    } catch (e) { fail(e); }
+  }
+  if (n) { toast(`${move ? '移动' : '复制'}了 ${n} 项，修改日期原样保留`); L.sel.clear(); }
+  if (ledgerOpen()) renderLedger();
+}
+async function pasteInto(dir) {
+  if (!L.clip) return toast('剪贴板是空的');
+  await transfer(L.clip.paths, dir, L.clip.cut); if (L.clip.cut) L.clip = null; ledgerStatus();
+}
+async function newItem(isDir) {
+  if (!needWritable()) return;
+  const name = await ask(isDir ? '新纸叠的名字' : '新文稿的名字', { value: isDir ? '新纸叠' : '新文稿.txt' }); if (!name) return;
+  try { const p = await fs.unique(L.cwd, name); if (isDir) await fs.mkdir(p); else await fs.writeFile(p, ''); L.sel = new Set([p]); renderLedger(); } catch (e) { fail(e); }
+}
+async function renameSel() {
+  const p = [...L.sel][0]; if (!p) return;
+  if (!fs.resolve(p)?.rel) return toast('挂载点不能重命名');
+  const name = await ask('重命名', { value: baseName(p) }); if (!name || name === baseName(p)) return;
+  try { const to = join(dirName(p), fs.clean(name)); await fs.rename(p, to); L.sel = new Set([to]); renderLedger(); } catch (e) { fail(e); }
+}
+async function removeSel() {
+  const paths = [...L.sel].filter(p => fs.resolve(p)?.rel); if (!paths.length) return;
+  if (!await ask(`冲净这 ${paths.length} 项？`, { ok: '冲净', body: paths.some(p => p.startsWith('/mnt/')) ? '其中有电脑上的真实文件，删除后无法从回收站找回。' : '删除后无法找回。纸上对应的墨会变成皱痕。' })) return;
+  for (const p of paths) await fs.remove(p).catch(fail);
+  L.sel.clear(); renderLedger();
+}
+async function exportSel() {
+  const paths = [...L.sel];
+  try {
+    if (paths.length === 1 && (await fs.stat(paths[0])).type === 'file') return download(await fs.readFile(paths[0]), baseName(paths[0]));
+    needZip(); const zip = new JSZip();
+    const add = async (p, name) => { const st = await fs.stat(p), date = new Date((st.mtime || Date.now()) - new Date(st.mtime || Date.now()).getTimezoneOffset() * 60000); if (st.type === 'dir') { zip.file(name + '/', null, { dir: true, date, createFolders: false }); for (const c of await fs.readdir(p)) await add(c.path, name + '/' + c.name); } else zip.file(name, await fs.readFile(p), { date, createFolders: false }); };
+    for (const p of paths) await add(p, baseName(p));
+    download(await zip.generateAsync({ type: 'blob' }), '导出.zip');
+  } catch (e) { fail(e); }
+}
+async function itemMenu(x, y) {
+  const paths = [...L.sel], p = paths[0], st = await fs.stat(p), one = paths.length === 1, dir = st?.type === 'dir', k = kindOf(p), mountPoint = p.startsWith('/mnt/local/') && !fs.resolve(p)?.rel;
+  menu(x, y, [
+    one && ['eye', '打开', () => activate(p)],
+    one && !dir && ['code', '用代码编辑器打开', () => openPath(p, 'text')],
+    one && ['htm', 'html'].includes(extOf(p)) && ['web', '在网页浏览器中打开', () => openBrowser(p)],
+    one && k === 'image' && ['image', '图片查看器', () => viewImage(p).catch(fail)],
+    one && k === 'image' && ['menu', '条漫阅读', () => openManga(p).catch(fail)],
+    ['brush', '铺到纸上', () => { closeLedger(); layMany(paths); }],
+    '-',
+    ['copy', '复制', () => { L.clip = { paths, cut: false }; ledgerStatus(); }],
+    ['cut', '剪切', () => { L.clip = { paths, cut: true }; ledgerStatus(); }],
+    one && dir && ['paste', '粘贴到里面', () => pasteInto(p), !!L.clip],
+    one && !mountPoint && ['pen', '重命名', renameSel],
+    !mountPoint && ['x', '冲净（删除）', removeSel],
+    mountPoint && ['link', '卸载（不删除文件）', () => unmount(p)],
+    '-',
+    ['down', '导出到电脑', exportSel],
+    ['zip', '压缩为 ZIP', async () => { const d = fs.resolve(L.cwd) ? L.cwd : home(); await compressZip(paths, d); renderLedger(); }],
+    one && k === 'archive' && ['up', '查看与解压', () => openArchive(p).catch(fail)],
+    one && ['find', '属性', async () => ask(baseName(p), { cancel: null, pre: `位置  ${p}\n类型  ${typeName(p, dir)}\n大小  ${fmtSize(dir ? await fs.dirSize(p) : st.size)}\n修改  ${fmtTime(st.mtime)}` })]
+  ]);
+}
+function blankMenu(x, y) {
+  menu(x, y, [
+    ['back', '刷新', renderLedger], ['folder', '新建纸叠', () => newItem(true)], ['file', '新建文稿', () => newItem(false)],
+    ['up', '上传文件', () => pickFiles(async f => { if (needWritable()) { await importFiles(f, L.cwd); renderLedger(); } })],
+    ['paste', '粘贴', () => pasteInto(L.cwd), !!L.clip], ['link', '挂载本地文件夹', () => mountLocal()],
+    ['full', document.fullscreenElement ? '退出全屏' : '全屏', toggleFull]
+  ]);
+}
+let refreshTimer = 0;
+fs.on(ev => { if (!ledgerOpen()) return; clearTimeout(refreshTimer); refreshTimer = setTimeout(() => ledgerOpen() && (ev.type === 'mount' ? renderLedger() : (renderTree(), renderList())), 250); });
+
+/* ========== 纸性（设置） ========== */
+function applySettings() {
+  document.body.className = `t-${S.theme} ic-${S.icons}`;
+  const st = document.body.style; st.setProperty('--r', S.radius + 'px'); st.setProperty('--fs', S.fs);
+  if (S.ink) st.setProperty('--ink', S.ink); else st.removeProperty('--ink');
+  if (S.ink) st.setProperty('--text', `rgb(${S.ink})`); else st.removeProperty('--text');
+  readColors(); drawPaper(); renderRack(); drawPuddle();
+  paper.blots.forEach(b => { applyState(b); fit(b); position(b); });
+}
+async function loadWallpaper() {
+  wallImg = null;
+  if (S.wallpaper) { try { wallImg = await createImageBitmap(await kvGet('wallpaper')); } catch (e) {} }
+  drawPaper();
+}
+async function openSettings() {
+  if (ledgerOpen()) closeLedger();
+  const s = openSheet('纸性', 'gear'), box = el('div', { class: 'fill', style: 'padding:16px' }); s.tools.hidden = true; s.body.append(box);
+  const set = (k, v, redraw = true) => { S[k] = v; saveSettings(); applySettings(); if (redraw) draw(); };
+  const card = (title, ...kids) => el('div', { class: 'card' }, el('h3', { text: title }), kids);
+  const line = (name, ...kids) => el('div', { class: 'row', style: 'margin:8px 0' }, el('span', { text: name, style: 'min-width:108px;font-size:13px' }), kids);
+  const choice = (k, opts) => opts.map(([v, t]) => el('button', { class: 'btn' + (S[k] === v ? ' on' : ''), text: t, onclick: () => set(k, v) }));
+  const swatches = (k, opts) => el('div', { class: 'row' }, opts.map(([v, t, html, style]) => el('button', { class: 'sw' + (S[k] === v ? ' on' : ''), onclick: () => set(k, v) }, el('div', { class: 'pv', style: style || 'background:rgba(var(--ink),.06)', html }), t)));
+  const range = (k, min, max, step, unit) => { const out = el('small', { text: S[k] + unit }); return [el('input', { type: 'range', min, max, step, value: S[k], style: 'flex:1;max-width:260px', oninput: e => { out.textContent = e.target.value + unit; set(k, +e.target.value, false); } }), out]; };
+  const draw = () => {
+    const y = box.scrollTop; box.textContent = '';
+    const ink = c => `<span style="width:44px;height:30px;border-radius:48% 52% 45% 55%;background:${c};filter:blur(1px)"></span>`;
+    box.append(
+      card('纸与墨',
+        swatches('theme', [['cotton', '棉纸（浅）', ink('rgba(43,52,66,.75)'), 'background:#e6dfcf'], ['night', '夜纸（深）', ink('rgba(178,192,214,.75)'), 'background:#14171d'], ['cyan', '蓝晒纸', ink('rgba(12,52,78,.75)'), 'background:#cfdbe0'], ['hemp', '灰麻纸', ink('rgba(28,29,30,.75)'), 'background:#bdb8ac']]),
+        line('墨色', choice('ink', [['', '随纸'], ...(S.theme === 'night' ? [['205,196,180', '骨灰'], ['150,205,200', '青磷']] : [['28,28,30', '松烟'], ['40,48,96', '铁胆'], ['74,46,36', '栗壳']])])),
+        line('自定纸面', btn('up', '上传图片作纸', () => pickFiles(async f => { if (!f[0]) return; try { await createImageBitmap(f[0]); await kvSet('wallpaper', f[0]); S.wallpaper = true; saveSettings(); await loadWallpaper(); toast('纸面已换'); } catch (e) { fail(e); } }, 'image/*')), S.wallpaper ? btn('x', '撤下图片', () => { S.wallpaper = false; saveSettings(); loadWallpaper(); draw(); }) : null),
+        line('重抄一张纸', btn('back', '换一套纤维纹理', () => { fiber = { a: Math.random() * Math.PI, seed: Math.random() * 1e9 | 0 }; localStorage.setItem('yin.fiber', JSON.stringify(fiber)); drawPaper(); }))),
+      card('笔法（图标风格）', swatches('icons', ['line', 'blot', 'carve'].map((v, i) => [v, ['游丝', '积墨', '刻痕'][i], ['brush', 'folder', 'drop'].map(n => `<svg class="i" viewBox="0 0 24 24" style="${['', 'fill:currentColor;fill-opacity:.2;stroke-width:2.2', 'stroke-width:1.1;stroke-linecap:butt;stroke-linejoin:miter'][i]}"><path d="${ICONS[n]}"/></svg>`).join('')])),
+        line('边角', range('radius', 0, 22, 1, 'px')), line('墨字大小', range('fs', .85, 1.4, .05, ' 倍'))),
+      card('笔架',
+        line('显示笔架', choice('rack', [[true, '显示'], [false, '隐藏']]), el('small', { text: '隐藏后用右键或长按菜单' })),
+        swatches('rackPos', [['bottom', '下', 'bottom:4px;left:25%;width:50%;height:8px'], ['top', '上', 'top:4px;left:25%;width:50%;height:8px'], ['left', '左', 'left:4px;top:20%;height:60%;width:8px'], ['right', '右', 'right:4px;top:20%;height:60%;width:8px']].map(([v, t, css]) => [v, t, `<i style="position:absolute;${css};background:currentColor;border-radius:4px"></i>`])),
+        line('样式', choice('rackStyle', [['tray', '托盘'], ['bare', '悬空'], ['mini', '只留图形']])),
+        line('笔架上的物件', ['吹干', '赭石', '靛蓝', '藤黄', '朱砂', '寻墨', '纸背', '更多'].map(n => { const off = (S.hidden || []).includes(n); return el('button', { class: 'btn' + (off ? '' : ' on'), text: n, onclick: () => set('hidden', off ? S.hidden.filter(x => x !== n) : [...(S.hidden || []), n]) }); }))),
+      card('水与时间',
+        line('干燥时长', range('drySec', 20, 600, 10, ' 秒')), line('杯中水量', range('cup', 2, 8, .5, ' 处')),
+        line('清水滩', choice('puddle', [[true, '显示'], [false, '隐藏']])), line('滩水起于', range('dayStart', 0, 12, 1, ' 点')), line('滩水尽于', range('dayEnd', 13, 24, 1, ' 点')),
+        line('时间格式', choice('h12', [[true, '12 小时'], [false, '24 小时']])), line('声音', range('sound', 0, 1, .1, ''))),
+      card('习惯',
+        line('打开文件', choice('click', [['single', '单击'], ['double', '双击']])),
+        line('展读页铺满', choice('maxOpen', [[false, '关（默认）'], [true, '开']]), el('small', { text: '开启后新展开的页直接铺满，随时可点“还原”' })),
+        line('图片默认用', choice('imgOpen', [['manga', '条漫阅读器'], ['viewer', '图片查看器']])),
+        line('新墨存放于', choice('store', fs.mounts['/opfs'] ? [['opfs', 'OPFS'], ['idb', 'IndexedDB']] : [['idb', 'IndexedDB']])))
+    );
+    const usage = el('div', { class: 'card' }, el('h3', { text: '存储占用' }), el('div', { class: 'row' }, el('div', { class: 'spin' }), '正在清点'));
+    const mounts = card('本地文件夹', localList().map(m => line(baseName(m), btn('folder', '查看', () => { closeSheet(); openLedger(m); }), btn('x', '卸载', async () => { await unmount(m); draw(); }))), pendingMounts.map(m => line(m.name, btn('link', '重新挂载', async () => { await mountLocal(m); draw(); }))), btn('link', '挂载新的文件夹', async () => { await mountLocal(); draw(); }));
+    const reset = card('重置', el('p', { style: 'font-size:13px;margin-bottom:8px', text: '清除纸面、OPFS、IndexedDB 与所有设置。已挂载的本地文件夹里的文件不会被动到。' }), btn('drop', '整张纸泡进水里（一键重置）', resetAll, { style: 'color:var(--cinnabar)' }));
+    box.append(usage, mounts, reset); box.scrollTop = y; measure(usage);
+  };
+  async function measure(card_) {
+    const kinds = {}, files = [], per = {};
+    for (const m of Object.keys(fs.mounts).filter(m => !m.startsWith('/mnt'))) {
+      per[m] = 0;
+      try { await fs.walk(m, c => { if (c.type !== 'file') return; const k = ({ image: '图像', audio: '声音', video: '影像', text: '文稿', table: '文稿', archive: '压缩包' })[kindOf(c.name)] || '其他'; kinds[k] = (kinds[k] || 0) + c.size; per[m] += c.size; files.push(c); }); } catch (e) {}
+    }
+    const est = await navigator.storage?.estimate?.().catch(() => null) || {}, total = Object.values(kinds).reduce((a, b) => a + b, 0);
+    const colors = { 图像: 'var(--indigo)', 声音: 'var(--gamboge)', 影像: 'var(--cinnabar)', 文稿: 'rgb(var(--ink))', 压缩包: 'var(--ochre)', 其他: '#888' };
+    const bar = (parts, max) => el('div', { class: 'usebar' }, parts.map(([v, c, t]) => el('div', { title: t, style: `width:${v / (max || 1) * 100}%;background:${c};min-width:${v ? 2 : 0}px` })));
+    card_.textContent = '';
+    card_.append(el('h3', { text: '存储占用' }),
+      el('p', { style: 'font-size:13px', text: `浏览器配额 ${est.quota ? fmtSize(est.quota) : '未知'} · 本站已用 ${fmtSize(est.usage || 0)} · 可用 ${est.quota ? fmtSize(est.quota - est.usage) : '未知'}` }),
+      bar([[est.usage || 0, 'var(--text)', '已用']], est.quota),
+      el('p', { style: 'font-size:13px;margin:12px 0 4px', text: `文件合计 ${fmtSize(total)}，按种类` }),
+      bar(Object.entries(kinds).map(([k, v]) => [v, colors[k], k + ' ' + fmtSize(v)]), total),
+      el('div', { class: 'row', style: 'font-size:12px;margin-top:6px' }, Object.entries(kinds).map(([k, v]) => el('span', { html: `<i style="display:inline-block;width:10px;height:10px;background:${colors[k]}"></i> ${k} ${fmtSize(v)}` }))),
+      ...Object.entries(per).map(([m, v]) => line(label(m), el('span', { text: fmtSize(v), style: 'font-size:13px;min-width:80px' }), btn('folder', '进去看看', () => { closeSheet(); openLedger(m); }))),
+      el('p', { style: 'font-size:13px;margin-top:10px', text: files.length ? '最占地方的几件' : '' }),
+      ...files.sort((a, b) => b.size - a.size).slice(0, 6).map(f => el('div', { class: 'row', style: 'font-size:12px;justify-content:space-between;cursor:pointer;padding:3px 0', onclick: () => { closeSheet(); openLedger(dirName(f.path), f.path); } }, el('span', { text: f.path }), el('span', { text: fmtSize(f.size) }))));
+  }
+  draw();
+}
+async function resetAll() {
+  if (!await ask('确定重置整张纸？', { ok: '全部清除', body: '所有墨迹和虚拟文件都会消失，无法恢复。' })) return;
+  resetting = true; clearTimeout(persistTimer); paper.blots.forEach(b => clearTimeout(b.timer));
+  try {
+    const root = fs.mounts['/opfs']?.root;
+    if (root) { const names = []; for await (const n of root.keys()) names.push(n); for (const n of names) await root.removeEntry(n, { recursive: true }); }
+    if (DB) { DB.close(); await req(indexedDB.deleteDatabase('yin-paper')); }
+  } catch (e) { console.error(e); }
+  try { localStorage.clear(); document.cookie = 'yinset=;max-age=0'; } catch (e) {}
+  location.reload();
+}
+
+/* ========== 铺纸 ========== */
+let resizeTimer = 0;
+addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { drawPaper(); gInk = sizeCanvas(cInk); gFx = sizeCanvas(cFx); paper.blots.forEach(b => { if (b.el) { fit(b); position(b); } }); }, 120); });
+function welcome() {
+  const narrow = innerWidth < 720;
+  const add = (x, y, o) => { const b = makeBlot({ x, y, ...o }); paper.blots.push(b); mount(b); if (b.text) scheduleSave(b); return b; };
+  add(narrow ? .04 : .08, narrow ? .09 : .14, { w: Math.min(330, innerWidth - 32), dens: .9, text: '这是一张纸，一切都在变干。\n停手，墨就自己晾干，也就存好了。\n\n点空白处打字落墨；拖笔扫过干墨可唤醒它；按住右键是吸水纸。' });
+  add(narrow ? .05 : .46, narrow ? .43 : .2, { m: 0, pig: ['ochre'], text: '上月预算\n场地 1200*3\n印刷 860\n合计' });
+  add(narrow ? .12 : .62, narrow ? .64 : .58, { m: 0, pig: ['gamboge'], text: '周三要交方案' });
+}
+async function boot() {
+  buildLedger();
+  gInk = sizeCanvas(cInk); gFx = sizeCanvas(cFx);
+  applySettings();
+  try { await initFS(); L.cwd = home(); } catch (e) { fail(e); }
+  await loadWallpaper();
+  try { if (!(await loadPaper())) welcome(); } catch (e) { fail(e); }
+  applySettings();
+  lastTick = Date.now(); setInterval(tick, 250); tick(); drawPuddle(); checkDue();
+  requestAnimationFrame(frame);
+  if (pendingMounts.length) droplet('本地文件夹待挂载', null), toast(`上次挂载的 ${pendingMounts.map(m => m.name).join('、')} 需要重新授权：翻到纸背，点左侧红字或下方按钮`, 7000),
+    ask('重新挂载本地文件夹？', { body: '浏览器要求每次打开后重新授权：' + pendingMounts.map(m => m.name).join('、'), ok: '重新挂载', cancel: '稍后' }).then(async ok => { if (ok) for (const m of [...pendingMounts]) await mountLocal(m); });
+  document.fonts?.ready.then(() => paper.blots.forEach(b => { fit(b); position(b); }));
+}
+boot();
+</script>
+</body>
+</html>
