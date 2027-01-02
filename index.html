@@ -251,7 +251,8 @@
         background: var(--tx4)
       }
 
-      .src.live i {
+      .src.live i,
+      .src.mirror i {
         background: var(--ok);
         box-shadow: 0 0 0 3px rgba(74, 222, 128, .15)
       }
@@ -803,7 +804,7 @@
       }
 
       .opt.on {
-        background: var(--collab-grad, color-mix(in srgb, var(--c, var(--ac)) 12%, transparent));
+        background: color-mix(in srgb, var(--c, var(--ac)) 12%, transparent);
         color: var(--tx);
         border-color: color-mix(in srgb, var(--c, var(--ac)) 35%, transparent)
       }
@@ -850,7 +851,7 @@
       .ch.on {
         color: var(--c, var(--ac));
         border-color: var(--c, var(--ac));
-        background: var(--collab-grad, color-mix(in srgb, var(--c, var(--ac)) 12%, transparent))
+        background: color-mix(in srgb, var(--c, var(--ac)) 12%, transparent)
       }
 
       .ch small {
@@ -924,7 +925,7 @@
         padding: 0 5px 0 10px;
         border-radius: 99px;
         font-size: 12px;
-        background: var(--collab-grad, color-mix(in srgb, var(--c, var(--ac)) 12%, transparent));
+        background: color-mix(in srgb, var(--c, var(--ac)) 12%, transparent);
         color: var(--c, var(--ac));
         border: 1px solid color-mix(in srgb, var(--c, var(--ac)) 30%, transparent)
       }
@@ -2415,7 +2416,7 @@
         box-shadow: none !important;
       }
 
-      /* ===== 经典旧版外观（副仓库仅保留这一版：青蓝霓虹与大卡片） ===== */
+      /* ===== 可切换外观：经典主题复刻 5780c8b 旧版美学；新版主题保留现有设计 ===== */
       .card .legacy-date{display:none}
       :root[data-skin="classic"] {
         --bg:#0a0a0f;--bg1:#0a0a0f;--bg2:#12121a;--bg3:#1a1a28;--bg4:#222236;
@@ -2535,9 +2536,9 @@
       }
       :root[data-skin="classic"] .card .top{min-height:28px;padding-right:0}
       :root[data-skin="classic"] .card .legacy-date{display:block;position:static;margin-left:auto;align-self:center;font-size:11px;line-height:1.4;color:var(--tx4);white-space:nowrap}
-      :root[data-skin="classic"] .card .dense-date,:root[data-skin="classic"] .card .date-sep{display:none}
+      :root[data-skin="classic"] .card .modern-date,:root[data-skin="classic"] .card .date-sep{display:none}
       :root[data-skin="classic"] .grid.dense .card .legacy-date{display:none}
-      :root[data-skin="classic"] .grid.dense .card .dense-date,:root[data-skin="classic"] .grid.dense .card .date-sep{display:inline}
+      :root[data-skin="classic"] .grid.dense .card .modern-date,:root[data-skin="classic"] .grid.dense .card .date-sep{display:inline}
       :root[data-skin="classic"] .badge{padding:4px 10px;border-radius:4px;font-size:11px;font-weight:500;letter-spacing:.5px}
       /* 经典卡片模型标签：沿用旧入口的尺寸、字体与各模型原始配色。 */
       :root[data-skin="classic"] .card .badge{display:block;max-width:none;overflow:visible;text-overflow:clip;font-family:var(--mono);font-size:11px;font-weight:500;line-height:1.6;padding:4px 10px;border-radius:4px;letter-spacing:.5px;white-space:nowrap}
@@ -2550,12 +2551,12 @@
       :root[data-skin="classic"] .card[data-vendor="glm"] .badge{background:rgba(107,114,128,.12);color:#9ca3af;border:1px solid rgba(107,114,128,.25)}
       :root[data-skin="classic"] .card[data-vendor="collab"] .badge{background:var(--collab-grad,rgba(45,212,191,.15));color:var(--collab-mix,#2dd4bf);border:1px solid color-mix(in srgb,var(--collab-mix,#2dd4bf) 38%,transparent);border-image:var(--collab-border,linear-gradient(rgba(45,212,191,.25),rgba(45,212,191,.25))) 1}
       .badge .collab-gt{-webkit-background-clip:text;background-clip:text;color:transparent}
+      :root[data-skin="classic"] .card[data-vendor="seed"] .badge{background:rgba(165,105,255,.15);color:#A569FF;border:1px solid rgba(165,105,255,.25)}
+      :root[data-skin="classic"] .card[data-vendor="mai"] .badge{background:rgba(95,78,65,.15);color:#5f4e41;border:1px solid rgba(95,78,65,.25)}
       :root[data-skin="classic"] .card[data-vendor="kimi"] .badge{background:rgba(23,131,255,.15);color:#1783ff;border:1px solid rgba(23,131,255,.25)}
       :root[data-skin="classic"] .card[data-vendor="mimo"] .badge{background:rgba(255,105,0,.15);color:#ff8a33;border:1px solid rgba(255,105,0,.32)}
       :root[data-skin="classic"] .card[data-vendor="hy"] .badge{background:rgba(168,223,244,.15);color:#a8dff4;border:1px solid rgba(168,223,244,.25)}
       :root[data-skin="classic"] .card[data-vendor="minimax"] .badge{background:rgba(255,55,99,.15);color:#ff3763;border:1px solid rgba(255,55,99,.25)}
-      :root[data-skin="classic"] .card[data-vendor="seed"] .badge{background:rgba(165,105,255,.15);color:#A569FF;border:1px solid rgba(165,105,255,.25)}
-      :root[data-skin="classic"] .card[data-vendor="mai"] .badge{background:rgba(95,78,65,.15);color:#5f4e41;border:1px solid rgba(95,78,65,.25)}
       :root[data-skin="classic"] .card[data-vendor="unknown"] .badge{background:rgba(184,164,212,.15);color:#b8a4d4;border:1px solid rgba(184,164,212,.25)}
       :root[data-skin="classic"] .card h3{margin:16px 0 6px;font-size:18px;font-weight:700;line-height:1.3;letter-spacing:0;background:linear-gradient(135deg,var(--tx),var(--tx2));-webkit-background-clip:text;background-clip:text;color:transparent}
       :root[data-skin="classic"] .card .sub{font-size:12px;color:var(--tx3)}
@@ -2584,6 +2585,16 @@
       .settings-section{padding:18px 0;border-bottom:1px solid var(--ln)}
       .settings-section-head h3{margin:0;font-size:14px}
       .settings-section-head p,.settings-note{margin:5px 0 12px;color:var(--tx3);font-size:12px;line-height:1.55}
+      .skin-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .skin-choice{position:relative;display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;padding:11px;border:1px solid var(--ln2);border-radius:12px;background:var(--bg2);cursor:pointer;transition:border-color .18s,background .18s}
+      .skin-choice:hover{border-color:var(--ac)}
+      .skin-choice:has(input:checked){border-color:var(--ac);background:var(--acbg);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 28%,transparent)}
+      .skin-choice input{position:absolute;opacity:0;pointer-events:none}
+      .skin-swatch{height:42px;border-radius:8px;border:1px solid var(--ln2);padding:5px;display:flex;align-items:center;gap:4px;overflow:hidden}
+      .skin-swatch i{height:22px;flex:1;border-radius:4px}
+      .classic-swatch{background:#0a0a0f}.classic-swatch i:nth-child(1){background:#00e5ff}.classic-swatch i:nth-child(2){background:#7c3aed}.classic-swatch i:nth-child(3){background:#2a2a40}
+      .modern-swatch{background:#07080c}.modern-swatch i:nth-child(1){background:#22d3ee}.modern-swatch i:nth-child(2){background:#818cf8}.modern-swatch i:nth-child(3){background:#1e2330}
+      .skin-choice-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.skin-choice-copy b{font-size:13px}.skin-choice-copy small{font-size:11px;color:var(--tx3);line-height:1.4}
       .settings-toggle-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--ln);border-radius:11px;background:var(--bg2);cursor:pointer}
       .settings-toggle-row>span{display:flex;flex-direction:column;gap:3px;flex:1}.settings-toggle-row b{font-size:13px}.settings-toggle-row small{font-size:11.5px;color:var(--tx3)}
       .settings-toggle-row input{position:absolute;opacity:0;pointer-events:none}
@@ -2616,6 +2627,7 @@
         .settings-overlay{padding:10px;align-items:end}
         .settings-dialog{max-height:92vh;border-radius:16px 16px 10px 10px}
         .settings-head{padding:16px 18px 13px}.settings-body{padding:0 18px 18px}
+        .skin-picker{grid-template-columns:1fr}
         :root[data-skin="classic"] .hd{padding:24px 20px 20px;align-items:flex-start}
         :root[data-skin="classic"] .wrap{grid-template-columns:1fr;padding:18px 20px 52px}
         :root[data-skin="classic"] .tbi{padding:12px 20px}
@@ -2627,7 +2639,7 @@
         :root[data-skin="classic"] .card{min-height:174px;padding:19px}
       }
 
-      /* ===== 卡片快捷按钮布局修复（继承自主仓库） ===== */
+      /* ===== 卡片快捷按钮布局修复 ===== */
       /* 按钮参与顶栏的正常弹性排版：模型标签 → 快捷按钮 → 日期，不再绝对定位或覆盖时间。 */
       .card .top {
         align-items: center;
@@ -2687,6 +2699,18 @@
       }
 
       :root[data-card-tools="on"] .card .top .tools + .legacy-date {
+        margin-left: 0;
+      }
+
+      /* 新版主题的卡片较窄：按钮在标签下方单独占一行并右对齐，避免挤占模型标签文字。 */
+      :root[data-skin="modern"][data-card-tools="on"] .card .top {
+        flex-wrap: wrap;
+        row-gap: 6px;
+      }
+
+      :root[data-skin="modern"][data-card-tools="on"] .card .top .tools {
+        flex: 0 0 100%;
+        justify-content: flex-end;
         margin-left: 0;
       }
     </style>
@@ -2773,9 +2797,10 @@
             <div class="settings-section-head"><h3>作品清单</h3><p>启动时自动同步 GitHub 仓库中的作品清单，也可手动重新同步。</p></div>
             <div class="settings-sync-actions">
               <button class="btn pri" id="syncNewNow" type="button">立即同步作品</button>
+              <button class="btn sm ghost" id="clearCacheBtn" type="button" title="清除本站的全部本地数据（清单、统计、上传时间、收藏、对比、最近浏览、外观与筛选设置），恢复默认并重新同步">清除缓存</button>
               <span class="settings-sync-count" id="settingsSyncCount"></span>
             </div>
-            <p class="settings-note">限流或离线时，将使用内嵌清单及可用缓存；同步状态显示在此处。</p>
+            <p class="settings-note">限流、离线或 GitHub API 被拦截时，会自动改用备用镜像 / 同源清单 / 内嵌清单与可用缓存；同步状态显示在此处。</p>
             <div class="settings-sync-message" id="syncNotice" data-kind="info">
               <span class="sync-notice-mark" aria-hidden="true">i</span>
               <span class="sync-notice-text" id="syncNoticeText" role="status" aria-live="polite">正在准备自动同步作品清单。</span>
@@ -2909,15 +2934,17 @@
       'use strict';
       /* ================= 配置 ================= */
       const FULL = true;
-      // [文件名, 字节数, GitHub 提交时间(秒), 已确认顺序号, 是否跨厂商排序]；用于离线/限流时兜底。
+      // [文件名, 字节数, GitHub 提交时间(秒), 已确认顺序号, 是否跨厂商排序]；历史时间保留既有来源。
       const SNAP = [
-        ["Claude Sonnet 5.5 High x Claude Sonnet 5.5 High 作品 2026.12.3 潜影 Latent v2.1.19.2 特殊提示词.html", 295418, 1796300532, null],
+        ["Gemini 4 Hydrogen High x Claude Sonnet 5.6 作品 2026.12.30 经纬 TENSIO v2.1.19.3 特殊提示词.html", 177923, 1798601770, null],
+        ["Claude Sonnet 5.6 x Claude Sonnet 5.6 作品 2026.12.30 洇 v2.1.19.3 特殊提示词.html", 172461, 1798601530, null],
         ["Claude Sonnet 5.6 x Gemini 4 Hydrogen High 作品 2026.12.30 Internet Explorer 特殊提示词.html", 66193, 1798597801, null],
-        ["DeepSeek V4.1 Flash Max x Claude Sonnet 5.5 High 作品 2026.12.3 褶壤 Foldsoil v2.1.19.2 特殊提示词.html", 213204, 1796300610, null],
         ["GPT-6.3 Astra Medium 作品 2026.12.19 栖境 OS v2.1.19.2 特殊提示词.html", 86851, 1797665756, null],
+        ["DeepSeek V4.1 Flash Max x Claude Sonnet 5.5 High 作品 2026.12.3 褶壤 Foldsoil v2.1.19.2 特殊提示词.html", 213204, 1796300610, null],
+        ["Qwen 3.8 27B x Claude Sonnet 5.5 High x 未知模型 作品 2026.12.3 织潮 WeaveTide v2.1.19.2 特殊提示词.html", 300132, 1796300610, null],
         ["Gemini 3.8 Flash High x Claude Sonnet 5.5 High 作品 2026.12.3 ORBITA 时空引力场系统 v2.1.19.2 特殊提示词.html", 257199, 1796300550, null],
+        ["Claude Sonnet 5.5 High x Claude Sonnet 5.5 High 作品 2026.12.3 潜影 Latent v2.1.19.2 特殊提示词.html", 295418, 1796300532, null],
         ["MiMo v2.6 Pro 作品 2026.11.08 铆钉 OS v2.1.19.2.html", 272934, 1794152352, null],
-        ["Qwen 3.8 27B x Claude Sonnet 5.5 High x 未知模型 作品 2026.12.3 织潮 WeaveTide v2.1.19.2 特殊提示词.html", 300132, 1796300610, null]
       ];
       const SNAPMAP = new Map(SNAP.map(x => [x[0], x]));
       const CFG = (() => {
@@ -2951,6 +2978,11 @@
         set(k, v) {
           try {
             localStorage.setItem(LSP + k, JSON.stringify(v));
+          } catch (e) {}
+        },
+        del(k) {
+          try {
+            localStorage.removeItem(LSP + k);
           } catch (e) {}
         }
       };
@@ -3135,6 +3167,7 @@
         return k === 'collab' ? collabMixColor(allCollabColors()) : vc(k);
       }
 
+
       /* ================= 文件名解析 ================= */
       // 「模型 作品 YYYY.MM.DD 名称 v版本.html」——新作品只要按这个规则命名即可自动出现
       const RE_FILE = /^(.+?) 作品 (\d{4})\.(\d{1,2})\.(\d{1,2}) (.+?)\.html$/;
@@ -3283,7 +3316,7 @@
         clay: 'auto',
         col: {}
       }, LS.get('pref', {}));
-      PREF.skin = 'classic'; // 副仓库只保留经典旧版（兼容以前存过的旧缓存）
+      if (!['classic', 'modern'].includes(PREF.skin)) PREF.skin = 'classic';
       const savePref = () => LS.set('pref', PREF);
       const favRaw = LS.get('fav', []);
       let FAV = new Set((Array.isArray(favRaw) ? favRaw : []).map(f => f));
@@ -3357,6 +3390,7 @@
         family: '<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
         win: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',
         tab: '<path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+        src: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
         star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
         cmp: '<rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/>',
         x: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -3435,13 +3469,14 @@
         el.querySelector('span').textContent = label;
         el.title = (why ? why + '\n' : '') + ({
           live: '已从 GitHub API 实时读取仓库文件清单',
+          mirror: '已从备用镜像读取仓库文件清单（GitHub API 不可用或被拦截时）',
           cache: '临时使用浏览器清单缓存，并补入当前入口内嵌快照；缓存可能未经过本次网络确认',
           off: 'GitHub API/站点不可用，使用当前内嵌快照与可用缓存；不会因为空缓存而把快照清空',
           check: 'GitHub API 暂不可用。已合并入口快照与本地缓存并向站点逐项核对：HTTP 404 才移除，网络/服务器错误保留为未确认。快照和缓存之外的新文件需等 API 恢复后发现',
           busy: '正在同步；下方会显示阶段和逐项进度',
           snap: '使用此入口内嵌的当前作品清单'
         } [state] || '');
-        setSettingsStatus((why ? why + '。' : '') + label, state === 'off' || state === 'check' ? 'error' : state === 'live' ? 'success' : 'info');
+        setSettingsStatus((why ? why + '。' : '') + label, state === 'off' || state === 'check' ? 'error' : state === 'live' || state === 'mirror' ? 'success' : 'info');
       }
       let SYNCING = false,
         SYNC_UI_TIMER = 0;
@@ -3502,6 +3537,100 @@
         box.hidden = false;
         $('#syncNoticeRetry').hidden = false;
       }
+      function fetchWithTimeout(url, opts = {}, ms = 8000) {
+        if (typeof AbortController === 'undefined') return fetch(url, opts);
+        const c = new AbortController();
+        const t = setTimeout(() => c.abort(), ms);
+        return fetch(url, Object.assign({}, opts, {
+          signal: c.signal
+        })).finally(() => clearTimeout(t));
+      }
+      function normalizeFileItems(arr) {
+        const out = [];
+        for (const it of Array.isArray(arr) ? arr : []) {
+          if (!it) continue;
+          let f, s, u;
+          if (Array.isArray(it)) { f = it[0]; s = it[1]; u = it[2]; }
+          else if (typeof it === 'string') f = it;
+          else { f = it.path || it.name || it.filename; s = it.size; u = it.time ?? it.u; }
+          if (typeof f === 'string' && !f.includes('/') && RE_FILE.test(f))
+            out.push([f, typeof s === 'number' ? s : null, typeof u === 'number' ? u : null]);
+        }
+        return out;
+      }
+      function mergeSnap(list) {
+        if (!HOME) return list;
+        const m = new Map();
+        for (const r of SNAP) m.set(r[0], [r[0], r[1] ?? null, r[2] ?? null]);
+        for (const x of list) {
+          const prev = m.get(x[0]);
+          m.set(x[0], [x[0], typeof x[1] === 'number' ? x[1] : (prev ? prev[1] : null),
+            (prev && prev[2] != null) ? prev[2] : (x[2] ?? null)]);
+        }
+        return [...m.values()];
+      }
+      function xhrGet(url, ms = 10000) {
+        return new Promise((resolve, reject) => {
+          try {
+            const x = new XMLHttpRequest();
+            x.open('GET', url, true);
+            x.timeout = ms;
+            x.onload = () => {
+              const text = x.responseText;
+              resolve({
+                ok: x.status >= 200 && x.status < 300,
+                status: x.status,
+                headers: { get: n => x.getResponseHeader(n) },
+                json: async () => JSON.parse(text),
+                text: async () => text
+              });
+            };
+            x.onerror = () => reject(new Error('XHR 网络错误'));
+            x.ontimeout = () => reject(new Error('XHR 超时'));
+            x.send();
+          } catch (e) { reject(e); }
+        });
+      }
+      // GitHub API 被拦截 / 限流 / 连不上时的备用数据源：只读 CORS 镜像 + 同源/公有 CDN 的 works.json。
+      async function fetchMirrorList() {
+        const minCount = HOME ? Math.max(1, Math.floor(SNAP.length * 0.5)) : 1;
+        try {
+          const r = await fetchWithTimeout(
+            `https://ungh.cc/repos/${encodeURIComponent(CFG.owner)}/${encodeURIComponent(CFG.repo)}/files/main`, {
+              cache: 'no-store',
+              credentials: 'omit'
+            }, 9000);
+          if (r.ok) {
+            const j = await r.json();
+            const raw = normalizeFileItems(j && j.files);
+            if (raw.length >= minCount) return { list: mergeSnap(raw), source: 'ungh.cc' };
+          }
+        } catch (e) {
+          console.warn('备用镜像 ungh.cc 不可用', e);
+        }
+        const stamp = Date.now();
+        const jsonUrls = [];
+        if (SAME_ORIGIN) jsonUrls.push(['works.json', `works.json?_=${stamp}`]);
+        jsonUrls.push(['jsDelivr', `https://cdn.jsdelivr.net/gh/${encodeURIComponent(CFG.owner)}/${encodeURIComponent(CFG.repo)}@main/works.json?_=${stamp}`]);
+        for (const [name, url] of jsonUrls) {
+          try {
+            const r = await fetchWithTimeout(url, {
+              cache: 'no-store',
+              credentials: 'omit'
+            }, 5000);
+            if (r.ok) {
+              const j = await r.json();
+              const arr = Array.isArray(j) ? j : (j && (j.files || j.list)) || [];
+              const raw = normalizeFileItems(arr);
+              if (raw.length >= minCount) return { list: mergeSnap(raw), source: name };
+            }
+          } catch (e) {
+            console.warn(`备用清单源 ${name} 不可用`, e);
+          }
+        }
+        return null;
+      }
+
       async function syncTree(force) {
         const cache = LS.get('tree', null);
         if (SYNCING) return;
@@ -3522,85 +3651,136 @@
         paintSyncProgress('正在请求 GitHub 仓库目录…');
         let limitResetAt = 0;
         try {
-          const h = {
-            Accept: 'application/vnd.github+json'
-          };
-          if (cache && cache.etag && !force) h['If-None-Match'] = cache.etag;
-          let r;
-          try {
-            r = await fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/git/trees/HEAD?recursive=1`, {
-              headers: h,
-              cache: 'no-store'
-            });
-          } catch (e) {
-            API_ERR = '连不上 GitHub API（离线、网络或代理拦截）';
-            throw e;
-          }
-          if (!r.ok && r.status !== 304) {
-            const rem = r.headers.get('X-RateLimit-Remaining');
-            const rsHeader = +r.headers.get('X-RateLimit-Reset');
-            const retryAfterRaw = r.headers.get('Retry-After');
-            const retryAfterSeconds = Number(retryAfterRaw);
-            const retryAfterAt = retryAfterRaw ?
-              (Number.isFinite(retryAfterSeconds) ? Date.now() / 1000 + retryAfterSeconds : Date.parse(
-                retryAfterRaw) / 1000) :
-              0;
-            let apiMessage = '';
+          const down = LS.get('apiDown', null);
+          const skipApi = !force && down && typeof down.at === 'number' && Date.now() - down.at < 10 * 60e3;
+          if (skipApi) {
+            API_ERR = 'GitHub API 近期连接失败';
+          } else {
             try {
-              apiMessage = (await r.clone().json()).message || '';
-            } catch (e) {}
-            const limited = r.status === 429 || (r.status === 403 &&
-              (rem === '0' || /rate.?limit|secondary rate limit|abuse detection/i.test(apiMessage)));
-            if (limited) {
-              const rs = rsHeader || (retryAfterAt > 0 ? retryAfterAt : 0);
-              limitResetAt = rs ? rs * 1000 : 0;
-              const t = limitResetAt ? new Date(limitResetAt) : null;
-              API_ERR =
-                `GitHub API 额度已用尽（未认证请求通常按共享出口 IP 每小时 60 次计数）${t ? `，预计 ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')} 重置` : ''}`;
-            } else if (r.status === 404) API_ERR = `GitHub 上找不到仓库 ${CFG.owner}/${CFG.repo}（HTTP 404，仓库名不对或是私有仓库）`;
-            else API_ERR = `GitHub API 返回 HTTP ${r.status}${apiMessage ? `：${apiMessage}` : ''}`;
-            throw new Error(API_ERR);
+              const h = {
+                Accept: 'application/vnd.github+json'
+              };
+              if (cache && cache.etag && !force) h['If-None-Match'] = cache.etag;
+              const treeUrl = `https://api.github.com/repos/${CFG.owner}/${CFG.repo}/git/trees/HEAD?recursive=1`;
+              let r;
+              try {
+                r = await fetchWithTimeout(treeUrl, {
+                  headers: h,
+                  cache: 'no-store'
+                }, 10000);
+              } catch (e1) {
+                // 兼容：有些浏览器/拦截环境对带自定义头、条件请求或 no-store 的 fetch 不友好，
+                // 依次再试「无自定义头、默认缓存的简单 GET」和「XMLHttpRequest 简单 GET」。
+                const plainUrl = treeUrl + (treeUrl.includes('?') ? '&' : '?') + '_=' + Date.now();
+                try {
+                  r = await fetchWithTimeout(plainUrl, {
+                    credentials: 'omit',
+                    referrerPolicy: 'no-referrer'
+                  }, 10000);
+                } catch (e2) {
+                  try {
+                    r = await xhrGet(plainUrl, 10000);
+                  } catch (e3) {
+                    API_ERR = '连不上 GitHub API（离线、网络或代理拦截）';
+                    throw e3;
+                  }
+                }
+              }
+              if (!r.ok && r.status !== 304) {
+                const rem = r.headers.get('X-RateLimit-Remaining');
+                const rsHeader = +r.headers.get('X-RateLimit-Reset');
+                const retryAfterRaw = r.headers.get('Retry-After');
+                const retryAfterSeconds = Number(retryAfterRaw);
+                const retryAfterAt = retryAfterRaw ?
+                  (Number.isFinite(retryAfterSeconds) ? Date.now() / 1000 + retryAfterSeconds : Date.parse(
+                    retryAfterRaw) / 1000) :
+                  0;
+                let apiMessage = '';
+                try {
+                  apiMessage = (await r.clone().json()).message || '';
+                } catch (e) {}
+                const limited = r.status === 429 || (r.status === 403 &&
+                  (rem === '0' || /rate.?limit|secondary rate limit|abuse detection/i.test(apiMessage)));
+                if (limited) {
+                  const rs = rsHeader || (retryAfterAt > 0 ? retryAfterAt : 0);
+                  limitResetAt = rs ? rs * 1000 : 0;
+                  const t = limitResetAt ? new Date(limitResetAt) : null;
+                  API_ERR =
+                    `GitHub API 额度已用尽（未认证请求通常按共享出口 IP 每小时 60 次计数）${t ? `，预计 ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')} 重置` : ''}`;
+                } else if (r.status === 404) API_ERR = `GitHub 上找不到仓库 ${CFG.owner}/${CFG.repo}（HTTP 404，仓库名不对或是私有仓库）`;
+                else API_ERR = `GitHub API 返回 HTTP ${r.status}${apiMessage ? `：${apiMessage}` : ''}`;
+                throw new Error(API_ERR);
+              }
+              API_ERR = '';
+              LIST_STATE = 'ok';
+              if (r.status === 304 && cache) {
+                LS.del('apiDown');
+                cache.at = Date.now();
+                LS.set('tree', cache);
+                setWorks(cache.list, 'live', `GitHub 已确认 · ${cache.list.length} 件`);
+                render();
+                fillUploadTimes();
+                return;
+              }
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              const j = await r.json();
+              const list = (j.tree || []).filter(t => t.type === 'blob' && !t.path.includes('/') && RE_FILE.test(t.path))
+                .map(t => [t.path, t.size]);
+              LS.del('apiDown');
+              if (!list.length) {
+                LIST_STATE = 'empty';
+                LS.set('tree', {
+                  etag: r.headers.get('ETag'),
+                  at: Date.now(),
+                  list
+                });
+                setWorks([], 'live', 'GitHub 实时 · 0 件');
+                render();
+                return;
+              }
+              LS.set('tree', {
+                etag: r.headers.get('ETag'),
+                at: Date.now(),
+                list
+              });
+              const before = new Set(W.map(w => w.file));
+              setWorks(list, 'live', `GitHub 实时 · ${list.length} 件`);
+              const added = list.filter(x => !before.has(x[0])).length;
+              if (added && before.size) toast(`同步完成：发现 ${added} 件新作品`);
+              render();
+              fillUploadTimes();
+              return;
+            } catch (e) {
+              if (!API_ERR) API_ERR = `GitHub API 同步失败${e?.message ? `：${e.message}` : ''}`;
+              console.warn('GitHub 同步失败', e);
+              if (!/额度已用尽|rate.?limit/i.test(API_ERR))
+                LS.set('apiDown', { at: Date.now(), why: String(API_ERR).slice(0, 120) });
+            }
           }
-          API_ERR = '';
-          LIST_STATE = 'ok';
-          if (r.status === 304 && cache) {
-            cache.at = Date.now();
-            LS.set('tree', cache);
-            setWorks(cache.list, 'live', `GitHub 已确认 · ${cache.list.length} 件`);
+          // GitHub API 不可用：再尝试备用镜像 / 同源清单，避免只能退回逐项 HEAD 核对。
+          setSrc('busy', '尝试备用镜像…');
+          paintSyncProgress('GitHub API 不可用，尝试备用镜像…');
+          let got = null;
+          try {
+            got = await fetchMirrorList();
+          } catch (e) { console.warn('备用镜像同步失败', e); }
+          if (got && got.list && got.list.length) {
+            API_ERR = '';
+            LIST_STATE = 'ok';
+            const before = new Set(W.map(w => w.file));
+            LS.set('tree', { etag: null, at: Date.now(), list: got.list, src: got.source });
+            setWorks(got.list, 'mirror', `镜像同步 · ${got.list.length} 件`);
+            setSettingsStatus(`GitHub API 不可用或被拦截，已改用备用源（${got.source}）同步 · ${got.list.length} 件`, 'success');
+            const added = got.list.filter(x => !before.has(x[0])).length;
+            if (added && before.size) toast(`镜像同步完成：发现 ${added} 件新作品`);
             render();
-            fillUploadTimes();
             return;
           }
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          const j = await r.json();
-          const list = (j.tree || []).filter(t => t.type === 'blob' && !t.path.includes('/') && RE_FILE.test(t.path))
-            .map(t => [t.path, t.size]);
-          if (!list.length) {
-            LIST_STATE = 'empty';
-            LS.set('tree', {
-              etag: r.headers.get('ETag'),
-              at: Date.now(),
-              list
-            });
-            setWorks([], 'live', 'GitHub 实时 · 0 件');
-            render();
-            return;
-          }
-          LS.set('tree', {
-            etag: r.headers.get('ETag'),
-            at: Date.now(),
-            list
-          });
-          const before = new Set(W.map(w => w.file));
-          setWorks(list, 'live', `GitHub 实时 · ${list.length} 件`);
-          const added = list.filter(x => !before.has(x[0])).length;
-          if (added && before.size) toast(`同步完成：发现 ${added} 件新作品`);
-          render();
-          fillUploadTimes();
+          await fallbackList(cache, force);
         } catch (e) {
-          if (!API_ERR) API_ERR = `GitHub API 同步失败${e?.message ? `：${e.message}` : ''}`;
-          console.warn('GitHub 同步失败', e);
-          await fallbackList(cache);
+          if (!API_ERR) API_ERR = `作品清单同步失败${e?.message ? `：${e.message}` : ''}`;
+          console.warn('同步失败', e);
+          await fallbackList(cache, force);
         } finally {
           SYNCING = false;
           $('#src').removeAttribute('aria-busy');
@@ -3609,8 +3789,32 @@
           finishSyncProgress(`同步结束 · ${$('#src').querySelector('span').textContent}`);
         }
       }
+      // 清除本站全部本地数据（含收藏、对比、最近浏览、外观与筛选设置），恢复默认并重新加载同步。
+      function clearCacheAndResync() {
+        if (SYNCING) { toast('正在同步，请稍后再清除缓存'); return; }
+        let removed = 0;
+        try {
+          for (let i = localStorage.length - 1; i >= 0; i--) {
+            const k = localStorage.key(i);
+            if (!k) continue;
+            if (k.startsWith(LSP) || k === 'evo.pref') { localStorage.removeItem(k); removed++; }
+          }
+        } catch (e) {}
+        try {
+          for (let i = sessionStorage.length - 1; i >= 0; i--) {
+            const k = sessionStorage.key(i);
+            if (k && (k.startsWith(LSP) || k === 'evo.pref')) sessionStorage.removeItem(k);
+          }
+        } catch (e) {}
+        try {
+          if (window.caches && caches.keys)
+            caches.keys().then(ks => ks.forEach(k => { if (/evo|evowebos/i.test(k)) caches.delete(k); })).catch(() => {});
+        } catch (e) {}
+        try { sessionStorage.setItem('evoResetNotice', '1'); } catch (e) {}
+        try { location.reload(); } catch (e) {}
+      }
       // API 不可用时，以入口当前快照 + 仓库专属缓存为候选清单。
-      async function fallbackList(cache) {
+      async function fallbackList(cache, force) {
         const cand = new Map();
         const add = (f, s, u) => {
           if (typeof f !== 'string' || !RE_FILE.test(f) || f.includes('/')) return;
@@ -3620,7 +3824,9 @@
         if (HOME)
           for (const row of SNAP) cand.set(row[0], row); // 快照覆盖缓存中的旧大小/时间，并补齐漏项
         let list = [...cand.values()];
-        if (SAME_ORIGIN && list.length) {
+        const verified = LS.get('verified', null);
+        const skipVerify = !force && verified && typeof verified.at === 'number' && Date.now() - verified.at < 12 * 3600e3;
+        if (SAME_ORIGIN && list.length && !skipVerify) {
           setSrc('busy', `核对 0/${list.length}`);
           paintSyncProgress('逐项核对站点文件', 0, list.length);
           const ok = new Array(list.length).fill(null);
@@ -3657,17 +3863,19 @@
             return;
           }
           list = list.filter((x, k) => ok[k] !== false);
+          LS.set('verified', { at: Date.now() });
           if (list.length) LS.set('tree', {
             etag: null,
             at: Date.now(),
             list
           });
         }
-        const state = SAME_ORIGIN ? 'check' : 'off';
+        const checked = SAME_ORIGIN && !skipVerify;
+        const state = checked ? 'check' : 'off';
         LIST_STATE = list.length ? 'ok' : 'failed';
         const quotaHit = /额度已用尽|rate.?limit|secondary rate limit/i.test(API_ERR);
         const finalLabel = quotaHit ? `API 限流 · 备用清单 ${list.length} 件` :
-          `${state === 'check' ? '已核对候选' : '备用清单'} · ${list.length} 件`;
+          checked ? `已核对候选 · ${list.length} 件` : `离线 · 备用清单 ${list.length} 件`;
         setWorks(list, state, finalLabel);
         setSrc(state, $('#src span').textContent, API_ERR);
         render();
@@ -3678,6 +3886,8 @@
       async function fillUploadTimes() {
         const miss = new Set(W.filter(w => w.u == null).map(w => w.file));
         if (!miss.size) return;
+        const down = LS.get('apiDown', null);
+        if (down && typeof down.at === 'number' && Date.now() - down.at < 10 * 60e3) return;
         try {
           const h = {
             Accept: 'application/vnd.github+json'
@@ -3912,8 +4122,8 @@
         return `<div class="opt${on ? ' on' : ''}${!n && !on ? ' zero' : ''}" ${attr}="${esc(val)}" style="${color ? `--c:${color}` : ''}">${color ? `<span class="dot" style="background:${color}"></span>` : ''}<span class="tx">${label}</span>${extra}<span class="n">${n || 0}</span></div>`;
       }
 
-      function chip(attr, val, label, on, n, color, bg) {
-        return `<button class="ch${on ? ' on' : ''}" ${attr}="${esc(val)}" ${color ? `style="--c:${color}${bg ? `;--collab-grad:${bg}` : ''}"` : ''}>${label}${n != null ? ` <small>${n}</small>` : ''}</button>`;
+      function chip(attr, val, label, on, n, color) {
+        return `<button class="ch${on ? ' on' : ''}" ${attr}="${esc(val)}" ${color ? `style="--c:${color}"` : ''}>${label}${n != null ? ` <small>${n}</small>` : ''}</button>`;
       }
 
       function renderSide() {
@@ -3936,7 +4146,7 @@
           const mc = countBy('co', w => w.collab ? 'c' : 's');
           $('#fb-v').innerHTML = keys.map(k => opt('data-v', k, VEND[k].n, m.get(k), S.v.includes(k), VEND[k].c)).join(
               '') +
-            `<div class="chips" style="margin-top:8px">${chip('data-co', 'all', '全部', S.co === 'all')}${chip('data-co', 'none', '单模型', S.co === 'none', mc.get('s') || 0)}${chip('data-co', 'only', '合作作品', S.co === 'only', mc.get('c') || 0, collabMixColor(allCollabColors()), collabGradient(allCollabColors(), .15))}</div>` +
+            `<div class="chips" style="margin-top:8px">${chip('data-co', 'all', '全部', S.co === 'all')}${chip('data-co', 'none', '单模型', S.co === 'none', mc.get('s') || 0)}${chip('data-co', 'only', '合作作品', S.co === 'only', mc.get('c') || 0, COLLAB_C)}</div>` +
             `<div class="mini">合作作品会同时计入两个成员厂商</div>`;
           act.v = S.v.length > 0 || S.co !== 'all';
         }
@@ -4145,22 +4355,7 @@
         const mx = Math.max(1, ...bins.map(b => [...b.values()].reduce((s, x) => s + x, 0)));
         const x = dn => (dn - min) / span * Wd,
           bw = Wd / nb;
-        const collabCols = allCollabColors(base);
-        let collabDefs = '';
-        if (collabCols.length) {
-          const stops = [];
-          collabCols.forEach((c, i) => {
-            // 与徽章相同的窄带停靠点：纯色段 + 交界中点混色
-            const rgb = colorRGB(c);
-            const n = collabCols.length, w = 50 / n * .55, start = i / n * 100, end = (i + 1) / n * 100;
-            const off = v => Math.round(v * 10) / 10;
-            stops.push(`<stop offset="${i === 0 ? 0 : off(start + w)}%" stop-color="${rgbaStr(rgb, 1)}"/>`);
-            stops.push(`<stop offset="${i === n - 1 ? 100 : off(end - w)}%" stop-color="${rgbaStr(rgb, 1)}"/>`);
-            if (i < n - 1) stops.push(`<stop offset="${off(end)}%" stop-color="${rgbaStr(mixRGB(rgb, colorRGB(collabCols[i + 1])), 1)}"/>`);
-          });
-          collabDefs = `<defs><linearGradient id="collabStripGrad" x1="0" y1="0" x2="1" y2="0">${stops.join('')}</linearGradient></defs>`;
-        }
-        let h = collabDefs;
+        let h = '';
         // 月份刻度
         const d0 = new Date(min * 864e5);
         let mm = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1) / 864e5;
@@ -4181,7 +4376,7 @@
             const hh = n / mx * (Ht - 4);
             y -= hh;
             h +=
-              `<rect x="${i * bw + .5}" y="${y}" width="${Math.max(1, bw - 1)}" height="${hh}" fill="${k === 'collab' ? 'url(#collabStripGrad)' : vc(k)}" rx="1"/>`;
+              `<rect x="${i * bw + .5}" y="${y}" width="${Math.max(1, bw - 1)}" height="${hh}" fill="${collabText(k)}" rx="1"/>`;
           }
           const a = min + i * bin,
             z = Math.min(max, a + bin - 1);
@@ -4352,11 +4547,12 @@
         const st = w.st;
         return `<a class="card" href="${URLF(w.file)}" target="_blank" rel="noopener" data-f="${esc(w.file)}" data-vendor="${esc(w.cls)}" style="--vc:${c};animation-delay:${Math.min(i, 24) * 18}ms">
     <div class="top">${badge(w)}<span class="tools">
+      <button class="tbtn" data-a="src" title="在 GitHub 查看源码" aria-label="在 GitHub 查看源码">${ic('src')}</button>
       <button class="tbtn cmp${CMP.includes(w.file) ? ' on' : ''}" data-a="cmp" title="加入对比 (最多 4 件)" aria-label="加入对比">${ic('cmp')}</button>
       <button class="tbtn${FAV.has(w.file) ? ' on' : ''}" data-a="fav" title="收藏" aria-label="收藏">${ic('star')}</button>
     </span><span class="legacy-date num">${w.date}</span></div>
     <h3>${esc(w.name)}</h3>
-    <div class="sub"><span class="v num">${esc(verLabel(w))}</span><span class="date-sep">·</span><span class="dense-date num">${w.date}</span></div>
+    <div class="sub"><span class="v num">${esc(verLabel(w))}</span><span class="date-sep">·</span><span class="modern-date num">${w.date}</span></div>
     ${FULL ? '/*PAL*/' : ''}
     <div class="meta"><span class="num" title="文件大小">${fmtKB(w.size)}</span>${FULL ? '/*LN*/' : ''}<span>${rel(w.dn)}</span>${SEEN.has(w.file) ? '<span title="看过">· 看过</span>' : ''}<span class="go">打开 ${ic('r', 2.4).replace('<svg', '<svg width="13" height="13"')}</span></div>
   </a>`
@@ -4455,7 +4651,7 @@
           const m = new Map();
           items.forEach(w => m.set(w.cls, (m.get(w.cls) || 0) + 1));
           return `<div class="tlm"><div class="mh"><b class="num">${ym}</b><span>${items.length} 件作品</span><div class="mbar">${VORDER.concat('collab').filter(k => m.get(k)).map(k => `<i style="flex:${m.get(k)};background:${collabBg(k)}"></i>`).join('')}</div></div>
-      <div class="items">${items.map(w => `<a class="tli" href="${URLF(w.file)}" target="_blank" data-f="${esc(w.file)}" style="--vc:${workColor(w)};text-decoration:none"><span class="d">${String(w.d).padStart(2, '0')} 日</span><span class="nm">${esc(w.name)}</span>${badge(w)}<span class="v">${esc(verLabel(w))} · ${fmtKB(w.size)}</span></a>`).join('')}</div></div>`;
+      <div class="items">${items.map(w => `<a class="tli" href="${URLF(w.file)}" target="_blank" data-f="${esc(w.file)}" style="--vc:${workColor(w)};text-decoration:none"><span class="d">${String(w.d).padStart(2, '0')} 日</span><span class="nm">${esc(w.name)}</span>${badge(w)}<span class="v">${esc(w.ver)} · ${fmtKB(w.size)}</span></a>`).join('')}</div></div>`;
         }).join('') + '</div>';
       }
 
@@ -4683,6 +4879,29 @@
         });
         $('#syncNewNow').onclick = () => syncTree(true);
         $('#syncNoticeRetry').onclick = () => syncTree(true);
+        let clearCacheTimer = 0;
+        $('#clearCacheBtn').onclick = () => {
+          const btn = $('#clearCacheBtn');
+          if (!clearCacheTimer) {
+            btn.textContent = '再点一次确认清除';
+            btn.classList.remove('ghost');
+            btn.classList.add('pri');
+            toast('将清除全部本地数据并恢复默认设置（含收藏、对比、最近浏览、外观与筛选）');
+            clearCacheTimer = setTimeout(() => {
+              clearCacheTimer = 0;
+              btn.textContent = '清除缓存';
+              btn.classList.remove('pri');
+              btn.classList.add('ghost');
+            }, 4000);
+            return;
+          }
+          clearTimeout(clearCacheTimer);
+          clearCacheTimer = 0;
+          btn.textContent = '清除缓存';
+          btn.classList.remove('pri');
+          btn.classList.add('ghost');
+          clearCacheAndResync();
+        };
         $('#syncNoticeClose').onclick = () => {
           $('#syncNotice').hidden = true;
           $('#syncNoticeRetry').hidden = true;
@@ -4863,6 +5082,10 @@
           if (a) {
             e.preventDefault();
             e.stopPropagation();
+            if (a === 'src') {
+              window.open(`https://github.com/${CFG.owner}/${CFG.repo}/blob/HEAD/${URLF(f)}`, '_blank', 'noopener');
+              return;
+            }
             if (a === 'fav') toggleFav(f);
             else toggleCmp(f);
             syncCardFlags(f);
@@ -4953,8 +5176,12 @@
         });
         document.addEventListener('click', e => {
           if (!e.target.closest('#menu') && !e.target.closest('#help')) hideMenu();
-          if ($('#side').classList.contains('on') && !e.target.closest('#side') && !e.target.closest('#mfb')) $(
-            '#side').classList.remove('on');
+          // 侧栏内点击后可能立即重绘并移除原节点；用事件派发时的路径判断来源，避免“展开模型”等操作误触外部点击关闭。
+          const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+          const side = $('#side'), mfb = $('#mfb');
+          const inSide = path.includes(side) || e.target.closest?.('#side');
+          const inMfb = path.includes(mfb) || e.target.closest?.('#mfb');
+          if (side.classList.contains('on') && !inSide && !inMfb) side.classList.remove('on');
         });
         let rt;
         addEventListener('resize', () => {
@@ -5177,6 +5404,7 @@
       <button class="ib sm" data-v="info" title="代码信息 (I)">${ic('info')}</button>
       <button class="ib sm" data-v="fav" title="收藏">${ic('star')}</button>
       <button class="ib sm" data-v="cmp" title="加入对比">${ic('cmp')}</button>
+      <button class="ib sm" data-v="src" title="在 GitHub 查看源码">${ic('src')}</button>
       <button class="ib sm" data-v="link" title="复制分享链接">${ic('link')}</button>
       <button class="ib sm" data-v="tab" title="在新标签页打开">${ic('tab')}</button>
       <span class="sep"></span>
@@ -5210,6 +5438,7 @@
             syncCardFlags(f);
           } else if (a === 'link') copyLink(f);
           else if (a === 'tab') window.open(URLF(f), '_blank', 'noopener');
+          else if (a === 'src') window.open(`https://github.com/${CFG.owner}/${CFG.repo}/blob/HEAD/${URLF(f)}`, '_blank', 'noopener');
           else if (a === 'max') {
             $('#ov').classList.toggle('max');
             PREF.vmax = $('#ov').classList.contains('max');
@@ -5477,22 +5706,26 @@
 
       /* ================= 增强版：代码统计 ================= */
       const STATS_SNAP = {
-        "Claude Sonnet 5.5 High x Claude Sonnet 5.5 High 作品 2026.12.3 潜影 Latent v2.1.19.2 特殊提示词.html": {"s":295418,"u":1796300532,"l":1844,"c":3.6,"j":95.9,"t":"潜影 · Latent","p":["d8d4ca","b8321e","0e0e0c","ffffff","e0614a","8a8678"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","speech","fs"],"fn":1057,"kf":7},
+        "Gemini 4 Hydrogen High x Claude Sonnet 5.6 作品 2026.12.30 经纬 TENSIO v2.1.19.3 特殊提示词.html": {"s":177923,"u":1798601770,"l":1791,"c":10.4,"j":88.9,"t":"经纬 // TENSIO","p":["ffffff","d94125","000000","dddddd","bb0000","935f0c"],"x":["fonts.gstatic.com","fonts.googleapis.com","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":924,"kf":5},
+        "Claude Sonnet 5.6 x Claude Sonnet 5.6 作品 2026.12.30 洇 v2.1.19.3 特殊提示词.html": {"s":172461,"u":1798601530,"l":2314,"c":8,"j":91.4,"t":"洇 · 以水分运行的纸","p":["0c344e","cdd6e4","14171d","c98f0a","bd3620","e9b73a"],"x":["fonts.googleapis.com","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":732,"kf":4},
         "Claude Sonnet 5.6 x Gemini 4 Hydrogen High 作品 2026.12.30 Internet Explorer 特殊提示词.html": {"s":66193,"u":1798597801,"l":1415,"c":13.4,"j":85.4,"t":"无法显示网页","p":["ffffff","0a246a","808080","404040","d4d0c8","ff0000"],"x":[],"f":["ls"],"fn":165,"kf":0},
-        "DeepSeek V4.1 Flash Max x Claude Sonnet 5.5 High 作品 2026.12.3 褶壤 Foldsoil v2.1.19.2 特殊提示词.html": {"s":213204,"u":1796300610,"l":1493,"c":12.8,"j":86.5,"t":"褶壤 Foldsoil","p":["000000","ffffff","2a261f","4fa58f","c0603a","d9c89a"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":864,"kf":14},
         "GPT-6.3 Astra Medium 作品 2026.12.19 栖境 OS v2.1.19.2 特殊提示词.html": {"s":86851,"u":1797665756,"l":162,"c":17.2,"j":82.3,"t":"栖境 · Web OS","p":["d97757","faf9f5","16aa88","c34838","000000","779cf6"],"x":["cdn.jsdelivr.net"],"f":["opfs","idb","canvas","zip","drag","touch","clip","fs"],"fn":471,"kf":2},
+        "DeepSeek V4.1 Flash Max x Claude Sonnet 5.5 High 作品 2026.12.3 褶壤 Foldsoil v2.1.19.2 特殊提示词.html": {"s":213204,"u":1796300610,"l":1493,"c":12.8,"j":86.5,"t":"褶壤 Foldsoil","p":["000000","ffffff","2a261f","4fa58f","c0603a","d9c89a"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":864,"kf":14},
+        "Qwen 3.8 27B x Claude Sonnet 5.5 High x 未知模型 作品 2026.12.3 织潮 WeaveTide v2.1.19.2 特殊提示词.html": {"s":300132,"u":1796300610,"l":1915,"c":10,"j":89.5,"t":"织潮 WeaveTide","p":["ff4fa0","4fffe8","0d1f3c","065460","d6faf4","ffb347"],"x":["fonts.googleapis.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":1265,"kf":17},
         "Gemini 3.8 Flash High x Claude Sonnet 5.5 High 作品 2026.12.3 ORBITA 时空引力场系统 v2.1.19.2 特殊提示词.html": {"s":257199,"u":1796300550,"l":1160,"c":8.8,"j":90.5,"t":"ORBITA · 时空引力场系统","p":["1a1200","36e0ff","ff5a4d","ffcf66","ffb000","f1e7cc"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":825,"kf":11},
+        "Claude Sonnet 5.5 High x Claude Sonnet 5.5 High 作品 2026.12.3 潜影 Latent v2.1.19.2 特殊提示词.html": {"s":295418,"u":1796300532,"l":1844,"c":3.6,"j":95.9,"t":"潜影 · Latent","p":["d8d4ca","b8321e","0e0e0c","ffffff","e0614a","8a8678"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","speech","fs"],"fn":1057,"kf":7},
         "MiMo v2.6 Pro 作品 2026.11.08 铆钉 OS v2.1.19.2.html": {"s":272934,"u":1794152352,"l":5471,"c":18.3,"j":80.4,"t":"铆钉 RIVET OS","p":["ffffff","ff9d2e","000000","e5484d","c96f12","c7d0d6"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","zip","drag","touch","clip","fs"],"fn":558,"kf":8},
-        "Qwen 3.8 27B x Claude Sonnet 5.5 High x 未知模型 作品 2026.12.3 织潮 WeaveTide v2.1.19.2 特殊提示词.html": {"s":300132,"u":1796300610,"l":1915,"c":10,"j":89.5,"t":"织潮 WeaveTide","p":["ff4fa0","4fffe8","0d1f3c","065460","d6faf4","ffb347"],"x":["fonts.googleapis.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":1265,"kf":17}
       };
       const TAGS_SNAP = {
-        "Claude Sonnet 5.5 High x Claude Sonnet 5.5 High 作品 2026.12.3 潜影 Latent v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"],
+        "Gemini 4 Hydrogen High x Claude Sonnet 5.6 作品 2026.12.30 经纬 TENSIO v2.1.19.3 特殊提示词.html": ["Web OS", "桌面"],
+        "Claude Sonnet 5.6 x Claude Sonnet 5.6 作品 2026.12.30 洇 v2.1.19.3 特殊提示词.html": ["Web OS", "桌面"],
         "Claude Sonnet 5.6 x Gemini 4 Hydrogen High 作品 2026.12.30 Internet Explorer 特殊提示词.html": ["Web OS", "桌面"],
-        "DeepSeek V4.1 Flash Max x Claude Sonnet 5.5 High 作品 2026.12.3 褶壤 Foldsoil v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"],
         "GPT-6.3 Astra Medium 作品 2026.12.19 栖境 OS v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"],
+        "DeepSeek V4.1 Flash Max x Claude Sonnet 5.5 High 作品 2026.12.3 褶壤 Foldsoil v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"],
+        "Qwen 3.8 27B x Claude Sonnet 5.5 High x 未知模型 作品 2026.12.3 织潮 WeaveTide v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"],
         "Gemini 3.8 Flash High x Claude Sonnet 5.5 High 作品 2026.12.3 ORBITA 时空引力场系统 v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"],
+        "Claude Sonnet 5.5 High x Claude Sonnet 5.5 High 作品 2026.12.3 潜影 Latent v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"],
         "MiMo v2.6 Pro 作品 2026.11.08 铆钉 OS v2.1.19.2.html": ["Web OS", "桌面"],
-        "Qwen 3.8 27B x Claude Sonnet 5.5 High x 未知模型 作品 2026.12.3 织潮 WeaveTide v2.1.19.2 特殊提示词.html": ["Web OS", "桌面"]
       };
       const TAGS = Object.assign({}, TAGS_SNAP);
       let LOCAL = LS.get('stats2', {});
@@ -5827,7 +6060,7 @@
               `<rect x="${pad + i * bw + bw * .15}" y="${yy}" width="${bw * .7}" height="${h}" fill="${collabText(c)}" rx="2"/>`;
           }
           s +=
-            `<rect x="${pad + i * bw}" y="0" width="${bw}" height="${H}" fill="transparent" style="cursor:pointer" data-dm="${k}" data-tip="${k} · ${tot} 件<br>${VORDER.concat('collab').filter(c => g.get(c)).map(c => `<span style='color:${collabText(c)}'>●</span> ${c === 'collab' ? '合作' : VEND[c].n} ${g.get(c)}`).join('<br>')}"/>`;
+            `<rect x="${pad + i * bw}" y="0" width="${bw}" height="${H}" fill="transparent" style="cursor:pointer" data-dm="${k}" data-tip="${k} · ${tot} 件<br>${VORDER.concat('collab').filter(c => g.get(c)).map(c => `<span style='color:${vc(c)}'>●</span> ${c === 'collab' ? '合作' : VEND[c].n} ${g.get(c)}`).join('<br>')}"/>`;
           if (tot) s +=
             `<text x="${pad + i * bw + bw / 2}" y="${yy - 5}" text-anchor="middle" style="fill:var(--tx2)">${tot}</text>`;
           if (all.length < 16 || i % Math.ceil(all.length / 12) === 0) s +=
@@ -5947,6 +6180,12 @@
           const c = h.cmp.split('~').filter(f => BY.has(f)).slice(0, 4);
           if (c.length >= 2) { CMP = c; openCompare(); }
         } else if (h.open && BY.has(h.open)) openViewer(h.open);
+        try {
+          if (sessionStorage.getItem('evoResetNotice')) {
+            sessionStorage.removeItem('evoResetNotice');
+            toast('已清除全部本地数据，已恢复默认设置');
+          }
+        } catch (e) {}
         syncTree();
       }
       init();
